@@ -236,7 +236,7 @@ Notice that an opid is returned. We can find out more about the command by exami
 
 Masternodes receiving a reward a chosen randomly from active masternodes. A list of the next 21 masternodes that get the reward can be found by using the `masternode winners` command. This returns a list on JSON of the winners.
 
-`$ ./commercium-cli masternode winners`
+`$ ./commercium-cli getmasternodewinners`
 
 Here is an abbreviated output of the list:
 
@@ -296,7 +296,7 @@ import subprocess
 import json
 import sys
 
-command = "./commercium-cli masternode winners"
+command = "./commercium-cli getmasternodewinners"
 
 response = subprocess.check_output(command, shell=True, universal_newlines=True)
 data = json.loads( response )
@@ -380,7 +380,7 @@ done < ~/.commercium/masternode.conf
 Up until this point we have used masternode.conf to list our masternodes. The one thing we don't know at this point, however, if the master node is currently enabled and working. We would like to add to our masternode list script an indicator next to the masternode whether it is enabled or not.
 To do this we need to get the masternode list from the blockchain. To do this, we use the command:
 
-`./commercium-cli masternode list`
+`./commercium-cli listmasternodes`
 
 which returns a JSON array of the form:
 
@@ -430,7 +430,7 @@ import subprocess
 import json
 import sys
 
-command = "./commercium-cli masternode list"
+command = "./commercium-cli listmasternodes"
 
 response = subprocess.check_output(command, shell=True, universal_newlines=True)
 data = json.loads( response )
