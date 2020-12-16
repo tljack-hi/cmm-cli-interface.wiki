@@ -1,3 +1,7 @@
+[Home](Home)<br/>
+[Commercium-cli Help](Commercium-cli-Help)<br/>
+
+**CLI Functions**<br/>
 [addmultisigaddress](#addmultisigaddress)<br/>
 [addnode](#addnode)<br/>
 [backupwallet](#backupwallet)<br/>
