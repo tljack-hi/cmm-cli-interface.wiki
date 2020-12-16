@@ -33,8 +33,8 @@ Command|Short Description
 ------------|-------------------------------------------------------
 [getnewaddress](Commercium-cli-Help#getnewaddress)|Returns a new Commercium address for receiving payments.
 [gettransaction](Commercium-cli-Help#gettransaction)|Get detailed information about in-wallet transaction  <txid>.
-[masternode list ](Commercium-cli-Help#masternode list )| Print list of all known masternodes
-[masternode winners](Commercium-cli-Help#masternode winners)|Print list of masternode winners
+[listmasternodes](Commercium-cli-Help#listmasternodes)|Print list of all known masternodes
+[getmasternodewinners](Commercium-cli-Help#getmasternodewinners)|Print list of masternode winners
 [z_getbalance](Commercium-cli-Help#z_getbalance)|Returns the balance of a taddr or zaddr belonging to the node's wallet.
 [z_getnewaddress](Commercium-cli-Help#z_getnewaddress)|Returns a new shielded address for receiving payments.
 [z_getoperationstatus](Commercium-cli-Help#z_getoperationstatus)|Get operation status and any associated result or error data. The operation will remain in memory.
