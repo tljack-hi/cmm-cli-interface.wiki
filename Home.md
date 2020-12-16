@@ -73,7 +73,7 @@ obfuscation|Obsolete|Obfuscation is not supported any more. User Zerocoin
 ## Control
 Function|Status|Short Description
 ---------------------|------|---------------------------------------------------
-[getalldata](#getalldata)||Returns a huge amount of data about one's account
+[getalldata](#getalldata)||Returns all data about the account.
 [getinfo](#getinfo)||Returns an object containing various state info.   
 [help](#help)||Get help for function
 [stop](#stop)||Stop the commerciumd daemon
@@ -1572,26 +1572,29 @@ Examples:
 ## Control
 
 ### getalldata
+
+**Usage:** getalldata "datatype transactiontype "
+
+**Short Description:** Returns all data about the account.
+
+**Arguments:**<br/>
+1. "datatype"     (integer, required)<br/>
+                    Value of 0: Return address, balance, transactions and blockchain info<br/>
+                    Value of 1: Return address, balance, blockchain info<br/>
+                    Value of 2: Return transactions and blockchain info<br/>
+2. "transactiontype"     (integer, optional)<br/>
+                    Value of 1: Return all transactions in the last 24 hours<br/>
+                    Value of 2: Return all transactions in the last 7 days<br/>
+                    Value of 3: Return all transactions in the last 30 days<br/>
+                    Other number: Return all transactions in the last 24 hours<br/>
+
+**Results:**</ br>
+TODO
+
+**Examples:**<br/>
+NOTE: This is heavily truncated ... it is a long file and takes a while to run.
+
 ```
-getalldata "datatype transactiontype "
-
-Arguments:
-1. "datatype"     (integer, required)
-                    Value of 0: Return address, balance, transactions and blockchain info
-                    Value of 1: Return address, balance, blockchain info
-                    Value of 2: Return transactions and blockchain info
-2. "transactiontype"     (integer, optional)
-                    Value of 1: Return all transactions in the last 24 hours
-                    Value of 2: Return all transactions in the last 7 days
-                    Value of 3: Return all transactions in the last 30 days
-                    Other number: Return all transactions in the last 24 hours
-
-Result:
-
-Examples:
-
-NOTE: This is heavily shorted ... it is a long file and takes a while to run.
-
 $ ./commercium-cli getalldata 0
 {
   "connectionCount": 30,
@@ -1599,8 +1602,8 @@ $ ./commercium-cli getalldata 0
   "bestblockhash": "000000e5a610d817969bc01f05c53091659c5a77f7b321bf09b9952d49a3ba38",
   "transparentbalance": "7282.70642376",
   "privatebalance": "0.00",
-  "lockedbalance": "2700000.00",
-  "totalbalance": "2707282.70642376",
+  "lockedbalance": "100000.00",
+  "totalbalance": "107282.70642376",
   "remainingValue": 950.40000000,
   "unconfirmedbalance": "0.00",
   "immaturebalance": "88.20",
@@ -1670,15 +1673,17 @@ $ ./commercium-cli getalldata 0
    ]
  }
 
-
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getalldata", "params": [0] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
 ```
 
 ### getinfo
-```
-Returns an object containing various state info.                                                                                                              
 
-Result:                                                                                                                                                       
+**Usage:** getinfo
+
+**Short Description:** Returns an object containing various state information.                                                                                                              
+
+**Result:**</ br>
+```
 {                                                                                                                                                             
   "version": xxxxx,           (numeric) the server version                                                                                                    
   "protocolversion": xxxxx,   (numeric) the protocol version                                                                                                  
@@ -1687,7 +1692,7 @@ Result:
   "blocks": xxxxxx,           (numeric) the current number of blocks processed in the server                                                                  
   "timeoffset": xxxxx,        (numeric) the time offset                                                                                                       
   "connections": xxxxx,       (numeric) the number of connections                                                                                             
-  "proxy": "host:port",     (string, optional) the proxy used by the server                                                                                   
+  "proxy": "host:port",       (string, optional) the proxy used by the server                                                                                   
   "difficulty": xxxxxx,       (numeric) the current difficulty                                                                                                
   "testnet": true|false,      (boolean) if the server is using testnet or not                                                                                 
   "keypoololdest": xxxxxx,    (numeric) the timestamp (seconds since GMT epoch) of the oldest pre-generated key in the key pool                               
@@ -1695,10 +1700,12 @@ Result:
   "unlocked_until": ttt,      (numeric) the timestamp in seconds since epoch (midnight Jan 1 1970 GMT) that the wallet is unlocked for transfers, or 0 if the wallet is locked                                                                                                                                              
   "paytxfee": x.xxxx,         (numeric) the transaction fee set in CMM/kB                                                                                     
   "relayfee": x.xxxx,         (numeric) minimum relay fee for non-free transactions in CMM/kB                                                                 
-  "errors": "..."           (string) any error messages                                                                                                       
+  "errors": "..."             (string) any error messages                                                                                                       
 }                                                                                                                                                             
+```
 
-Examples:                                                                                                                                                     
+**Examples:**</ br>
+```                                                                                                                                                 
 $ ./commercium-cli getinfo
 {
   "version": 2000350,
