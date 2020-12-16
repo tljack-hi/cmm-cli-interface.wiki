@@ -683,32 +683,40 @@ $ ./commercium-cli getrawmempool true
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getrawmempool", "params": [true] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
 ```
 
-### getspentinfo		
+### getspentinfo
+
+**Usage:** getspentinfo {"txid": "txidhex", "index": n}
+
+**Short Description:** Returns the txid and index where an output is spent.
+
+WARNING: getspentinfo is disabled.<br/>
+To enable it, restart zcashd with the following command line options:<br/>
+-experimentalfeatures and -insightexplorer<br/>
+
+Alternatively add these two lines to the commercium.conf file:<br/>
+experimentalfeatures=1<br/>
+insightexplorer=1<br/>
+
+**Arguments:**<br/>
+{<br/>
+  "txid" (string) The hex string of the txid<br/>
+  "index" (number) The start block height<br/>
+}<br/>
+
+**Result:**<br/>
+{<br/>
+  "txid"  (string) The transaction id<br/>
+  "index"  (number) The spending input index<br/>
+  ,...<br/>
+}<br/>
+
+**Examples:**<br/>
 ```
-getspentinfo
-
-Returns the txid and index where an output is spent.
-
-Arguments:
-{
-  "txid" (string) The hex string of the txid
-  "index" (number) The start block height
-}
-
-Result:
-{
-  "txid"  (string) The transaction id
-  "index"  (number) The spending input index
-  ,...
-}
-
-Examples:
 $ ./commercium-cli getspentinfo '{"txid": "a3071adfabd2b6e5b80628b2dbd34cd96ad8d0e94519cf3a42503c111643cc08", "index": 0}'
 
 error code: -5
 error message:
 Unable to get spent info
-
 
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getspentinfo", "params": [{"txid": "0437cd7f8525ceed2324359c2d0ba26006d92d856a9c20fa0241106ee5a597c9", "index": 0}] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
 ```
