@@ -1,6 +1,7 @@
 Welcome to the cmm-cli-interface wiki!
 
 
+
 # Overview of Functions
 
 
@@ -8,11 +9,11 @@ Welcome to the cmm-cli-interface wiki!
 
 Function|Status|Short Description
 ---------------------|------|---------------------------------------------------
-getaddressbalance||Returns the balance for an address(es) (requires addressindex to be enabled).
-getaddressdeltas||Returns all changes for an address (requires addressindex to be enabled).
-getaddressmempool||Returns all mempool deltas for an address (requires addressindex to be enabled).
-getaddresstxids||Returns the txids for an address(es) (requires addressindex to be enabled).
-getaddressutxos||Returns all unspent outputs for an address (requires addressindex to be enabled).
+[getaddressbalance](#getaddressbalance)||Returns the balance for an address(es) (requires addressindex to be enabled).
+[getaddressdeltas](#getaddressdeltas)||Returns all changes for an address (requires addressindex to be enabled).
+[getaddressmempool](#getaddressmempool)||Returns all mempool deltas for an address (requires addressindex to be enabled).
+[getaddresstxids](#getaddresstxids)||Returns the txids for an address(es) (requires addressindex to be enabled).
+[getaddressutxos](#getaddressutxos)||Returns all unspent outputs for an address (requires addressindex to be enabled).
 
 
 ## Blockchain
