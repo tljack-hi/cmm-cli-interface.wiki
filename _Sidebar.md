@@ -115,7 +115,6 @@
 [z_exportviewingkey](#z_exportviewingkey)<br/>
 [z_exportwallet](#z_exportwallet)<br/>
 [z_getbalance](#z_getbalance)<br/>
-[z_getnewaddress](#z_getnewaddress)
 [z_getnewaddress](#z_getnewaddress)<br/>
 [z_getoperationresult](#z_getoperationresult)<br/>
 [z_getoperationstatus](#z_getoperationstatus)<br/>
