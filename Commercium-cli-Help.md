@@ -1105,16 +1105,17 @@ This is not a masternode
 ```		
 
 ### getmasternodewinners		
-```
-getmasternodewinners ( blocks "filter" )
 
-Print the masternode winners for the last n blocks
+**Usage:** getmasternodewinners ( blocks "filter" )
 
-Arguments:
+**Short Description:** Print the masternode winners for the last n blocks
+
+**Arguments:**<br/>
 1. blocks      (numeric, optional) Number of previous blocks to show (default: 10)
 2. filter      (string, optional) Search filter matching MN address
 
-Result (single winner):
+**Result (single winner):**<br/>
+```
 [
   {
     "nHeight": n,           (numeric) block height
@@ -1125,8 +1126,9 @@ Result (single winner):
   }
   ,...
 ]
-
-Result (multiple winners):
+```
+**Result (multiple winners):**<br/>
+```
 [
   {
     "nHeight": n,           (numeric) block height
@@ -1140,9 +1142,12 @@ Result (multiple winners):
   }
   ,...
 ]
+```
 
-Examples:
-> commercium-cli getmasternodewinners
+**Examples:**<br/>
+```
+$ ./commercium-cli getmasternodewinners
+
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodewinners", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
 ```		
 
