@@ -31,16 +31,17 @@ Transparent|
 
 Command|Short Description
 ------------|-------------------------------------------------------
-[Commercium-cli Help](Commercium-cli-Help#getnewaddress)|Returns a new Commercium address for receiving payments.
-gettransaction|Get detailed information about in-wallet transaction  <txid>.
-masternode list | Print list of all known masternodes
-masternode winners|Print list of masternode winners
-z_getbalance|Returns the balance of a taddr or zaddr belonging to the node's wallet.
-z_getnewaddress|Returns a new shielded address for receiving payments.
-z_getoperationstatus|Get operation status and any associated result or error data. The operation will remain in memory.
-z_listaddresses|Returns the list of Sprout and Sapling shielded addresses belonging to the wallet.
-z_sendmany|Send CMM from one address to another.
-z_shieldcoinbase|Shield transparent coinbase funds by sending to a shielded zaddr.
+[getnewaddress](Commercium-cli-Help#getnewaddress)|Returns a new Commercium address for receiving payments.
+[gettransaction](Commercium-cli-Help#gettransaction)|Get detailed information about in-wallet transaction  <txid>.
+[masternode list ](Commercium-cli-Help#masternode list )| Print list of all known masternodes
+[masternode winners](Commercium-cli-Help#masternode winners)|Print list of masternode winners
+[z_getbalance](Commercium-cli-Help#z_getbalance)|Returns the balance of a taddr or zaddr belonging to the node's wallet.
+[z_getnewaddress](Commercium-cli-Help#z_getnewaddress)|Returns a new shielded address for receiving payments.
+[z_getoperationstatus](Commercium-cli-Help#z_getoperationstatus)|Get operation status and any associated result or error data. The operation will remain in memory.
+[z_listaddresses](Commercium-cli-Help#z_listaddresses)|Returns the list of Sprout and Sapling shielded addresses belonging to the wallet.
+[z_sendmany](Commercium-cli-Help#z_sendmany)|Send CMM from one address to another.
+[z_shieldcoinbase](Commercium-cli-Help#z_shieldcoinbase)|Shield transparent coinbase funds by sending to a shielded zaddr.
+
 
 ## Masternode Setup
 
