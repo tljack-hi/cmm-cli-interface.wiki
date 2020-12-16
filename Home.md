@@ -31,7 +31,7 @@ Transparent|
 
 Command|Short Description
 ------------|-------------------------------------------------------
-[getnewaddress](#getnewaddress)|Returns a new Commercium address for receiving payments.
+[Commercium-cli Help](Commercium-cli-Help#getnewaddress)|Returns a new Commercium address for receiving payments.
 gettransaction|Get detailed information about in-wallet transaction  <txid>.
 masternode list | Print list of all known masternodes
 masternode winners|Print list of masternode winners
