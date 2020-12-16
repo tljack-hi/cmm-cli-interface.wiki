@@ -1212,13 +1212,18 @@ $ ./commercium-cli listmasternodeconf
 ```
 
 ### listmasternodes
-```
-Get a ranked list of masternodes
 
-Arguments:
+**Usage:** listmasternodes ( "filter" )
+
+**Short Description:** Get a ranked list of masternodes
+
+Note: "listmasternodes" replaces the deprecated "masternode list"
+
+**Arguments:**<br/>
 1. "filter"    (string, optional) Filter search text. Partial match by txhash, status, or addr.
 
-Result:
+**Result:**<br/>
+```
 [
   {
     "rank": n,           (numeric) Masternode Rank (or 0 if not enabled)
@@ -1233,8 +1238,10 @@ Result:
   }
   ,...
 ]
+```
 
-Examples:
+**Examples:**<br/>
+```
 $ ./commercium-cli listmasternodes
 [
   {
