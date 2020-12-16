@@ -20,191 +20,193 @@ Function|Status|Short Description
 
 Function|Status|Short Description
 ---------------------|------|---------------------------------------------------
-getbestblockhash||Returns the hash of the best (tip) block in the longest block chain.
-getblock||Returns block details given the block height or block hash.
-getblockchaininfo||Returns an object containing various state info regarding block chain processing.|
-getblockcount||Returns the number of blocks in the best valid block chain.
-getblockhash||Returns hash of block in best-block-chain at index provided.
-getblockheader||Returns either serialized, hex-encoded data or object with the information for blockheader
-getchaintips||Return information about all known tips in the block tree, including the main chain as well as orphaned branches.
-getdifficulty||Returns the proof-of-work difficulty as a multiple of the minimum difficulty.
-getmempoolinfo||Returns details on the active state of the TX memory pool.
-getrawmempool||Returns all transaction ids in memory pool as a json array of string transaction ids.
-getspentinfo||Returns the txid and index where an output is spent.
-gettxout||Returns details about an unspent transaction output.
-gettxoutproof||Returns a hex-encoded proof that "txid" was included in a block.
-gettxoutsetinfo||Returns statistics about the unspent transaction output set.
-verifychain||Verifies blockchain database.
-verifytxoutproof||Verifies that a proof points to a transaction in a block, returning the transaction it commits to and throwing an RPC error if the block is not in our best chain
+[getbestblockhash](#getbestblockhash)||Returns the hash of the best (tip) block in the longest block chain.
+[getblock](#getblock)||Returns block details given the block height or block hash.
+[getblockchaininfo](#getblockchaininfo)||Returns an object containing various state info regarding block chain processing.|
+[getblockcount](#getblockcount)||Returns the number of blocks in the best valid block chain.
+[getblockhash](#getblockhash)||Returns hash of block in best-block-chain at index provided.
+[getblockheader](#getblockheader)||Returns either serialized, hex-encoded data or object with the information for blockheader
+[getchaintips](#getchaintips)||Return information about all known tips in the block tree, including the main chain as well as orphaned branches.
+[getdifficulty](#getdifficulty)||Returns the proof-of-work difficulty as a multiple of the minimum difficulty.
+[getmempoolinfo](#getmempoolinfo)||Returns details on the active state of the TX memory pool.
+[getrawmempool](#getrawmempool)||Returns all transaction ids in memory pool as a json array of string transaction ids.
+[getspentinfo](#getspentinfo)||Returns the txid and index where an output is spent.
+[gettxout](#gettxout)||Returns details about an unspent transaction output.
+[gettxoutproof](#gettxoutproof)||Returns a hex-encoded proof that "txid" was included in a block.
+[gettxoutsetinfo](#gettxoutsetinfo)||Returns statistics about the unspent transaction output set.
+[verifychain](#verifychain)||Verifies blockchain database.
+[verifytxoutproof](#verifytxoutproof)||Verifies that a proof points to a transaction in a block, returning the transaction it commits to and throwing an RPC error if the block is not in our best chain
 
 ## Commercium
 Function|Status|Short Description
 ---------------------|------|---------------------------------------------------
-checkbudgets||Initiates a budget check cycle manually
-createmasternodekey||Create a new masternode private key
-getbudgetinfo||Show current masternode budgets.
-getbudgetprojection||Show the projection of which proposals will be paid the next cycle
-getbudgetvotes||Print vote information for a budget proposal
-getmasternodecount||Get masternode count values
-getmasternodeoutputs||Print all masternode transaction outputs
-getmasternodescores||Print list of winning masternode by score
-getmasternodestatus||Print masternode status
-getmasternodewinners||Print the masternode winners for the last n blocks
-getnextsuperblock||Print the next super block height
-getpoolinfo||Returns anonymous pool-related information
-listmasternodeconf||Print masternode.conf in JSON format
-listmasternodes||Get a ranked list of masternodes
+[checkbudgets](#checkbudgets)||Initiates a budget check cycle manually
+[createmasternodekey](#createmasternodekey)||Create a new masternode private key
+[getbudgetinfo](#getbudgetinfo)||Show current masternode budgets.
+[getbudgetprojection](#getbudgetprojection)||Show the projection of which proposals will be paid the next cycle
+[getbudgetvotes](#getbudgetvotes)||Print vote information for a budget proposal
+[getmasternodecount](#getmasternodecount)||Get masternode count values
+[getmasternodeoutputs](#getmasternodeoutputs)||Print all masternode transaction outputs
+[getmasternodescores](#getmasternodescores)||Print list of winning masternode by score
+[getmasternodestatus](#getmasternodestatus)||Print masternode status
+[getmasternodewinners](#getmasternodewinners)||Print the masternode winners for the last n blocks
+[getnextsuperblock](#getnextsuperblock)||Print the next super block height
+[getpoolinfo](#getpoolinfo)||Returns anonymous pool-related information
+[listmasternodeconf](#listmasternodeconf)||Print masternode.conf in JSON format
+[listmasternodes](#listmasternodes)||Get a ranked list of masternodes
 masternode|Deprecated|Set of commands to execute masternode related actions
-masternodeconnect||Attempts to connect to specified masternode address
-masternodecurrent||Get current masternode winner
-masternodedebug||Print masternode status
+[masternodeconnect](#masternodeconnect)||Attempts to connect to specified masternode address
+[masternodecurrent](#masternodecurrent)||Get current masternode winner
+[masternodedebug](#masternodedebug)||Print masternode status
 mnbudget|Deprecated|Vote or show current budgets
-mnbudgetrawvote||Compile and relay a proposal vote with provided external signature instead of signing vote internally
-mnbudgetvote||Vote on a budget proposal
-mnfinalbudget||Vote or show current budgets
-mnsync||Returns the sync status or resets sync.
+[mnbudgetrawvote](#mnbudgetrawvote)||Compile and relay a proposal vote with provided external signature instead of signing vote internally
+[mnbudgetvote](#mnbudgetvote)||Vote on a budget proposal
+[mnfinalbudget](#mnfinalbudget)||Vote or show current budgets
+[mnsync](#mnsync)||Returns the sync status or resets sync.
 obfuscation|Obsolete|Obfuscation is not supported any more. User Zerocoin
-preparebudget||Prepare proposal for network by signing and creating tx
-spork||show' to show all current spork settings, active to show which sporks are active
-startalias||Attempts to start an alias
-startmasternode||Attempts to start one or more masternode(s)
-submitbudget||Submit proposal to the network
-
+[preparebudget](#preparebudget)||Prepare proposal for network by signing and creating tx
+[spork](#spork)||show' to show all current spork settings, active to show which sporks are active
+[startalias](#startalias)||Attempts to start an alias
+[startmasternode](#startmasternode)||Attempts to start one or more masternode(s)
+[submitbudget](#submitbudget)||Submit proposal to the network
 
 ## Control
 Function|Status|Short Description
 ---------------------|------|---------------------------------------------------
-getalldata||Returns a huge amount of data about one's account
-getinfo||Returns an object containing various state info.   
-help||Get help for function
-stop||Stop the commerciumd daemon
+[getalldata](#getalldata)||Returns a huge amount of data about one's account
+[getinfo](#getinfo)||Returns an object containing various state info.   
+[help](#help)||Get help for function
+[stop](#stop)||Stop the commerciumd daemon
 
 ## Disclosure
 Function|Status|Short Description
 ---------------------|------|---------------------------------------------------
-z_getpaymentdisclosure||Generate a payment disclosure for a given joinsplit output.
-z_validatepaymentdisclosure||Validates a payment disclosure.
+[z_getpaymentdisclosure](#z_getpaymentdisclosure)||Generate a payment disclosure for a given joinsplit output.
+[z_validatepaymentdisclosure](#z_validatepaymentdisclosure)||Validates a payment disclosure.
 
 ## Generating
 Function|Status|Short Description
 ---------------------|------|---------------------------------------------------
-generate||Mine blocks immediately (before the RPC call returns)
-getgenerate||Return if the server is set to generate coins or not. The default is false.
-setgenerate||Set 'generate' true or false to turn generation on or off.
+[generate](#generate)||Mine blocks immediately (before the RPC call returns)
+[getgenerate](#getgenerate)||Return if the server is set to generate coins or not. The default is false.
+[setgenerate](#setgenerate)||Set 'generate' true or false to turn generation on or off.
 
 
 ## Mining
 Function|Status|Short Description
 ---------------------|------|---------------------------------------------------
-getblocksubsidy||Returns block subsidy reward, taking into account the mining slow start and the founders reward, of block at index provided.
-getblocktemplate||If the request parameters include a 'mode' key, that is used to explicitly select between the default 'template' request or a 'proposal'.
-getlocalsolps||Returns the average local solutions per second since this node was started.
-getmininginfo||Returns a json object containing mining-related information.
-getnetworkhashps|Deprevated|Use getnetworksolps.
-getnetworksolps||Returns the estimated network solutions per second based on the last n blocks.
-prioritisetransaction||Accepts the transaction into mined blocks at a higher (or lower) priority
-submitblock||Attempts to submit new block to network.
+[getblocksubsidy](#getblocksubsidy)||Returns block subsidy reward, taking into account the mining slow start and the founders reward, of block at index provided.
+[getblocktemplate](#getblocktemplate)||If the request parameters include a 'mode' key, that is used to explicitly select between the default 'template' request or a 'proposal'.
+[getlocalsolps](#getlocalsolps)||Returns the average local solutions per second since this node was started.
+[getmininginfo](#getmininginfo)||Returns a json object containing mining-related information.
+getnetworkhashps|Deprecated|Use getnetworksolps.
+[getnetworksolps](#getnetworksolps)||Returns the estimated network solutions per second based on the last n blocks.
+[prioritisetransaction](#prioritisetransaction)||Accepts the transaction into mined blocks at a higher (or lower) priority
+[submitblock](#submitblock)||Attempts to submit new block to network.
+
 
 ## Network
 Function|Status|Short Description
 ---------------------|------|---------------------------------------------------
-addnode||Attempts add or remove a node from the addnode list.
-clearbanned||Clear all banned IPs.
-disconnectnode||Immediately disconnects from the specified node.
-getaddednodeinfo||Returns information about the given added node, or all added nodes
-getconnectioncount||Returns the number of connections to other nodes.
-getdeprecationinfo||Returns an object containing current version and deprecation block height. Applicable only on mainnet.
-getnettotals||Returns information about network traffic, including bytes in, bytes out, and current time.
-getnetworkinfo||Returns an object containing various state info regarding P2P networking.
-getpeerinfo||Returns data about each connected network node as a json array of objects.
-listbanned||List all banned IPs/Subnets.
-ping||Requests that a ping be sent to all other nodes, to measure ping time.
-setban||Attempts add or remove a IP/Subnet from the banned list.
+[addnode](#addnode)||Attempts add or remove a node from the addnode list.                                                                                                     
+[clearbanned](#clearbanned)||Clear all banned IPs.                                                                                                                            
+[disconnectnode](#disconnectnode)||Immediately disconnects from the specified node.                                                                                           
+[getaddednodeinfo](#getaddednodeinfo)||Returns information about the given added node, or all added nodes
+[getconnectioncount](#getconnectioncount)||Returns the number of connections to other nodes.
+[getdeprecationinfo](#getdeprecationinfo)||Returns an object containing current version and deprecation block height. Applicable only on mainnet.
+[getnettotals](#getnettotals)||Returns information about network traffic, including bytes in, bytes out, and current time.
+[getnetworkinfo](#getnetworkinfo)||Returns an object containing various state info regarding P2P networking.
+[getpeerinfo](#getpeerinfo)||Returns data about each connected network node as a json array of objects.
+[listbanned](#listbanned)||List all banned IPs/Subnets.
+[ping](#ping)||Requests that a ping be sent to all other nodes, to measure ping time.
+[setban](#setban)||Attempts add or remove a IP/Subnet from the banned list.
+
 
 ## Rawtransactions
 Function|Status|Short Description
 ---------------------|------|---------------------------------------------------
-createrawtransaction||Create a transaction spending the given inputs and sending to the given addresses.
-decoderawtransaction||Return a JSON object representing the serialized, hex-encoded transaction.
-decodescript||Decode a hex-encoded script.
-fundrawtransaction||Add inputs to a transaction until it has enough in value to meet its out value.
-getrawtransaction||Return the raw transaction data.
-sendrawtransaction||Submits raw transaction (serialized, hex-encoded) to local node and network.
-signrawtransaction||Sign inputs for raw transaction (serialized, hex-encoded).
+[createrawtransaction](#createrawtransaction)||Create a transaction spending the given inputs and sending to the given addresses.
+[decoderawtransaction](#decoderawtransaction)||Return a JSON object representing the serialized, hex-encoded transaction.
+[decodescript](#decodescript)||Decode a hex-encoded script.
+[fundrawtransaction](#fundrawtransaction)||Add inputs to a transaction until it has enough in value to meet its out value.
+[getrawtransaction](#getrawtransaction)||Return the raw transaction data.
+[sendrawtransaction](#sendrawtransaction)||Submits raw transaction (serialized, hex-encoded) to local node and network.
+[signrawtransaction](#signrawtransaction)||Sign inputs for raw transaction (serialized, hex-encoded).
 
 ## Util
 Function|Status|Short Description
 ---------------------|------|---------------------------------------------------
-createmultisig||Creates a multi-signature address with n signature of m keys required.
-estimatefee||Estimates the approximate fee per kilobyte
-estimatepriority||Estimates the approximate priority
-validateaddress||Return information about the given Commercium address.
-verifymessage||Verify a signed message
-z_validateaddress||Return information about the given z address.
+[createmultisig](#createmultisig)||Creates a multi-signature address with n signature of m keys required.
+[estimatefee](#estimatefee)||Estimates the approximate fee per kilobyte
+[estimatepriority](#estimatepriority)||Estimates the approximate priority
+[validateaddress](#validateaddress)||Return information about the given Commercium address.
+[verifymessage](#verifymessage)||Verify a signed message
+[z_validateaddress](#z_validateaddress)||Return information about the given z address.
 
 
 ## Wallet
 Function|Status|Short Description
 ---------------------|------|---------------------------------------------------
-addmultisigaddress||Add a nrequired-to-sign multisignature address to the wallet.
-backupwallet||Safely copies wallet.dat to destination filename
-dumpprivkey||Reveals the private key corresponding to 't-addr'.
-dumpwallet||Dumps taddr wallet keys in a human-readable format.  Overwriting an existing file is not permitted.
-encryptwallet||Encrypts the wallet with 'passphrase'.
+[addmultisigaddress](#addmultisigaddress)||Add a nrequired-to-sign multisignature address to the wallet.
+[backupwallet](#backupwallet)||Safely copies wallet.dat to destination filename
+[dumpprivkey](#dumpprivkey)||Reveals the private key corresponding to 't-addr'.
+[dumpwallet](#dumpwallet)||Dumps taddr wallet keys in a human-readable format.  Overwriting an existing file is not permitted.
+[encryptwallet](#encryptwallet)||Encrypts the wallet with 'passphrase'.
 getaccount|Deprecated|Returns the account associated with the given address.
 getaccountaddress|Deprecated|Returns the account associated with the given address.
 getaddressesbyaccount|Deprecated|Returns the list of addresses for the given account.
-getbalance||Returns a new Commercium address for receiving payments.
-getnewaddress||Returns a new Commercium address for receiving payments.
-getrawchangeaddress||Returns a new Commercium address, for receiving change. This is for use with raw transactions, NOT normal use.
+[getbalance](#getbalance)||Returns a new Commercium address for receiving payments.
+[getnewaddress](#getnewaddress)||Returns a new Commercium address for receiving payments.
+[getrawchangeaddress](#getrawchangeaddress)||Returns a new Commercium address, for receiving change. This is for use with raw transactions, NOT normal use.
 getreceivedbyaccount|Deprecated|Returns the total amount received by addresses with <account> in transactions with at least [minconf] confirmations.
-getreceivedbyaddress||Returns the total amount received by the given Commercium address in transactions with at least minconf confirmations.
-gettransaction||Get detailed information about in-wallet transaction.
-getunconfirmedbalance||Returns the server's total unconfirmed balance
-getwalletinfo||Returns an object containing various wallet state information.
-importaddress||Adds an address or script (in hex) that can be watched as if it were in your wallet but cannot be used to spend.
-importprivkey||Adds a private key (as returned by dumpprivkey) to your wallet.
-importwallet||Imports taddr keys from a wallet dump file (see dumpwallet).
-keypoolrefill||Fills the keypool.
+[getreceivedbyaddress](#getreceivedbyaddress)||Returns the total amount received by the given Commercium address in transactions with at least minconf confirmations.
+[gettransaction](#gettransaction)||Get detailed information about in-wallet transaction.
+[getunconfirmedbalance](#getunconfirmedbalance)||Returns the server's total unconfirmed balance
+[getwalletinfo](#getwalletinfo)||Returns an object containing various wallet state information.
+[importaddress](#importaddress)||Adds an address or script (in hex) that can be watched as if it were in your wallet but cannot be used to spend.
+[importprivkey](#importprivkey)||Adds a private key (as returned by dumpprivkey) to your wallet.
+[importwallet](#importwallet)||Imports taddr keys from a wallet dump file (see dumpwallet).
+[keypoolrefill](#keypoolrefill)||Fills the keypool.
 listaccounts|Deprecated|Returns Object that has account names as keys, account balances as values.
-listaddressgroupings||Lists groups of addresses which have had their common ownership made public by common use as inputs or as the resulting change in past transactions.
-listlockunspent||Returns list of temporarily unspendable outputs. See the lockunspent call to lock and unlock transactions for spendi
+[listaddressgroupings](#listaddressgroupings)||Lists groups of addresses which have had their common ownership made public by common use as inputs or as the resulting change in past transactions.
+[listlockunspent](#listlockunspent)||Returns list of temporarily unspendable outputs. See the lockunspent call to lock and unlock transactions for spendi
 listreceivedbyaccount|Deprecated|List balances by account.
-listreceivedbyaddress||List balances by receiving address.
-listsinceblock||Get all transactions in blocks since block [blockhash], or all transactions if omitted
-listtransactions||Returns up to 'count' most recent transactions skipping the first 'from' transactions for account 'account'.
-listunspent||Returns array of unspent transaction outputs with between minconf and maxconf (inclusive) confirmations.
-lockunspent||Updates list of temporarily unspendable outputs.
+[listreceivedbyaddress](#listreceivedbyaddress)||List balances by receiving address.
+[listsinceblock](#listsinceblock)||Get all transactions in blocks since block [blockhash], or all transactions if omitted
+[listtransactions](#listtransactions)||Returns up to 'count' most recent transactions skipping the first 'from' transactions for account 'account'.
+[listunspent](#listunspent)||Returns array of unspent transaction outputs with between minconf and maxconf (inclusive) confirmations.
+[lockunspent](#lockunspent)||Updates list of temporarily unspendable outputs.
 move|Deprecated|Move a specified amount from one account in your wallet to another.
 sendfrom|Deprecated|Use sendtoaddress.
-sendmany||Send multiple times. Amounts are decimal numbers with at most 8 digits of precision.
-sendtoaddress||Send an amount to a given address. The amount is a real and is rounded to the nearest 0.00000001
+[sendmany](#sendmany)||Send multiple times. Amounts are decimal numbers with at most 8 digits of precision.
+[sendtoaddress](#sendtoaddress)||Send an amount to a given address. The amount is a real and is rounded to the nearest 0.00000001
 setaccount|Deprecated|Sets the account associated with the given address.
-settxfee||Set the transaction fee per kB.
-signmessage||Sign a message with the private key of an address.
-z_exportkey||Reveals the zkey corresponding to 'zaddr'. Then the z_importkey can be used with this output.
-z_exportviewingkey||Reveals the viewing key corresponding to 'zaddr'. Then the z_importviewingkey can be used with this output.
-z_exportwallet||Exports all wallet keys, for taddr and zaddr, in a human-readable format.  Overwriting an existing file is not permitted.
-z_getbalance||Returns the balance of a taddr or zaddr belonging to the node's wallet.
-z_getnewaddress||Returns a new shielded address for receiving payments.
-z_getoperationresult||Retrieve the result and status of an operation which has finished, and then remove the operation from memory.
-z_getoperationstatus||Get operation status and any associated result or error data.  The operation will remain in memory.
-z_gettotalbalance||Return the total value of funds stored in the node's wallet.
-z_importkey||Adds a zkey (as returned by z_exportkey) to your wallet.
-z_importviewingkey||Adds a viewing key (as returned by z_exportviewingkey) to your wallet.
-z_importwallet||Imports taddr and zaddr keys from a wallet export file (see z_exportwallet).
-z_listaddresses||Returns the list of Sprout and Sapling shielded addresses belonging to the wallet.
-z_listoperationids||Returns the list of operation ids currently known to the wallet.
-z_listreceivedbyaddress||Return a list of amounts received by a zaddr belonging to the node's wallet.
-z_listunspent||Returns array of unspent shielded notes with between minconf and maxconf (inclusive) confirmations.
-z_mergetoaddress||Merge multiple UTXOs and notes into a single UTXO or note.  Coinbase UTXOs are ignored; use `z_shieldcoinbase` to combine those into a single note.
-z_sendmany||Send multiple times. Amounts are decimal numbers with at most 8 digits of precision.
-z_shieldcoinbase||Shield transparent coinbase funds by sending to a shielded zaddr.  
-zcbenchmark||Runs a benchmark of the selected type samplecount times, returning the running times of each sample.
+[settxfee](#settxfee)||Set the transaction fee per kB.
+[signmessage](#signmessage)||Sign a message with the private key of an address.
+[z_exportkey](#z_exportkey)||Reveals the zkey corresponding to 'zaddr'. Then the z_importkey can be used with this output.
+[z_exportviewingkey](#z_exportviewingkey)||Reveals the viewing key corresponding to 'zaddr'. Then the z_importviewingkey can be used with this output.
+[z_exportwallet](#z_exportwallet)||Exports all wallet keys, for taddr and zaddr, in a human-readable format.  Overwriting an existing file is not permitted.
+[z_getbalance](#z_getbalance)||Returns the balance of a taddr or zaddr belonging to the node's wallet.
+[z_getnewaddress](#z_getnewaddress)||Returns a new shielded address for receiving payments.
+[z_getoperationresult](#z_getoperationresult)||Retrieve the result and status of an operation which has finished, and then remove the operation from memory.
+[z_getoperationstatus](#z_getoperationstatus)||Get operation status and any associated result or error data.  The operation will remain in memory.
+[z_gettotalbalance](#z_gettotalbalance)||Return the total value of funds stored in the node's wallet.
+[z_importkey](#z_importkey)||Adds a zkey (as returned by z_exportkey) to your wallet.
+[z_importviewingkey](#z_importviewingkey)||Adds a viewing key (as returned by z_exportviewingkey) to your wallet.
+[z_importwallet](#z_importwallet)||Imports taddr and zaddr keys from a wallet export file (see z_exportwallet).
+[z_listaddresses](#z_listaddresses)||Returns the list of Sprout and Sapling shielded addresses belonging to the wallet.
+[z_listoperationids](#z_listoperationids)||Returns the list of operation ids currently known to the wallet.
+[z_listreceivedbyaddress](#z_listreceivedbyaddress)||Return a list of amounts received by a zaddr belonging to the node's wallet.
+[z_listunspent](#z_listunspent)||Returns array of unspent shielded notes with between minconf and maxconf (inclusive) confirmations.
+[z_mergetoaddress](#z_mergetoaddress)||Merge multiple UTXOs and notes into a single UTXO or note.  Coinbase UTXOs are ignored; use `z_shieldcoinbase` to combine those into a single note.
+[z_sendmany](#z_sendmany)||Send multiple times. Amounts are decimal numbers with at most 8 digits of precision.
+[z_shieldcoinbase](#z_shieldcoinbase)||Shield transparent coinbase funds by sending to a shielded zaddr.  
+[zcbenchmark](#zcbenchmark)||Runs a benchmark of the selected type samplecount times, returning the running times of each sample.
 zcrawjoinsplit|Deprecated|Splices a joinsplit into rawtx. Inputs are unilaterally confidential.
 zcrawkeygen|Deprecated|Generate a zcaddr which can send and receive confidential values.
 zcrawreceive|Deprecated|Decrypts encryptednote and checks if the coin commitments are in the blockchain as indicated by the "exists" result.
 zcsamplejoinsplit|Deprecated|Perform a joinsplit and return the JSDescription.
+
 
 
 ------------------------------------------------------------------------------------------
