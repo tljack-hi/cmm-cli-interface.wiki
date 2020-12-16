@@ -690,7 +690,7 @@ $ ./commercium-cli getrawmempool true
 **Short Description:** Returns the txid and index where an output is spent.
 
 WARNING: getspentinfo is disabled.<br/>
-To enable it, restart zcashd with the following command line options:<br/>
+To enable it, restart commerciumd with the following command line options:<br/>
 -experimentalfeatures and -insightexplorer<br/>
 
 Alternatively add these two lines to the commercium.conf file:<br/>
@@ -698,17 +698,21 @@ experimentalfeatures=1<br/>
 insightexplorer=1<br/>
 
 **Arguments:**<br/>
-{<br/>
-  "txid" (string) The hex string of the txid<br/>
-  "index" (number) The start block height<br/>
-}<br/>
+```
+{
+  "txid" (string) The hex string of the txid
+  "index" (number) The start block height
+}
+```
 
 **Result:**<br/>
-{<br/>
-  "txid"  (string) The transaction id<br/>
-  "index"  (number) The spending input index<br/>
-  ,...<br/>
-}<br/>
+```
+{
+  "txid"  (string) The transaction id
+  "index"  (number) The spending input index
+  ,...
+}
+```
 
 **Examples:**<br/>
 ```
