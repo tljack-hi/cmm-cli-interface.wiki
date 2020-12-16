@@ -74,9 +74,9 @@ obfuscation|Obsolete|Obfuscation is not supported any more. User Zerocoin
 Function|Status|Short Description
 ---------------------|------|---------------------------------------------------
 [getalldata](#getalldata)||Returns all data about the account.
-[getinfo](#getinfo)||Returns an object containing various state info.   
-[help](#help)||Get help for function
-[stop](#stop)||Stop the commerciumd daemon
+[getinfo](#getinfo)||Returns an object containing various state information.
+[help](#help)||List all commands, or get help for a specified command.
+[stop](#stop)||Stop the commerciumd daemon.
 
 ## Disclosure
 Function|Status|Short Description
@@ -1682,7 +1682,7 @@ $ ./commercium-cli getalldata 0
 
 **Short Description:** Returns an object containing various state information.                                                                                                              
 
-**Result:**</ br>
+**Result:**<br/>
 ```
 {                                                                                                                                                             
   "version": xxxxx,           (numeric) the server version                                                                                                    
@@ -1704,7 +1704,7 @@ $ ./commercium-cli getalldata 0
 }                                                                                                                                                             
 ```
 
-**Examples:**</ br>
+**Examples:**<br/>
 ```                                                                                                                                                 
 $ ./commercium-cli getinfo
 {
@@ -1729,7 +1729,28 @@ $ ./commercium-cli getinfo
 ```
 
 ### help
+**Usage:** help ( "command" )
+**Short Description:** List all commands, or get help for a specified command.
+
+**Arguments:**<br/>
+1. "command"     (string, optional) The command to get help on
+
+**Result:**<br/>
+"text"     (string) The help text
+
+**Examples:**<br/>
 ```
+$ ./commercium-cli help help
+help ( "command" )
+
+List all commands, or get help for a specified command.
+
+Arguments:
+1. "command"     (string, optional) The command to get help on
+
+Result:
+"text"     (string) The help text
+
 ```
 
 ### stop
