@@ -1729,7 +1729,9 @@ $ ./commercium-cli getinfo
 ```
 
 ### help
+
 **Usage:** help ( "command" )
+
 **Short Description:** List all commands, or get help for a specified command.
 
 **Arguments:**<br/>
@@ -1750,7 +1752,6 @@ Arguments:
 
 Result:
 "text"     (string) The help text
-
 ```
 
 ### stop
