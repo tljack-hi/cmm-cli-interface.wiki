@@ -1,8 +1,5 @@
 Welcome to the cmm-cli-interface wiki!
 
-[Home](Home)<br/>
-[Commercium-cli Help](Commercium-cli-Help)
-
 # commercium-cli - linux based use
 
 Notes on setting up and maintaining commercium masternodes using the commercium-cli command line interface on linux
@@ -34,7 +31,7 @@ Transparent|
 
 Command|Short Description
 ------------|-------------------------------------------------------
-getnewaddress|Returns a new Commercium address for receiving payments.
+[getnewaddress](#getnewaddress)|Returns a new Commercium address for receiving payments.
 gettransaction|Get detailed information about in-wallet transaction  <txid>.
 masternode list | Print list of all known masternodes
 masternode winners|Print list of masternode winners
