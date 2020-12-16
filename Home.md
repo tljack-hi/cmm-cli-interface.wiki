@@ -1,6 +1,7 @@
 Welcome to the cmm-cli-interface wiki!
 
-[Commercium-cli Help](https://github.com/tljack-hi/cmm-cli-interface/wiki/Commercium-cli-Help)
+[Home](Home)<br/>
+[Commercium-cli Help](Commercium-cli-Help)
 
 # commercium-cli - linux based use
 
