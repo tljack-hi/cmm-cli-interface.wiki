@@ -1,12 +1,5 @@
 # Commercium-cli Help
 
-Welcome to the cmm-cli-interface wiki!
-
-
-
-# Overview of Functions
-
-
 ## Addressindex
 
 Function|Status|Short Description
