@@ -150,7 +150,7 @@ Function|Status|Short Description
 getaccount|Deprecated|Returns the account associated with the given address.
 getaccountaddress|Deprecated|Returns the account associated with the given address.
 getaddressesbyaccount|Deprecated|Returns the list of addresses for the given account.
-[getbalance](#getbalance)||Returns a new Commercium address for receiving payments.
+[getbalance](#getbalance)||Returns the server's total available balance.
 [getnewaddress](#getnewaddress)||Returns a new Commercium address for receiving payments.
 [getrawchangeaddress](#getrawchangeaddress)||Returns a new Commercium address, for receiving change. This is for use with raw transactions, NOT normal use.
 getreceivedbyaccount|Deprecated|Returns the total amount received by addresses with <account> in transactions with at least [minconf] confirmations.
@@ -3205,27 +3205,27 @@ Examples:
 ```
 
 ### getbalance
-```
-getbalance ( "account" minconf includeWatchonly )
 
-Returns the server's total available balance.
+**Usage:** getbalance ( "account" minconf includeWatchonly )
 
-Arguments:
-1. "account"      (string, optional) DEPRECATED. If provided, it MUST be set to the empty string "" or to the string "*", either of which will give the total available balance. Passing any other string will result in an error.
+**Short Description:** Returns the server's total available balance.
+
+**Arguments:**<br/>
+1. "account"        (string, optional) DEPRECATED. If provided, it MUST be set to the empty string "" or to the string "*", either of which will give the total available balance. Passing any other string will result in an error.
 2. minconf          (numeric, optional, default=1) Only include transactions confirmed at least this many times.
 3. includeWatchonly (bool, optional, default=false) Also include balance in watchonly addresses (see 'importaddress')
 
-Result:
+**Result:**<br/>
 amount              (numeric) The total amount in CMM received for this account.
 
-Examples:
+**Examples:**<br/>
+The total amount in the wallet<br/>
+`$ ./commercium-cli getbalance`
 
-The total amount in the wallet
-> commercium-cli getbalance
+The total amount in the wallet at least 5 blocks confirmed<br/>
+`$ ./commercium-cli getbalance "*" 6`
 
-The total amount in the wallet at least 5 blocks confirmed
-> commercium-cli getbalance "*" 6
-
+```
 As a json rpc call
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbalance", "params": ["*", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
 ```
