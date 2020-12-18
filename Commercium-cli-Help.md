@@ -731,17 +731,18 @@ Unable to get spent info
 ```
 
 ### gettxout
-```
-gettxout "txid" n ( includemempool )
 
-Returns details about an unspent transaction output.
+**Usage:** gettxout "txid" n ( includemempool )
 
-Arguments:
+**Short Description:** Returns details about an unspent transaction output.
+
+**Arguments:**<br/>
 1. "txid"       (string, required) The transaction id
 2. n              (numeric, required) vout value
 3. includemempool  (boolean, optional) Whether to include the mempool
 
-Result:
+**Result:**<br/>
+```
 {
   "bestblock" : "hash",    (string) the block hash
   "confirmations" : n,       (numeric) The number of confirmations
@@ -759,24 +760,60 @@ Result:
   "version" : n,              (numeric) The version
   "coinbase" : true|false     (boolean) Coinbase or not
 }
+```
 
-Examples:
+**Examples:**<br/>
 
 Get unspent transactions
-> commercium-cli listunspent
+```
+$ ./commercium-cli listunspent
+[
+  ...,
+  {
+    "txid": "244ea6209284ae6ae65d3e69e02ee695d2efe614e62b56fa468fe23ec07689ff",
+    "vout": 1,
+    "generated": true,
+    "address": "CH3GP1YZzWja38oMhPA2RRDa2fGxT1U49F",
+    "account": "",
+    "scriptPubKey": "76a914064feec236a6897e6519a1a04aa3700a033d11ef88ac",
+    "amount": 1.80000000,
+    "confirmations": 260,
+    "spendable": true
+  }
+]
+```
 
 View the details
-> commercium-cli gettxout "txid" 1
+```
+$ ./commercium-cli gettxout "244ea6209284ae6ae65d3e69e02ee695d2efe614e62b56fa468fe23ec07689ff" 1
+{
+  "bestblock": "000000b914221b3aacb90442086df7061fee9548ff96910f27314ca9c156118f",
+  "confirmations": 262,
+  "value": 1.80000000,
+  "scriptPubKey": {
+    "asm": "OP_DUP OP_HASH160 064feec236a6897e6519a1a04aa3700a033d11ef OP_EQUALVERIFY OP_CHECKSIG",
+    "hex": "76a914064feec236a6897e6519a1a04aa3700a033d11ef88ac",
+    "reqSigs": 1,
+    "type": "pubkeyhash",
+    "addresses": [
+      "CH3GP1YZzWja38oMhPA2RRDa2fGxT1U49F"
+    ]
+  },
+  "version": 4,
+  "coinbase": true
+}
+```
 
 As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettxout", "params": ["txid", 1] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+```
+$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettxout", "params": ["txid", 1] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### gettxoutproof
-```
-gettxoutproof ["txid",...] ( blockhash )
 
-Returns a hex-encoded proof that "txid" was included in a block.
+**Usage:** gettxoutproof ["txid",...] ( blockhash )
+
+**Short Description:** Returns a hex-encoded proof that "txid" was included in a block.
 
 NOTE: By default this function only works sometimes. This is when there is an
 unspent output in the utxo for this transaction. To make it always work,
@@ -785,26 +822,28 @@ specify the block in which the transaction is included in manually (by blockhash
 
 Return the raw transaction data.
 
-Arguments:
+**Arguments:**<br/>
 1. "txids"       (string) A json array of txids to filter
+```
     [
       "txid"     (string) A transaction hash
       ,...
     ]
+```
 2. "block hash"  (string, optional) If specified, looks for txid in the block with this hash
 
-Result:
+**Result:**<br/>
 "data"           (string) A string that is a serialized, hex-encoded data for the proof.
-```
 
 ### gettxoutsetinfo		
-```
-gettxoutsetinfo
 
-Returns statistics about the unspent transaction output set.
+**Usage:** gettxoutsetinfo
+
+**Short Description:** Returns statistics about the unspent transaction output set.
 Note this call may take some time.
 
-Result:
+**Result:**<br/>
+```
 {
   "height":n,     (numeric) The current block height (index)
   "bestblock": "hex",   (string) the best block hash hex
@@ -814,8 +853,10 @@ Result:
   "hash_serialized": "hash",   (string) The serialized hash
   "total_amount": x.xxx          (numeric) The total amount
 }
+```
 
-Examples:
+**Examples:**<br/>
+```
 $ ./commercium-cli gettxoutsetinfo
 {
   "height": 998205,
@@ -826,43 +867,40 @@ $ ./commercium-cli gettxoutsetinfo
   "hash_serialized": "face963c43e60de3e01da5972be7c6bc892eaad0744d786e8005df66c20c94b8",
   "total_amount": 46925381.08576597
 }
-
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettxoutsetinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+`$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettxoutsetinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### verifychain
-```
-verifychain ( checklevel numblocks )
 
-Verifies blockchain database.
+**Usage:** verifychain ( checklevel numblocks )
 
-Arguments:
+**Short Description:** Verifies blockchain database.
+
+**Arguments:**<br/>
 1. checklevel   (numeric, optional, 0-4, default=3) How thorough the block verification is.
 2. numblocks    (numeric, optional, default=288, 0=all) The number of blocks to check.
 
-Result:
+**Result:**<br/>
 true|false       (boolean) Verified or not
 
-Examples:
-$ ./commercium-cli verifychain
-true
+**Examples:**<br/>
+`$ ./commercium-cli verifychain
+true`
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "verifychain", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+`$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "verifychain", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### verifytxoutproof
-```
-verifytxoutproof "proof"
 
-Verifies that a proof points to a transaction in a block, returning the transaction it commits to
-and throwing an RPC error if the block is not in our best chain
+**Usage:** verifytxoutproof "proof"
 
-Arguments:
+**Short Description:** Verifies that a proof points to a transaction in a block, returning the transaction it commits to and throwing an RPC error if the block is not in our best chain
+
+**Arguments:**<br/>
 1. "proof"    (string, required) The hex-encoded proof generated by gettxoutproof
 
-Result:
+**Result:**<br/>
 ["txid"]      (array, strings) The txid(s) which the proof commits to, or empty array if the proof is invalid
-```
 
 ## Commercium
 
@@ -3258,14 +3296,16 @@ amount              (numeric) The total amount in CMM received for this account.
 
 **Examples:**<br/>
 The total amount in the wallet<br/>
-`$ ./commercium-cli getbalance`
+`$ ./commercium-cli getbalance
+11460.50512376`
 
 The total amount in the wallet at least 5 blocks confirmed<br/>
-`$ ./commercium-cli getbalance "*" 6`
+`$ ./commercium-cli getbalance "*" 6
+11460.50512376`
 
-```
 As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbalance", "params": ["*", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+```
+curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbalance", "params": ["*", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getnewaddress
