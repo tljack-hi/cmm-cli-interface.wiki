@@ -3501,27 +3501,25 @@ $ `./commercium-cli importprivkey "mykey" "testing" false`
 As a JSON-RPC call
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "importprivkey", "params": ["mykey", "testing", false] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-
 ### importwallet
-```
-importwallet "filename"
 
-Imports taddr keys from a wallet dump file (see dumpwallet).
+**Usage:** importwallet "filename"
 
-Arguments:
+**Short Description:** Imports taddr keys from a wallet dump file (see dumpwallet).
+
+**Arguments:**<br/>
 1. "filename"    (string, required) The wallet file
 
-Examples:
+**Examples:**<br/>
 
 Dump the wallet
-> commercium-cli dumpwallet "nameofbackup"
+$ `./commercium-cli dumpwallet "nameofbackup"`
 
 Import the wallet
-> commercium-cli importwallet "path/to/exportdir/nameofbackup"
+$ `./commercium-cli importwallet "path/to/exportdir/nameofbackup"`
 
 Import using the json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "importwallet", "params": ["path/to/exportdir/nameofbackup"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "importwallet", "params": ["path/to/exportdir/nameofbackup"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### keypoolrefill
 ```
