@@ -3886,7 +3886,7 @@ $ ./commercium-cli listreceivedbyaddress 6 true
     "txids": [
     ]
   }
-
+```
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listreceivedbyaddress", "params": [6, true, true] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### listsinceblock
