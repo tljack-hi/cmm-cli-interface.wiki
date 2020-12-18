@@ -3927,8 +3927,8 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 **Examples:**<br/>
 These commands take a while to run and the output is very long. These examples have all been pruned heavily.
 
-$ `./commercium-cli listsinceblock
 ```
+$ ./commercium-cli listsinceblock
 {
   "transactions": [
     {
@@ -3976,7 +3976,9 @@ $ `./commercium-cli listsinceblock
   ],
   "lastblock": "0000006a49806e0d466c2985628bea882f5b76741f209c214f3037c7589224e2"
 }
+```
 
+```
 $ ./commercium-cli listsinceblock "000000000000000bacf66f7497b7dc45ef753ee9a7d38571037cdb1a57f663ad" 
 {
   "transactions": [
@@ -4030,24 +4032,24 @@ $ ./commercium-cli listsinceblock "000000000000000bacf66f7497b7dc45ef753ee9a7d38
   ],
   "lastblock": "0000001ad83f8ad2eefe5b8ab31446b57a7c37d0490da8dc358402473cdda4e3"
 }
-
 ```
+
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listsinceblock", "params": ["000000000000000bacf66f7497b7dc45ef753ee9a7d38571037cdb1a57f663ad", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-
 ### listtransactions
-```
-listtransactions ( "account" count from includeWatchonly)
 
-Returns up to 'count' most recent transactions skipping the first 'from' transactions for account 'account'.
+**Usage:** listtransactions ( "account" count from includeWatchonly)
 
-Arguments:
+**Short Description:** Returns up to 'count' most recent transactions skipping the first 'from' transactions for account 'account'.
+
+**Arguments:**<br/>
 1. "account"    (string, optional) DEPRECATED. The account name. Should be "*".
 2. count          (numeric, optional, default=10) The number of transactions to return
 3. from           (numeric, optional, default=0) The number of transactions to skip
 4. includeWatchonly (bool, optional, default=false) Include transactions to watchonly addresses (see 'importaddress')
 
-Result:
+**Result:**<br/>
+```
 [
   {
     "account":"accountname",       (string) DEPRECATED. The account name associated with the transaction.
@@ -4081,18 +4083,19 @@ Result:
     "size": n,                (numeric) Transaction size in bytes
   }
 ]
-
-Examples:
-
-List the most recent 10 transactions in the systems
-> commercium-cli listtransactions
-
-List transactions 100 to 120
-> commercium-cli listtransactions "*" 20 100
-
-As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listtransactions", "params": ["*", 20, 100] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+
+List the most recent 10 transactions in the systems<br/>
+$ `./commercium-cli listtransactions`
+
+List transactions 100 to 120<br/>
+$ `./commercium-cli listtransactions "*" 20 100`
+
+As a json rpc call<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listtransactions", "params": ["*", 20, 100] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 ### listunspent
 ```
