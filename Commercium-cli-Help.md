@@ -3034,124 +3034,128 @@ Examples:
 ## Wallet
 
 ### addmultisigaddress
-```
-addmultisigaddress nrequired ["key",...] ( "account" )
 
-Add a nrequired-to-sign multisignature address to the wallet.
+**Usage:** addmultisigaddress nrequired ["key",...] ( "account" )
+
+**Short Description:** Add a nrequired-to-sign multisignature address to the wallet.
 Each key is a Commercium address or hex-encoded public key.
 If 'account' is specified (DEPRECATED), assign address to that account.
 
-Arguments:
+**Arguments:**<br/>
 1. nrequired        (numeric, required) The number of required signatures out of the n keys or addresses.
 2. "keysobject"   (string, required) A json array of Commercium addresses or hex-encoded public keys
+```
      [
        "address"  (string) Commercium address or hex-encoded public key
        ...,
      ]
+```
 3. "account"      (string, optional) DEPRECATED. If provided, MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
 
-Result:
+**Result:**<br/>
 "commerciumaddress"  (string) A Commercium address associated with the keys.
 
-Examples:
-
+**Examples:**<br/>
+```
 Add a multisig address from 2 addresses
 > commercium-cli addmultisigaddress 2 "[\"t16sSauSf5pF2UkUwvKGq4qjNRzBZYqgEL5\",\"t171sgjn4YtPu27adkKGrdDwzRTxnRkBfKV\"]"
 
 As json rpc call
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "addmultisigaddress", "params": [2, "[\"t16sSauSf5pF2UkUwvKGq4qjNRzBZYqgEL5\",\"t171sgjn4YtPu27adkKGrdDwzRTxnRkBfKV\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
-
 ### backupwallet
-```
-backupwallet "destination"
 
-Safely copies wallet.dat to destination filename
+**Usage:** backupwallet "destination"
 
-Arguments:
+**Short Description:** Safely copies wallet.dat to destination filename
+
+**Arguments:**<br/>
 1. "destination"   (string, required) The destination filename, saved in the directory set by -exportdir option.
 
-Result:
+**Result:**<br/>
 "path"             (string) The full path of the destination file
 
-Examples:
+**Examples:**<br/>
+```
 > commercium-cli backupwallet "backupdata"
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "backupwallet", "params": ["backupdata"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
-
 ### dumpprivkey
-```
-dumpprivkey "t-addr"
+**Usage:** dumpprivkey "t-addr"
 
-Reveals the private key corresponding to 't-addr'.
+**Short Description:** Reveals the private key corresponding to 't-addr'.
 Then the importprivkey can be used with this output
 
-Arguments:
+**Arguments:**<br/>
 1. "t-addr"   (string, required) The transparent address for the private key
 
-Result:
+**Result:**<br/>
 "key"         (string) The private key
 
-Examples:
+**Examples:**<br/>
+```
 > commercium-cli dumpprivkey "myaddress"
 > commercium-cli importprivkey "mykey"
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "dumpprivkey", "params": ["myaddress"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### dumpwallet
-```
-dumpwallet "filename"
+**Usage:** dumpwallet "filename"
 
-Dumps taddr wallet keys in a human-readable format.  Overwriting an existing file is not permitted.
+**Short Description:** Dumps taddr wallet keys in a human-readable format.  Overwriting an existing file is not permitted.
 
-Arguments:
+**Arguments:**<br/>
 1. "filename"    (string, required) The filename, saved in folder set by commerciumd -exportdir option
 
-Result:
+**Result:**<br/>
 "path"           (string) The full path of the destination file
 
-Examples:
-> commercium-cli dumpwallet "test"
+**Examples:**<br/>
+```
+$ ./commercium-cli dumpwallet "test"
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "dumpwallet", "params": ["test"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
-
 ### encryptwallet
-```
-encryptwallet "passphrase"
 
-WARNING: encryptwallet is disabled.
-To enable it, restart zcashd with the -experimentalfeatures and
--developerencryptwallet commandline options, or add these two lines
-to the zcash.conf file:
+**Usage:** encryptwallet "passphrase"
 
-experimentalfeatures=1
-developerencryptwallet=1
+**Short Description:** Encrypts the wallet with 'passphrase'. 
 
-Encrypts the wallet with 'passphrase'. This is for first time encryption.
+This is for first time encryption.
 After this, any calls that interact with private keys such as sending or signing
 will require the passphrase to be set prior the making these calls.
 Use the walletpassphrase call for this, and then walletlock call.
 If the wallet is already encrypted, use the walletpassphrasechange call.
 Note that this will shutdown the server.
 
-Arguments:
+WARNING: encryptwallet is disabled.
+To enable it, restart zcashd with the -experimentalfeatures and
+-developerencryptwallet commandline options, or add these two lines
+to the zcash.conf file:
+
+```
+experimentalfeatures=1
+developerencryptwallet=1
+```
+**Arguments:**<br/>
 1. "passphrase"    (string) The pass phrase to encrypt the wallet with. It must be at least 1 character, but should be long.
 
-Examples:
+**Examples:**<br/>
 
-Encrypt you wallet
-> commercium-cli encryptwallet "my pass phrase"
+Encrypt you wallet<br/>
+`./commercium-cli encryptwallet "my pass phrase"`
 
-Now set the passphrase to use the wallet, such as for signing or sending Commercium
-> commercium-cli walletpassphrase "my pass phrase"
+Now set the passphrase to use the wallet, such as for signing or sending Commercium<br/>
+`./commercium-cli walletpassphrase "my pass phrase"`
 
-Now we can so something like sign
-> commercium-cli signmessage "commerciumaddress" "test message"
+Now we can so something like sign<br/>
+`./commercium-cli signmessage "commerciumaddress" "test message"`
 
-Now lock the wallet again by removing the passphrase
-> commercium-cli walletlock
+Now lock the wallet again by removing the passphrase<br/>
+`./commercium-cli walletlock`
 
-As a json rpc call
+As a json rpc call<br/>
+```
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "encryptwallet", "params": ["my pass phrase"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
