@@ -3193,9 +3193,9 @@ Now lock the wallet again by removing the passphrase<br/>
 `./commercium-cli walletlock`
 
 As a json rpc call<br/>
-```
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "encryptwallet", "params": ["my pass phrase"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+`
+$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "encryptwallet", "params": ["my pass phrase"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 ### getaccount
 
@@ -3215,9 +3215,10 @@ $ ./commercium-cli getaccount "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"
 error code: -5
 error message:
 Invalid Commercium address
-
-$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaccount", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaccount", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 ### getaccountaddress
 
@@ -3241,9 +3242,8 @@ $ ./commercium-cli getaccount "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"
 error code: -11
 error message:
 Accounts are unsupported
-
-$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaccount", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+`$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaccount", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getaddressesbyaccount
 
@@ -3276,9 +3276,9 @@ $ ./commercium-cli getaddressesbyaccount ""
   "CKLMnEJawT39keuGPDeLtLjLhYv3e374oG",
   "Cfk1wq55KCq25FQWkbae7pWK8qan6fqVZf"
 ]
-
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressesbyaccount", "params": ["tabby"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+`$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressesbyaccount", "params": ["tabby"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getbalance
 
@@ -3305,11 +3305,8 @@ The total amount in the wallet at least 5 blocks confirmed<br/>
 $ ./commercium-cli getbalance "*" 6
 11460.50512376`
 ```
-
-As a json rpc call
-```
-curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbalance", "params": ["*", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+As a json rpc call<br/>
+`curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbalance", "params": ["*", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getnewaddress
 
@@ -3337,11 +3334,9 @@ This is for use with raw transactions, NOT normal use.
 "address"    (string) The address
 
 **Examples:**<br/>
-```
-$ ./commercium-cli getrawchangeaddress
+$ `./commercium-cli getrawchangeaddress`
 
-$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getrawchangeaddress", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getrawchangeaddress", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getreceivedbyaccount
 
@@ -3351,10 +3346,10 @@ $ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "met
 
 **Arguments:**<br/>
 1. "account"      (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
-2. minconf          (numeric, optional, default=1) Only include transactions confirmed at least this many times.
+2. minconf        (numeric, optional, default=1) Only include transactions confirmed at least this many times.
 
 **Result:**<br/>
-amount              (numeric) The total amount in CMM received for this account.
+amount            (numeric) The total amount in CMM received for this account.
 
 **Examples:**<br/>
 Amount received by the default account with at least 1 confirmation
@@ -3369,9 +3364,8 @@ Accounts are unsupported
 ```
 
 As a json rpc call
-```
-$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaccount", "params": ["tabby", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaccount", "params": ["tabby", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 ### getreceivedbyaddress
 
 **Usage:** getreceivedbyaddress "commerciumaddress" ( minconf )
@@ -3406,9 +3400,7 @@ $ ./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9" 6
 ```
 
 As a json rpc call
-```
-$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaddress", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaddress", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### gettransaction
 
@@ -3486,9 +3478,9 @@ $ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "met
   ],
   "hex": "0400008085202f89010000000000000000000000000000000000000000000000000000000000000000ffffffff2e039a490f00434d4d20526170746f7220506f6f6c20687474703a2f2f636d6d2e726170746f72706f6f6c2e6f7267ffffffff0400e6df0c000000001976a91478115c572a4a3968453b183c14c6d8f1a32eb34688ac0095ba0a000000001976a914064feec236a6897e6519a1a04aa3700a033d11ef88ac80841e00000000001976a9143adb00cb0a125701daa95eeb29996543d124b15e88ac80841e00000000001976a9146c3b0f68770acbd6fdd8cf155151821b04a6512c88ac00000000000000000000000000000000000000"
 }
-
-$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettransaction", "params": ["1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettransaction", "params": ["1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getunconfirmedbalance
 
@@ -4054,9 +4046,9 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
   {
     "account":"accountname",       (string) DEPRECATED. The account name associated with the transaction.
                                                 It will be "" for the default account.
-    "address":"commerciumaddress",    (string) The Commercium address of the transaction. Not present for
+    "address":"commerciumaddress", (string) The Commercium address of the transaction. Not present for
                                                 move transactions (category = move).
-    "category":"send|receive|move", (string) The transaction category. 'move' is a local (off blockchain)
+    "category":"send|receive|move",(string) The transaction category. 'move' is a local (off blockchain)
                                                 transaction between accounts, and not associated with an address,
                                                 transaction id or block. 'send' and 'receive' transactions are
                                                 associated with an address, transaction id and block details
@@ -4086,37 +4078,109 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 ```
 
 **Examples:**<br/>
-
 List the most recent 10 transactions in the systems<br/>
-$ `./commercium-cli listtransactions`
+```
+$ ./commercium-cli listtransactions
+[
+  {
+    "account": "",
+    "address": "CagACW6teJ1igEHyN4T3aAKdPxE7iR3iii",
+    "category": "immature",
+    "amount": 1.80000000,
+    "vout": 1,
+    "confirmations": 24,
+    "generated": true,
+    "blockhash": "00000005b900af51f083feb79f566b9ae2d78e7ae8d611c28706d6c2c589b5ea",
+    "blockindex": 0,
+    "blocktime": 1608326543,
+    "expiryheight": 0,
+    "txid": "9fbf9f6410b341a4cecf2c4a530ff7b0e79b4c962511aa27a89cfd6b1834e03d",
+    "walletconflicts": [
+    ],
+    "time": 1608326543,
+    "timereceived": 1608326554,
+    "vjoinsplit": [
+    ],
+    "size": 197
+  },
+  ...
+]
+```
 
-List transactions 100 to 120<br/>
-$ `./commercium-cli listtransactions "*" 20 100`
-
+List transactions 100 to 101<br/>
+```
+$ ./commercium-cli listtransactions "*" 2 100
+[
+  {
+    "account": "",
+    "address": "CH3GP1YZzWja38oMhPA2RRDa2fGxT1U49F",
+    "category": "generate",
+    "amount": 1.80000000,
+    "vout": 1,
+    "confirmations": 240,
+    "generated": true,
+    "blockhash": "00000028639d430dbfdbaf6290634338d87ec582d25a61c83b5d42fde95ac48f",
+    "blockindex": 0,
+    "blocktime": 1608312994,
+    "expiryheight": 0,
+    "txid": "4c858d4b616b930e72e349d3ec6b4885e146580f944dd9c818954db9f7bd1dc1",
+    "walletconflicts": [
+    ],
+    "time": 1608312994,
+    "timereceived": 1608313020,
+    "vjoinsplit": [
+    ],
+    "size": 197
+  },
+  {
+    "account": "",
+    "address": "CQ88NBxV3ipfVAPKpKe2REY1CoHPug9TeT",
+    "category": "generate",
+    "amount": 1.80000000,
+    "vout": 1,
+    "confirmations": 237,
+    "generated": true,
+    "blockhash": "00000069e905eb2043b4925f98a38c35d2f43add6e0bc57cd4bfe5aa278b46c3",
+    "blockindex": 0,
+    "blocktime": 1608313179,
+    "expiryheight": 0,
+    "txid": "dd0aa48a6833d77e2115bcac7e996b82eba08b2b20f06c8fa0999c512d0c4602",
+    "walletconflicts": [
+    ],
+    "time": 1608313179,
+    "timereceived": 1608313192,
+    "vjoinsplit": [
+    ],
+    "size": 197
+  }
+]
+```
 As a json rpc call<br/>
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listtransactions", "params": ["*", 20, 100] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-
 ### listunspent
-```
-listunspent ( minconf maxconf  ["address",...] )
 
-Returns array of unspent transaction outputs
+**Usage:** listunspent ( minconf maxconf  ["address",...] )
+
+**Short Description:** Returns array of unspent transaction outputs
 with between minconf and maxconf (inclusive) confirmations.
 Optionally filter to only include txouts paid to specified addresses.
 Results are an array of Objects, each of which has:
 {txid, vout, scriptPubKey, amount, confirmations}
 
-Arguments:
+**Arguments:**<br/>
 1. minconf          (numeric, optional, default=1) The minimum confirmations to filter
 2. maxconf          (numeric, optional, default=9999999) The maximum confirmations to filter
 3. "addresses"    (string) A json array of Commercium addresses to filter
+```
     [
       "address"   (string) Commercium address
       ,...
     ]
+```
 
-Result
+**Result:**<br/>
+```
 [                   (array of json object)
   {
     "txid" : "txid",          (string) the transaction id
@@ -4132,28 +4196,86 @@ Result
   }
   ,...
 ]
-
-Examples
-> commercium-cli listunspent
-> commercium-cli listunspent 6 9999999 "[\"t1PGFqEzfmQch1gKD3ra4k18PNj3tTUUSqg\",\"t1LtvqCaApEdUGFkpKMM4MstjcaL4dKg8SP\"]"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listunspent", "params": [6, 9999999 "[\"t1PGFqEzfmQch1gKD3ra4k18PNj3tTUUSqg\",\"t1LtvqCaApEdUGFkpKMM4MstjcaL4dKg8SP\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+These produce a lot of output, so the examples are heavily prunned.
+```
+$ ./commercium-cli listunspent
+[
+  {
+    "txid": "cd0dc7a93cf366affe5e8e274b37744c9f7c8ef56beb01cebbbd02f77747a700",
+    "vout": 1,
+    "generated": true,
+    "address": "CH3GP1YZzWja38oMhPA2RRDa2fGxT1U49F",
+    "account": "",
+    "scriptPubKey": "76a914064feec236a6897e6519a1a04aa3700a033d11ef88ac",
+    "amount": 1.80000000,
+    "confirmations": 399,
+    "spendable": true
+  },
+  {
+    "txid": "0c99b99deb7f72fdf5e1819993401eb1a31a4fe6c682c536be7f8fcab781ea00",
+    "vout": 1,
+    "generated": true,
+    "address": "CYMFPvmhcLYNvvvNxEMPVNrmqTTATocvKp",
+    "account": "",
+    "scriptPubKey": "76a914ae407c3414ff79f9fc01f8614269af46badac78d88ac",
+    "amount": 1.80000000,
+    "confirmations": 565,
+    "spendable": true
+  },
+  ...
+]
+```
+
+```
+$ ./commercium-cli listunspent 6 9999999 "[\"CYMFPvmhcLYNvvvNxEMPVNrmqTTATocvKp\",\"CH3GP1YZzWja38oMhPA2RRDa2fGxT1U49F\"]"
+
+[
+  {
+    "txid": "cd0dc7a93cf366affe5e8e274b37744c9f7c8ef56beb01cebbbd02f77747a700",
+    "vout": 1,
+    "generated": true,
+    "address": "CH3GP1YZzWja38oMhPA2RRDa2fGxT1U49F",
+    "account": "",
+    "scriptPubKey": "76a914064feec236a6897e6519a1a04aa3700a033d11ef88ac",
+    "amount": 1.80000000,
+    "confirmations": 400,
+    "spendable": true
+  },
+  ...
+  {
+    "txid": "244ea6209284ae6ae65d3e69e02ee695d2efe614e62b56fa468fe23ec07689ff",
+    "vout": 1,
+    "generated": true,
+    "address": "CH3GP1YZzWja38oMhPA2RRDa2fGxT1U49F",
+    "account": "",
+    "scriptPubKey": "76a914064feec236a6897e6519a1a04aa3700a033d11ef88ac",
+    "amount": 1.80000000,
+    "confirmations": 324,
+    "spendable": true
+  }
+]
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listunspent", "params": [6, 9999999 "[\"t1PGFqEzfmQch1gKD3ra4k18PNj3tTUUSqg\",\"t1LtvqCaApEdUGFkpKMM4MstjcaL4dKg8SP\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### lockunspent
-```
-tim@maui:commercium-v3$ ./commercium-cli help lockunspent
-lockunspent unlock [{"txid":"txid","vout":n},...]
 
-Updates list of temporarily unspendable outputs.
+**Usage:** lockunspent unlock [{"txid":"txid","vout":n},...]
+
+**Short Description:** Updates list of temporarily unspendable outputs.
 Temporarily lock (unlock=false) or unlock (unlock=true) specified transaction outputs.
 A locked transaction output will not be chosen by automatic coin selection, when spending Commercium.
 Locks are stored in memory only. Nodes start with zero locked outputs, and the locked output list
 is always cleared (by virtue of process exit) when a node stops or fails.
 Also see the listunspent call
 
-Arguments:
+**Arguments:**<br/>
 1. unlock            (boolean, required) Whether to unlock (true) or lock (false) the specified transactions
 2. "transactions"  (string, required) A json array of objects. Each object the txid (string) vout (numeric)
+```
      [           (json array of json objects)
        {
          "txid":"id",    (string) The transaction id
@@ -4161,27 +4283,27 @@ Arguments:
        }
        ,...
      ]
+```
 
-Result:
+**Result:**<br/>
 true|false    (boolean) Whether the command was successful or not
 
-Examples:
+**Examples:**<br/>
+List the unspent transactions<br/>
+$ `./commercium-cli listunspent`
 
-List the unspent transactions
-> commercium-cli listunspent
+Lock an unspent transaction<br/>
+$ `./commercium-cli lockunspent false "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"`
 
-Lock an unspent transaction
-> commercium-cli lockunspent false "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"
+List the locked transactions<br/>
+$ `./commercium-cli listlockunspent`
 
-List the locked transactions
-> commercium-cli listlockunspent
+Unlock the transaction again<br/>
+$ `.\commercium-cli lockunspent true "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"`
 
-Unlock the transaction again
-> commercium-cli lockunspent true "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"
+As a json rpc call<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "lockunspent", "params": [false, "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "lockunspent", "params": [false, "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
 
 ### move
 ```
