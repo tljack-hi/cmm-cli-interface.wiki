@@ -4858,8 +4858,9 @@ Result
 Examples
 > commercium-cli z_listunspent
 > commercium-cli z_listunspent 6 9999999 false "[\"ztbx5DLDxa5ZLFTchHhoPNkKs57QzSyib6UqXpEdy76T1aUdFxJt1w9318Z8DJ73XzbnWHKEZP9Yjg712N5kMmP4QzS9iC9\",\"ztfaW34Gj9FrnGUEf833ywDVL62NWXBM81u6EQnM6VR45eYnXhwztecW1SjxA7JrmAXKJhxhj3vDNEpVCQoSvVoSpmbhtjf\"]"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_listunspent", "params": [6 9999999 false "[\"ztbx5DLDxa5ZLFTchHhoPNkKs57QzSyib6UqXpEdy76T1aUdFxJt1w9318Z8DJ73XzbnWHKEZP9Yjg712N5kMmP4QzS9iC9\",\"ztfaW34Gj9FrnGUEf833ywDVL62NWXBM81u6EQnM6VR45eYnXhwztecW1SjxA7JrmAXKJhxhj3vDNEpVCQoSvVoSpmbhtjf\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_listunspent", "params": [6 9999999 false "[\"ztbx5DLDxa5ZLFTchHhoPNkKs57QzSyib6UqXpEdy76T1aUdFxJt1w9318Z8DJ73XzbnWHKEZP9Yjg712N5kMmP4QzS9iC9\",\"ztfaW34Gj9FrnGUEf833ywDVL62NWXBM81u6EQnM6VR45eYnXhwztecW1SjxA7JrmAXKJhxhj3vDNEpVCQoSvVoSpmbhtjf\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 ### z_mergetoaddress
 ```
@@ -4922,48 +4923,46 @@ Examples:
 ```
 
 ## z_sendmany
+
 **Usage:** z_sendmany "fromaddress" [{"address":... ,"amount":...},...] ( minconf ) ( fee )
 
-Send multiple times. Amounts are decimal numbers with at most 8 digits of precision. Change generated from a taddr flows to a new taddr address, while change generated from a zaddr returns to itself. When sending coinbase UTXOs to a zaddr, change is not allowed. The entire value of the UTXO(s) must be consumed. Before Sapling activates, the maximum number of zaddr outputs is 54 due to transaction size limits.
+**Short Description:** Send multiple times. Amounts are decimal numbers with at most 8 digits of precision. Change generated from a taddr flows to a new taddr address, while change generated from a zaddr returns to itself. When sending coinbase UTXOs to a zaddr, change is not allowed. The entire value of the UTXO(s) must be consumed. Before Sapling activates, the maximum number of zaddr outputs is 54 due to transaction size limits.
 
-Arguments:
+**Arguments:**<br/>
 1. "fromaddress" (string, required) The taddr or zaddr to send the funds from.
 2. "amounts" (array, required) An array of json objects representing the amounts to send.
+```
     [{
        "address":address (string, required) The address is a taddr or zaddr
        "amount":amount (numeric, required) The numeric amount in CMM is the value
        "memo":memo (string, optional) If the address is a zaddr, raw data represented in hexadecimal string format
-      }, ... ]
+      },
+      ...
+    ]
+```
 3. minconf (numeric, optional, default=1) Only use funds confirmed at least this many times.
 4. fee (numeric, optional, default=0.0001) The fee amount to attach to this transaction.
 
-Result:
-
+**Result:**<br/>
 "operationid" (string) An operationid to pass to z_getoperationstatus to get the result of the operation.
 
-Examples:
-```
-$ ./commercium-cli z_sendmany "CeZ5jYCWN8q633M9dykZ4nbj5MDrgjYtTm" '[{"address": "ztfaW34Gj9FrnGUEfcW1SjxA7JrmAXKJh833ywDVL62NWXBM81u6EQnM6VR45eYnXhwztexhj3vDNEpVCQoSvVoSpmbhtjf" ,"amount": 5.0}]'
-```
+**Examples:**<br/>
+$ `./commercium-cli z_sendmany "CeZ5jYCWN8q633M9dykZ4nbj5MDrgjYtTm" '[{"address": "ztfaW34Gj9FrnGUEfcW1SjxA7JrmAXKJh833ywDVL62NWXBM81u6EQnM6VR45eYnXhwztexhj3vDNEpVCQoSvVoSpmbhtjf" ,"amount": 5.0}]'`
 
 ### z_shieldcoinbase
 
 **Usage:** z_shieldcoinbase "fromaddress" "tozaddress" ( fee ) ( limit )
 
-Shield transparent coinbase funds by sending to a shielded zaddr. This is an asynchronous operation and utxos selected for shielding will be locked. If there is an error, they are unlocked. The RPC call listlockunspent can be used to return a list of locked utxos. The number of coinbase utxos selected for shielding can be limited by the caller. If the limit parameter is set to zero, and Overwinter is not yet active, the -mempooltxinputlimit option will determine the number of uxtos. Any limit is constrained by the consensus rule defining a maximum transaction size of 100000 bytes before Sapling, and 2000000 bytes once Sapling activates.
+**Short Description:** Shield transparent coinbase funds by sending to a shielded zaddr. This is an asynchronous operation and utxos selected for shielding will be locked. If there is an error, they are unlocked. The RPC call listlockunspent can be used to return a list of locked utxos. The number of coinbase utxos selected for shielding can be limited by the caller. If the limit parameter is set to zero, and Overwinter is not yet active, the -mempooltxinputlimit option will determine the number of uxtos. Any limit is constrained by the consensus rule defining a maximum transaction size of 100000 bytes before Sapling, and 2000000 bytes once Sapling activates.
 
-
-Arguments:
+**Arguments:**<br/>
 1. "fromaddress"         (string, required) The address is a taddr or "*" for all taddrs belonging to the wallet.
 2. "toaddress"           (string, required) The address is a zaddr.
-3. fee                   (numeric, option./commercium-cli getbalance
-2707005.50642376
-tim@maui:commercium-v3$
-al, default=0.0001) The fee amount to attach to this transaction.
+3. fee                   (numeric, optional, default=0.0001) The fee amount to attach to this transaction.
 4. limit                 (numeric, optional, default=50) Limit on the maximum number of utxos to shield.  Set to 0 to use node option -mempooltxinputlimit (before Overwinter), or as many as will fit in the transaction (after Overwinter).
 
+**Result:**<br/>
 ```
-Result:
 {
   "remainingUTXOs": xxx   (numeric) Number of coinbase utxos still available for shielding.
   "remainingValue": xxx   (numeric) Value of coinbase utxos still available for shielding.
@@ -4973,7 +4972,7 @@ Result:
 }
 ```
 
-Examples:
+**Examples:**<br/>
 ```
 $ ./commercium-cli z_shieldcoinbase "*" "zcE1ZcsGbFnhLwLerHkqQmQtizK6wyGeJRAViDxwxEuJpLj6rpPZzcantBxrUwBike2gqfSWRP4CwvEUjjUoaA7HZ3RSLNH" 0.0001 5000
 {
@@ -4986,12 +4985,16 @@ $ ./commercium-cli z_shieldcoinbase "*" "zcE1ZcsGbFnhLwLerHkqQmQtizK6wyGeJRAViDx
 ```
 
 ### zcbenchmark
-```
-zcbenchmark benchmarktype samplecount
 
-Runs a benchmark of the selected type samplecount times,
+**Usage:** zcbenchmark benchmarktype samplecount
+
+**Short Description:** Runs a benchmark of the selected type samplecount times,
 returning the running times of each sample.
 
+**Arguments:**<br/>
+
+**Result:**<br/>
+```
 Output: [
   {
     "runningtime": runningtime
@@ -5002,28 +5005,16 @@ Output: [
   ...
 ]
 ```
+**Examples:**<br/>
 
 ### zcrawjoinsplit
-```
-zcbenchmark benchmarktype samplecount
 
-Runs a benchmark of the selected type samplecount times,
+**Usage:** zcbenchmark benchmarktype samplecount<br/>
+  inputs: a JSON object mapping {note: zcsecretkey, ...}<br/>
+  outputs: a JSON object mapping {zcaddr: value, ...}<br/>
+
+**Short Description:** Runs a benchmark of the selected type sample count times,
 returning the running times of each sample.
-
-Output: [
-  {
-    "runningtime": runningtime
-  },
-  {
-    "runningtime": runningtime
-  }
-  ...
-]
-
-tim@maui:commercium-v3$ ./commercium-cli help zcrawjoinsplit
-zcrawjoinsplit rawtx inputs outputs vpub_old vpub_new
-  inputs: a JSON object mapping {note: zcsecretkey, ...}
-  outputs: a JSON object mapping {zcaddr: value, ...}
 
 DEPRECATED. Splices a joinsplit into rawtx. Inputs are unilaterally confidential.
 Outputs are confidential between sender/receiver. The vpub_old and
@@ -5035,6 +5026,8 @@ enc2 to the appropriate recipients, as well as signing rawtxout and
 ensuring it is mined. (A future RPC call will deliver the confidential
 payments in-band on the blockchain.)
 
+**Result:**<br/>
+```
 Output: {
   "encryptednote1": enc1,
   "encryptednote2": enc2,
@@ -5043,35 +5036,57 @@ Output: {
 ```
 
 ### zcrawkeygen
+
+**Usage:** zcrawkeygen
+
+**Short Description:** DEPRECATED. Generate a zcaddr which can send and receive confidential values.
+
+**Result:**<br/>
 ```
-zcrawkeygen
-
-DEPRECATED. Generate a zcaddr which can send and receive confidential values.
-
 Output: {
   "zcaddress": zcaddr,
   "zcsecretkey": zcsecretkey,
   "zcviewingkey": zcviewingkey,
 }
+
+**Examples:**<br/>
+
+$ `./commercium-cli zcrawkeygen`<br/>
+```
+{
+  "zcaddress": "zc8rKwxBHTykuZFRppZP4PUDCDnWnQ7f7hpg6vjj9mYRR71C8mWxGtHbaCB2Uhhub8Sa1NZynUV7oTBV1ZrmLgpN9wKwVq9",
+  "zcsecretkey": "SKxuPy5RgfnGYWn5YbfSJ5skvxi5oJsem54p7ZB6nsY4b2RHGyNK",
+  "zcviewingkey": "ZiVKNw7K16sM1H9ph6mjLnQXAfG6NSnWLAoDXE4Xb81Y7qiZ2RLcNRVAZJrHWtXd5QaCrkzb722PEoC2TqiUSMTy5MHtRnE1o"
+}
 ```
 
 ### zcrawreceive
+
+**Usage:** zcrawreceive zcsecretkey encryptednote
+
+**Short Description:** DEPRECATED. Decrypts encryptednote and checks if the coin commitments are in the blockchain as indicated by the "exists" result.
+
+**Arguments:**<br/>
+
+**Result:**<br/>
 ```
-zcrawreceive zcsecretkey encryptednote
-
-DEPRECATED. Decrypts encryptednote and checks if the coin commitments
-are in the blockchain as indicated by the "exists" result.
-
 Output: {
   "amount": value,
   "note": noteplaintext,
   "exists": exists
 }
 ```
+**Examples:**<br/>
 
 ### zcsamplejoinsplit
-```
-zcsamplejoinsplit
 
-Perform a joinsplit and return the JSDescription.
-```
+**Usage:** zcsamplejoinsplit
+
+**Short Description:** Perform a joinsplit and return the JSDescription.
+
+**Arguments:**<br/>
+
+**Result:**<br/>
+
+**Examples:**<br/>
+
