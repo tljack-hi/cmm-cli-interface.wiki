@@ -1,6 +1,3 @@
-https://github.com/tljack-hi/cmm-cli-interface/wiki/Commercium-cli-Help#gettransaction
-https://github.com/tljack-hi/cmm-cli-interface/wiki/Commercium-cli-Help#gettxout
-
 [Home](Home)<br/>
 [Commercium-cli Help](Commercium-cli-Help)<br/>
 
