@@ -3597,15 +3597,15 @@ made public by common use as inputs or as the resulting change in past transacti
 **Examples:**<br/>
 $ `./commercium-cli listaddressgroupings`
 
-
 ### listlockunspent
-```
-listlockunspent
 
-Returns list of temporarily unspendable outputs.
+**Usage:** listlockunspent
+
+**Short Description:** Returns list of temporarily unspendable outputs.
 See the lockunspent call to lock and unlock transactions for spending.
 
-Result:
+**Result:**<br/>
+```
 [
   {
     "txid" : "transactionid",     (string) The transaction id locked
@@ -3613,93 +3613,96 @@ Result:
   }
   ,...
 ]
-
-Examples:
-
-List the unspent transactions
-> commercium-cli listunspent
-
-Lock an unspent transaction
-> commercium-cli lockunspent false "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"
-
-List the locked transactions
-> commercium-cli listlockunspent
-
-Unlock the transaction again
-> commercium-cli lockunspent true "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"
-
-As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listlockunspent", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+List the unspent transactions<br/>
+$ `./commercium-cli listunspent`
+
+Lock an unspent transaction<br/>
+$ `./commercium-cli lockunspent false "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"`
+
+List the locked transactions<br/>
+$ `./commercium-cli listlockunspent`
+
+Unlock the transaction again<br/>
+$ `./commercium-cli lockunspent true "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"`
+
+As a json rpc call<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listlockunspent", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### listreceivedbyaccount
-```
-listreceivedbyaccount ( minconf includeempty includeWatchonly)
 
-DEPRECATED. List balances by account.
+**Usage:** listreceivedbyaccount ( minconf includeempty includeWatchonly)
 
-Arguments:
+**Short Description:** DEPRECATED. List balances by account.
+
+**Arguments:**<br/>
 1. minconf      (numeric, optional, default=1) The minimum number of confirmations before payments are included.
 2. includeempty (boolean, optional, default=false) Whether to include accounts that haven't received any payments.
 3. includeWatchonly (bool, optional, default=false) Whether to include watchonly addresses (see 'importaddress').
 
-Result:
+**Result:**<br/>
+```
 [
   {
-    "involvesWatchonly" : true,   (bool) Only returned if imported addresses were involved in transaction
+    "involvesWatchonly" : true, (bool) Only returned if imported addresses were involved in transaction
     "account" : "accountname",  (string) The account name of the receiving account
-    "amount" : x.xxx,             (numeric) The total amount received by addresses with this account
-    "confirmations" : n           (numeric) The number of confirmations of the most recent transaction included
+    "amount" : x.xxx,           (numeric) The total amount received by addresses with this account
+    "confirmations" : n         (numeric) The number of confirmations of the most recent transaction included
   }
   ,...
 ]
-
-Examples:
-> commercium-cli listreceivedbyaccount
-> commercium-cli listreceivedbyaccount 6 true
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listreceivedbyaccount", "params": [6, true, true] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+$ `./commercium-cli listreceivedbyaccount`<br/>
+$ `./commercium-cli listreceivedbyaccount 6 true`<br/>
+$ `./curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listreceivedbyaccount", "params": [6, true, true] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### listreceivedbyaddress
-```
-listreceivedbyaddress ( minconf includeempty includeWatchonly)
 
-List balances by receiving address.
+**Usage:** listreceivedbyaddress ( minconf includeempty includeWatchonly)
 
-Arguments:
+**Short Description:** List balances by receiving address.
+
+**Arguments:**<br/>
 1. minconf       (numeric, optional, default=1) The minimum number of confirmations before payments are included.
 2. includeempty  (numeric, optional, default=false) Whether to include addresses that haven't received any payments.
 3. includeWatchonly (bool, optional, default=false) Whether to include watchonly addresses (see 'importaddress').
 
-Result:
+**Result:**<br/>
+```
 [
   {
-    "involvesWatchonly" : true,        (bool) Only returned if imported addresses were involved in transaction
+    "involvesWatchonly" : true,      (bool) Only returned if imported addresses were involved in transaction
     "address" : "receivingaddress",  (string) The receiving address
     "account" : "accountname",       (string) DEPRECATED. The account of the receiving address. The default account is "".
-    "amount" : x.xxx,                  (numeric) The total amount in CMM received by the address
-    "confirmations" : n                (numeric) The number of confirmations of the most recent transaction included
+    "amount" : x.xxx,                (numeric) The total amount in CMM received by the address
+    "confirmations" : n              (numeric) The number of confirmations of the most recent transaction included
   }
   ,...
 ]
-
-Examples:
-> commercium-cli listreceivedbyaddress
-> commercium-cli listreceivedbyaddress 6 true
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listreceivedbyaddress", "params": [6, true, true] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+$ `./commercium-cli listreceivedbyaddress`<br/>
+$ `./commercium-cli listreceivedbyaddress 6 true`<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listreceivedbyaddress", "params": [6, true, true] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### listsinceblock
-```
-listsinceblock ( "blockhash" target-confirmations includeWatchonly)
 
-Get all transactions in blocks since block [blockhash], or all transactions if omitted
+**Usage:** listsinceblock ( "blockhash" target-confirmations includeWatchonly)
 
-Arguments:
+**Short Description:** Get all transactions in blocks since block [blockhash], or all transactions if omitted
+
+**Arguments:**<br/>
 1. "blockhash"   (string, optional) The block hash to list transactions since
 2. target-confirmations:    (numeric, optional) The confirmations required, must be 1 or more
 3. includeWatchonly:        (bool, optional, default=false) Include transactions to watchonly addresses (see 'importaddress')
-Result:
+
+**Result:**<br/>
+```
 {
   "transactions": [
     "account":"accountname",       (string) DEPRECATED. The account name associated with the transaction. Will be "" for the default account.
@@ -3721,12 +3724,13 @@ Result:
   ],
   "lastblock": "lastblockhash"     (string) The hash of the last block
 }
-
-Examples:
-> commercium-cli listsinceblock
-> commercium-cli listsinceblock "000000000000000bacf66f7497b7dc45ef753ee9a7d38571037cdb1a57f663ad" 6
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listsinceblock", "params": ["000000000000000bacf66f7497b7dc45ef753ee9a7d38571037cdb1a57f663ad", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+$ `./commercium-cli listsinceblock`<br/>
+$ `./commercium-cli listsinceblock "000000000000000bacf66f7497b7dc45ef753ee9a7d38571037cdb1a57f663ad" 6`<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listsinceblock", "params": ["000000000000000bacf66f7497b7dc45ef753ee9a7d38571037cdb1a57f663ad", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 ### listtransactions
 ```
