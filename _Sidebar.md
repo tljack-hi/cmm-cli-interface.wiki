@@ -2,10 +2,10 @@
 [Commercium-cli Help](Commercium-cli-Help)<br/>
 
 **CLI Functions**<br/>
-[addmultisigaddress](#addmultisigaddress)<br/>
-[addnode](#addnode)<br/>
-[backupwallet](#backupwallet)<br/>
-[checkbudgets](#checkbudgets)<br/>
+[addmultisigaddress](Commercium-cli-Help#addmultisigaddress)<br/>
+[addnode](Commercium-cli-Help#addnode)<br/>
+[backupwallet](Commercium-cli-Help#backupwallet)<br/>
+[checkbudgets](Commercium-cli-Help#checkbudgets)<br/>
 [clearbanned](#clearbanned)<br/>
 [createmasternodekey](#createmasternodekey)<br/>
 [createmultisig](#createmultisig)<br/>
