@@ -209,12 +209,13 @@ zcsamplejoinsplit|Deprecated|Perform a joinsplit and return the JSDescription.
 ## Addressindex
 
 ### getaddressbalance
+
+**Usage:** getaddressbalance
+
+**Short Description:** Returns the balance for an address(es) (requires addressindex to be enabled).
+
+**Arguments:**<br/>
 ```
-getaddressbalance
-
-Returns the balance for an address(es) (requires addressindex to be enabled).
-
-Arguments:
 {
   "addresses"
     [
@@ -222,16 +223,20 @@ Arguments:
       ,...
     ]
 }
+```
 
-Result:
+**Result:**<br/>
+```
 {
   "balance"  (string) The current balance in satoshis
   "received"  (string) The total number of satoshis received (including change)
 }
+```
 
-Examples:
+**Examples:**<br/>
+```
 > commercium-cli getaddressbalance '{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}'
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressbalance", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressbalance", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:2029/
 ```
 
 ### getaddressdeltas
@@ -265,7 +270,7 @@ Result:
 
 Examples:
 > commercium-cli getaddressdeltas '{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}'
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressdeltas", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressdeltas", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getaddressmempool
@@ -298,7 +303,7 @@ Result:
 
 Examples:
 > commercium-cli getaddressmempool '{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}'
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressmempool", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressmempool", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getaddresstxids
@@ -326,7 +331,7 @@ Result:
 
 Examples:
 > commercium-cli getaddresstxids '{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}'
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddresstxids", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddresstxids", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getaddressutxos
@@ -359,7 +364,7 @@ Result
 
 Examples:
 > commercium-cli getaddressutxos '{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}'
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressutxos", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressutxos", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 
@@ -378,7 +383,7 @@ Result
 
 Examples
 > commercium-cli getbestblockhash
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbestblockhash", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbestblockhash", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2029/
 ```
 
 ### getblock
@@ -428,9 +433,9 @@ Result (for verbosity = 2):
 
 Examples:
 > commercium-cli getblock "00000000febc373a1da2bd9f887b105ad79ddc26ac26c2b28652d64e5207c5b5"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblock", "params": ["00000000febc373a1da2bd9f887b105ad79ddc26ac26c2b28652d64e5207c5b5"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblock", "params": ["00000000febc373a1da2bd9f887b105ad79ddc26ac26c2b28652d64e5207c5b5"] }' -H 'content-type: text/plain;' http://127.0.0.1:2029/
 > commercium-cli getblock 12800
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblock", "params": [12800] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblock", "params": [12800] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getblockchaininfo
@@ -480,7 +485,7 @@ Result:
 
 Examples:
 > commercium-cli getblockchaininfo
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockchaininfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockchaininfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getblockcount
@@ -494,7 +499,7 @@ n    (numeric) The current block count
 
 Examples:
 > commercium-cli getblockcount
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockcount", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockcount", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getblockhash
@@ -511,7 +516,7 @@ Result:
 
 Examples:
 > commercium-cli getblockhash 1000
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockhash", "params": [1000] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockhash", "params": [1000] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getblockheader
@@ -549,7 +554,7 @@ Result (for verbose=false):
 
 Examples:
 > commercium-cli getblockheader "00000124818621bb2edf9e4dbf44faf133d7118053af337c72c2db9a5e5eeeca"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockheader", "params": ["00000124818621bb2edf9e4dbf44faf133d7118053af337c72c2db9a5e5eeeca"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockheader", "params": ["00000124818621bb2edf9e4dbf44faf133d7118053af337c72c2db9a5e5eeeca"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 ------------------------------------------------------------------------------------------
 
@@ -582,7 +587,7 @@ Possible values for status:
 
 Examples:
 > commercium-cli getchaintips
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getchaintips", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getchaintips", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getdifficulty
@@ -598,7 +603,7 @@ Examples:
 $ ./commercium-cli getdifficulty
 2056.499992338926
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getdifficulty", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getdifficulty", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getmempoolinfo
@@ -622,7 +627,7 @@ $ ./commercium-cli getmempoolinfo
   "usage": 4784
 }
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmempoolinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmempoolinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getrawmempool
@@ -680,7 +685,7 @@ $ ./commercium-cli getrawmempool true
   }
 }
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getrawmempool", "params": [true] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getrawmempool", "params": [true] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getspentinfo
@@ -722,7 +727,7 @@ error code: -5
 error message:
 Unable to get spent info
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getspentinfo", "params": [{"txid": "0437cd7f8525ceed2324359c2d0ba26006d92d856a9c20fa0241106ee5a597c9", "index": 0}] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getspentinfo", "params": [{"txid": "0437cd7f8525ceed2324359c2d0ba26006d92d856a9c20fa0241106ee5a597c9", "index": 0}] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### gettxout
@@ -764,7 +769,7 @@ View the details
 > commercium-cli gettxout "txid" 1
 
 As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettxout", "params": ["txid", 1] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettxout", "params": ["txid", 1] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### gettxoutproof
@@ -822,7 +827,7 @@ $ ./commercium-cli gettxoutsetinfo
   "total_amount": 46925381.08576597
 }
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettxoutsetinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettxoutsetinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### verifychain
@@ -842,7 +847,7 @@ Examples:
 $ ./commercium-cli verifychain
 true
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "verifychain", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "verifychain", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### verifytxoutproof
@@ -870,7 +875,7 @@ Initiates a budget check cycle manually
 
 Examples:
 > commercium-cli checkbudgets
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "checkbudgets", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "checkbudgets", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 ------------------------------------------------------------------------------------------
 ### createmasternodekey
@@ -884,7 +889,7 @@ Result:
 
 Examples:
 > commercium-cli createmasternodekey
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createmasternodekey", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createmasternodekey", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getbudgetinfo
@@ -925,7 +930,7 @@ Result:
 
 Examples:
 > commercium-cli getbudgetprojection
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbudgetprojection", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbudgetprojection", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```		
 
 ### getbudgetprojection		
@@ -964,7 +969,7 @@ Result:
 
 Examples:
 > commercium-cli getbudgetprojection
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbudgetprojection", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbudgetprojection", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getbudgetvotes		
@@ -990,7 +995,7 @@ Result:
 
 Examples:
 > commercium-cli getbudgetvotes "test-proposal"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbudgetvotes", "params": ["test-proposal"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbudgetvotes", "params": ["test-proposal"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getmasternodecount
@@ -1021,7 +1026,7 @@ Examples:
   "onion": 0
 }
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodecount", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodecount", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```		
 
 ### getmasternodeoutputs		
@@ -1051,7 +1056,7 @@ $ ./commercium-cli getmasternodeoutputs
     "outputidx": 0
   }, ....
 ]
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodeoutputs", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodeoutputs", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```		
 
 ### getmasternodescores		
@@ -1077,7 +1082,7 @@ $ ./commercium-cli getmasternodescores
   "998158": "d4dde256fb36642be0b03461aec57a41444b064d5870726471bfd9e1acd77815",
   ...
 }
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodescores", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodescores", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```		
 ### getmasternodestatus		
 ```
@@ -1101,7 +1106,7 @@ error code: -1
 error message:
 This is not a masternode
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodestatus", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodestatus", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```		
 
 ### getmasternodewinners		
@@ -1148,7 +1153,7 @@ This is not a masternode
 ```
 $ ./commercium-cli getmasternodewinners
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodewinners", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodewinners", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```		
 
 ### getnextsuperblock		
@@ -1164,7 +1169,7 @@ Examples:
 $ ./commercium-cli getnextsuperblock
 -224058496
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnextsuperblock", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnextsuperblock", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getpoolinfo
@@ -1191,7 +1196,7 @@ $ ./commercium-cli getpoolinfo
   "entries_accepted": 0
 }
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getpoolinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getpoolinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```		
 ### listmasternodeconf
 ```
@@ -1225,7 +1230,7 @@ $ ./commercium-cli listmasternodeconf
   ....
 ]
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listmasternodeconf", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listmasternodeconf", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### listmasternodes
@@ -1276,7 +1281,7 @@ $ ./commercium-cli listmasternodes
   },
   ...
 ]
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listmasternodes", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listmasternodes", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### masternode
@@ -1316,7 +1321,7 @@ Arguments:
 
 Examples:
 > commercium-cli masternodeconnect "192.168.0.6:2019"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "masternodeconnect", "params": ["192.168.0.6:2019"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "masternodeconnect", "params": ["192.168.0.6:2019"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### masternodecurrent		
@@ -1334,7 +1339,7 @@ Result:
 
 Examples:
 > commercium-cli masternodecurrent
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "masternodecurrent", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "masternodecurrent", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### masternodedebug		
@@ -1346,7 +1351,7 @@ Result:
 
 Examples:
 > commercium-cli masternodedebug
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "masternodedebug", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "masternodedebug", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```		
 
 ### mnbudget		
@@ -1391,7 +1396,7 @@ Result:
 
 Examples:
 > commercium-cli mnbudgetrawvote
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "mnbudgetrawvote", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "mnbudgetrawvote", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```		
 
 ### mnbudgetvote		
@@ -1421,7 +1426,7 @@ Result:
 
 Examples:
 > commercium-cli mnbudgetvote "local" "ed2f83cedee59a91406f5f47ec4d60bf5a7f9ee6293913c82976bd2d3a658041" "yes"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "mnbudgetvote", "params": ["local" "ed2f83cedee59a91406f5f47ec4d60bf5a7f9ee6293913c82976bd2d3a658041" "yes"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "mnbudgetvote", "params": ["local" "ed2f83cedee59a91406f5f47ec4d60bf5a7f9ee6293913c82976bd2d3a658041" "yes"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```		
 
 ### mnfinalbudget		
@@ -1470,7 +1475,7 @@ Result ('reset' mode):
 
 Examples:
 > commercium-cli mnsync "status"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "mnsync", "params": ["status"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "mnsync", "params": ["status"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```		
 
 ### obfuscation
@@ -1495,7 +1500,7 @@ Result:
 
 Examples:
 > commercium-cli preparebudget "test-proposal" "https://commercium.net/t/test-proposal" 2 820800 "C9oc6C3dttUbv8zd7zGNq1qKBGf4ZQ1XEE" 500
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "preparebudget", "params": ["test-proposal" "https://commercium.net/t/test-proposal" 2 820800 "C9oc6C3dttUbv8zd7zGNq1qKBGf4ZQ1XEE" 500] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "preparebudget", "params": ["test-proposal" "https://commercium.net/t/test-proposal" 2 820800 "C9oc6C3dttUbv8zd7zGNq1qKBGf4ZQ1XEE" 500] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```		
 
 ### spork		
@@ -1530,7 +1535,7 @@ Arguments:
 
 Examples:
 > commercium-cli startalias "mn1"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "startalias", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "startalias", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### startmasternode		
@@ -1562,7 +1567,7 @@ Result: (for other sets):
 
 Examples:
 > commercium-cli startmasternode "alias" "0" "my_mn"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "startmasternode", "params": ["alias" "0" "my_mn"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "startmasternode", "params": ["alias" "0" "my_mn"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### submitbudget		Submit proposal to the network
@@ -1585,7 +1590,7 @@ Result:
 
 Examples:
 > commercium-cli submitbudget "test-proposal" "https://commercium.net/t/test-proposal" 2 820800 "C9oc6C3dttUbv8zd7zGNq1qKBGf4ZQ1XEE" 500
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "submitbudget", "params": ["test-proposal" "https://commercium.net/t/test-proposal" 2 820800 "C9oc6C3dttUbv8zd7zGNq1qKBGf4ZQ1XEE" 500] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "submitbudget", "params": ["test-proposal" "https://commercium.net/t/test-proposal" 2 820800 "C9oc6C3dttUbv8zd7zGNq1qKBGf4ZQ1XEE" 500] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```		
 
 ## Control
@@ -1692,7 +1697,7 @@ $ ./commercium-cli getalldata 0
    ]
  }
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getalldata", "params": [0] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getalldata", "params": [0] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getinfo
@@ -1744,7 +1749,7 @@ $ ./commercium-cli getinfo
   "errors": ""
 }
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/    
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/    
 ```
 
 ### help
@@ -1812,7 +1817,7 @@ Result:
 
 Examples:
 > commercium-cli z_getpaymentdisclosure 96f12882450429324d5f3b48630e3168220e49ab7b0f066e5c2935a6b88bb0f2 0 0 "refund"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_getpaymentdisclosure", "params": ["96f12882450429324d5f3b48630e3168220e49ab7b0f066e5c2935a6b88bb0f2", 0, 0, "refund"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_getpaymentdisclosure", "params": ["96f12882450429324d5f3b48630e3168220e49ab7b0f066e5c2935a6b88bb0f2", 0, 0, "refund"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 
 ```
 
@@ -1837,7 +1842,7 @@ Arguments:
 
 Examples:
 > commercium-cli z_validatepaymentdisclosure "zpd:706462ff004c561a0447ba2ec51184e6c204..."
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_validatepaymentdisclosure", "params": ["zpd:706462ff004c561a0447ba2ec51184e6c204..."] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_validatepaymentdisclosure", "params": ["zpd:706462ff004c561a0447ba2ec51184e6c204..."] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 
@@ -1876,7 +1881,7 @@ true|false      (boolean) If the server is set to generate coins or not
 
 Examples:
 > commercium-cli getgenerate
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getgenerate", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getgenerate", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### setgenerate
@@ -1903,7 +1908,7 @@ Turn off generation
 > commercium-cli setgenerate false
 
 Using json rpc
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setgenerate", "params": [true, 1] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setgenerate", "params": [true, 1] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 
@@ -1927,7 +1932,7 @@ Result:
 
 Examples:
 > commercium-cli getblocksubsidy 1000
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockubsidy", "params": [1000] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockubsidy", "params": [1000] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getblocktemplate
@@ -1994,7 +1999,7 @@ Result:
 
 Examples:
 > commercium-cli getblocktemplate
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblocktemplate", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblocktemplate", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getlocalsolps
@@ -2009,7 +2014,7 @@ xxx.xxxxx     (numeric) Solutions per second average
 
 Examples:
 > commercium-cli getlocalsolps
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getlocalsolps", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getlocalsolps", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getmininginfo
@@ -2051,7 +2056,7 @@ $ ./commercium-cli getmininginfo
   "generate": false
 }
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmininginfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmininginfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getnetworkhashps
@@ -2102,7 +2107,7 @@ Examples:
 406158
 
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnetworksolps", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnetworksolps", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### prioritisetransaction
@@ -2124,7 +2129,7 @@ true              (boolean) Returns true
 
 Examples:
 > commercium-cli prioritisetransaction "txid" 0.0 10000
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "prioritisetransaction", "params": ["txid", 0.0, 10000] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "prioritisetransaction", "params": ["txid", 0.0, 10000] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### submitblock
@@ -2152,7 +2157,7 @@ For more information on submitblock parameters and results, see: https://github.
 
 Examples:
 > commercium-cli submitblock "mydata"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "submitblock", "params": ["mydata"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "submitblock", "params": ["mydata"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 
@@ -2171,7 +2176,7 @@ Arguments:
 
 Examples:
 > commercium-cli addnode "192.168.0.6:2018" "onetry"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "addnode", "params": ["192.168.0.6:2018", "onetry"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "addnode", "params": ["192.168.0.6:2018", "onetry"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 
 ```
 
@@ -2183,7 +2188,7 @@ Clear all banned IPs.
 
 Examples:
 > commercium-cli clearbanned
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "clearbanned", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "clearbanned", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### disconnectnode
@@ -2197,7 +2202,7 @@ Arguments:
 
 Examples:
 > commercium-cli disconnectnode "192.168.0.6:2018"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "disconnectnode", "params": ["192.168.0.6:2018"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "disconnectnode", "params": ["192.168.0.6:2018"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getaddednodeinfo
@@ -2232,7 +2237,7 @@ Result:
 Examples:
 > commercium-cli getaddednodeinfo true
 > commercium-cli getaddednodeinfo true "192.168.0.201"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddednodeinfo", "params": [true, "192.168.0.201"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddednodeinfo", "params": [true, "192.168.0.201"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getconnectioncount
@@ -2246,7 +2251,7 @@ n          (numeric) The connection count
 
 Examples:
 > commercium-cli getconnectioncount
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getconnectioncount", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getconnectioncount", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getdeprecationinfo
@@ -2269,7 +2274,7 @@ Examples:
   "deprecationheight": 1505160
 }
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getdeprecationinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getdeprecationinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getnettotals
@@ -2294,7 +2299,7 @@ $ ./commercium-cli getnettotals
   "timemillis": 1608090993926
 }
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnettotals", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnettotals", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getnetworkinfo
@@ -2369,7 +2374,7 @@ $ ./commercium-cli getnetworkinfo
   "warnings": ""
 }
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnetworkinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnetworkinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 
 ```
 
@@ -2441,7 +2446,7 @@ $ ./commercium-cli getpeerinfo
   ...
 ]  
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getpeerinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getpeerinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### listbanned
@@ -2455,7 +2460,7 @@ $ ./commercium-cli listbanned
 [
 ]
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listbanned", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listbanned", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### ping
@@ -2468,7 +2473,7 @@ Ping command is handled in queue with all other commands, so it measures process
 
 Examples:
 > commercium-cli ping
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "ping", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "ping", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### setban
@@ -2486,7 +2491,7 @@ Arguments:
 Examples:
 > commercium-cli setban "192.168.0.6" "add" 86400
 > commercium-cli setban "192.168.0.0/24" "add"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setban", "params": ["192.168.0.6", "add" 86400] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setban", "params": ["192.168.0.6", "add" 86400] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 
@@ -2524,7 +2529,7 @@ Result:
 
 Examples
 > commercium-cli createrawtransaction "[{\"txid\":\"myid\",\"vout\":0}]" "{\"address\":0.01}"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createrawtransaction", "params": ["[{\"txid\":\"myid\",\"vout\":0}]", "{\"address\":0.01}"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createrawtransaction", "params": ["[{\"txid\":\"myid\",\"vout\":0}]", "{\"address\":0.01}"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### decoderawtransaction
@@ -2604,7 +2609,7 @@ Result:
 
 Examples:
 > commercium-cli decoderawtransaction "hexstring"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "decoderawtransaction", "params": ["hexstring"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "decoderawtransaction", "params": ["hexstring"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### decodescript
@@ -2631,7 +2636,7 @@ Result:
 
 Examples:
 > commercium-cli decodescript "hexstring"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "decodescript", "params": ["hexstring"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "decodescript", "params": ["hexstring"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### fundrawtransaction
@@ -2761,7 +2766,7 @@ Result (if verbose > 0):
 Examples:
 > commercium-cli getrawtransaction "mytxid"
 > commercium-cli getrawtransaction "mytxid" 1
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getrawtransaction", "params": ["mytxid", 1] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getrawtransaction", "params": ["mytxid", 1] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### sendrawtransaction
@@ -2790,7 +2795,7 @@ Send the transaction (signed hex)
 > commercium-cli sendrawtransaction "signedhex"
 
 As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendrawtransaction", "params": ["signedhex"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendrawtransaction", "params": ["signedhex"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### signrawtransaction
@@ -2849,7 +2854,7 @@ Result:
 
 Examples:
 > commercium-cli signrawtransaction "myhex"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "signrawtransaction", "params": ["myhex"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "signrawtransaction", "params": ["myhex"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 
 ```
 
@@ -2882,7 +2887,7 @@ Create a multisig address from 2 addresses
 > commercium-cli createmultisig 2 "[\"t16sSauSf5pF2UkUwvKGq4qjNRzBZYqgEL5\",\"t171sgjn4YtPu27adkKGrdDwzRTxnRkBfKV\"]"
 
 As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createmultisig", "params": [2, "[\"t16sSauSf5pF2UkUwvKGq4qjNRzBZYqgEL5\",\"t171sgjn4YtPu27adkKGrdDwzRTxnRkBfKV\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createmultisig", "params": [2, "[\"t16sSauSf5pF2UkUwvKGq4qjNRzBZYqgEL5\",\"t171sgjn4YtPu27adkKGrdDwzRTxnRkBfKV\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### estimatefee
@@ -2967,7 +2972,7 @@ $./commercium-cli validateaddress "CeZ5jYCWN8kZ4nbj5MDrgq633M9dyjYtTm"
   "account": ""
 }
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "validateaddress", "params": ["1PSSGeFHDnKNxiEyFrD1wcEaHr9hrQDDWc"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "validateaddress", "params": ["1PSSGeFHDnKNxiEyFrD1wcEaHr9hrQDDWc"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### verifymessage
@@ -2996,7 +3001,7 @@ Verify the signature
 > commercium-cli verifymessage "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1" "signature" "my message"
 
 As json rpc
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "verifymessage", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", "signature", "my message"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "verifymessage", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", "signature", "my message"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### z_validateaddress
@@ -3022,7 +3027,7 @@ Result:
 
 Examples:
 > commercium-cli z_validateaddress "zcWsmqT4X2V4jgxbgiCzyrAfRT1vi1F4sn7M5Pkh66izzw8Uk7LBGAH3DtcSMJeUb2pi3W4SQF8LMKkU2cUuVP68yAGcomL"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_validateaddress", "params": ["zcWsmqT4X2V4jgxbgiCzyrAfRT1vi1F4sn7M5Pkh66izzw8Uk7LBGAH3DtcSMJeUb2pi3W4SQF8LMKkU2cUuVP68yAGcomL"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_validateaddress", "params": ["zcWsmqT4X2V4jgxbgiCzyrAfRT1vi1F4sn7M5Pkh66izzw8Uk7LBGAH3DtcSMJeUb2pi3W4SQF8LMKkU2cUuVP68yAGcomL"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 
@@ -3054,7 +3059,7 @@ Add a multisig address from 2 addresses
 > commercium-cli addmultisigaddress 2 "[\"t16sSauSf5pF2UkUwvKGq4qjNRzBZYqgEL5\",\"t171sgjn4YtPu27adkKGrdDwzRTxnRkBfKV\"]"
 
 As json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "addmultisigaddress", "params": [2, "[\"t16sSauSf5pF2UkUwvKGq4qjNRzBZYqgEL5\",\"t171sgjn4YtPu27adkKGrdDwzRTxnRkBfKV\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "addmultisigaddress", "params": [2, "[\"t16sSauSf5pF2UkUwvKGq4qjNRzBZYqgEL5\",\"t171sgjn4YtPu27adkKGrdDwzRTxnRkBfKV\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### backupwallet
@@ -3071,7 +3076,7 @@ Result:
 
 Examples:
 > commercium-cli backupwallet "backupdata"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "backupwallet", "params": ["backupdata"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "backupwallet", "params": ["backupdata"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### dumpprivkey
@@ -3090,7 +3095,7 @@ Result:
 Examples:
 > commercium-cli dumpprivkey "myaddress"
 > commercium-cli importprivkey "mykey"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "dumpprivkey", "params": ["myaddress"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "dumpprivkey", "params": ["myaddress"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### dumpwallet
@@ -3107,7 +3112,7 @@ Result:
 
 Examples:
 > commercium-cli dumpwallet "test"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "dumpwallet", "params": ["test"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "dumpwallet", "params": ["test"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### encryptwallet
@@ -3147,7 +3152,7 @@ Now lock the wallet again by removing the passphrase
 > commercium-cli walletlock
 
 As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "encryptwallet", "params": ["my pass phrase"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "encryptwallet", "params": ["my pass phrase"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getaccount
@@ -3164,7 +3169,7 @@ Result:
 
 Examples:
 > commercium-cli getaccount "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaccount", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaccount", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getaccountaddress
@@ -3181,7 +3186,7 @@ Result:
 
 Examples:
 > commercium-cli getaccount "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaccount", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaccount", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getaddressesbyaccount
@@ -3227,7 +3232,7 @@ The total amount in the wallet at least 5 blocks confirmed<br/>
 
 ```
 As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbalance", "params": ["*", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbalance", "params": ["*", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getnewaddress
@@ -3256,7 +3261,7 @@ Result:
 
 Examples:
 > commercium-cli getrawchangeaddress
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getrawchangeaddress", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getrawchangeaddress", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getreceivedbyaccount
@@ -3284,7 +3289,7 @@ The amount with at least 6 confirmation, very safe
 > commercium-cli getreceivedbyaccount "tabby" 6
 
 As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaccount", "params": ["tabby", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaccount", "params": ["tabby", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getreceivedbyaddress
@@ -3312,7 +3317,7 @@ The amount with at least 6 confirmations, very safe
 > commercium-cli getreceivedbyaddress "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1" 6
 
 As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaddress", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaddress", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 
@@ -3399,7 +3404,7 @@ Result:
 
 Examples:
 > commercium-cli getwalletinfo
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getwalletinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getwalletinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### importaddress
@@ -3424,7 +3429,7 @@ Import using a label without rescan
 > commercium-cli importaddress "myaddress" "testing" false
 
 As a JSON-RPC call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "importaddress", "params": ["myaddress", "testing", false] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "importaddress", "params": ["myaddress", "testing", false] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### importprivkey
@@ -3452,7 +3457,7 @@ Import using a label and without rescan
 > commercium-cli importprivkey "mykey" "testing" false
 
 As a JSON-RPC call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "importprivkey", "params": ["mykey", "testing", false] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "importprivkey", "params": ["mykey", "testing", false] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### importwallet
@@ -3473,7 +3478,7 @@ Import the wallet
 > commercium-cli importwallet "path/to/exportdir/nameofbackup"
 
 Import using the json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "importwallet", "params": ["path/to/exportdir/nameofbackup"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "importwallet", "params": ["path/to/exportdir/nameofbackup"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### keypoolrefill
@@ -3487,7 +3492,7 @@ Arguments
 
 Examples:
 > commercium-cli keypoolrefill
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "keypoolrefill", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "keypoolrefill", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### listaccounts
@@ -3518,7 +3523,7 @@ List account balances for 6 or more confirmations
 > commercium-cli listaccounts 6
 
 As json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listaccounts", "params": [6] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listaccounts", "params": [6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ## listaddressgroupings
@@ -3578,7 +3583,7 @@ Unlock the transaction again
 > commercium-cli lockunspent true "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"
 
 As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listlockunspent", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listlockunspent", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### listreceivedbyaccount
@@ -3606,7 +3611,7 @@ Result:
 Examples:
 > commercium-cli listreceivedbyaccount
 > commercium-cli listreceivedbyaccount 6 true
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listreceivedbyaccount", "params": [6, true, true] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listreceivedbyaccount", "params": [6, true, true] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### listreceivedbyaddress
@@ -3635,7 +3640,7 @@ Result:
 Examples:
 > commercium-cli listreceivedbyaddress
 > commercium-cli listreceivedbyaddress 6 true
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listreceivedbyaddress", "params": [6, true, true] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listreceivedbyaddress", "params": [6, true, true] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### listsinceblock
@@ -3674,7 +3679,7 @@ Result:
 Examples:
 > commercium-cli listsinceblock
 > commercium-cli listsinceblock "000000000000000bacf66f7497b7dc45ef753ee9a7d38571037cdb1a57f663ad" 6
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listsinceblock", "params": ["000000000000000bacf66f7497b7dc45ef753ee9a7d38571037cdb1a57f663ad", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listsinceblock", "params": ["000000000000000bacf66f7497b7dc45ef753ee9a7d38571037cdb1a57f663ad", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### listtransactions
@@ -3733,7 +3738,7 @@ List transactions 100 to 120
 > commercium-cli listtransactions "*" 20 100
 
 As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listtransactions", "params": ["*", 20, 100] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listtransactions", "params": ["*", 20, 100] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### listunspent
@@ -3775,7 +3780,7 @@ Result
 Examples
 > commercium-cli listunspent
 > commercium-cli listunspent 6 9999999 "[\"t1PGFqEzfmQch1gKD3ra4k18PNj3tTUUSqg\",\"t1LtvqCaApEdUGFkpKMM4MstjcaL4dKg8SP\"]"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listunspent", "params": [6, 9999999 "[\"t1PGFqEzfmQch1gKD3ra4k18PNj3tTUUSqg\",\"t1LtvqCaApEdUGFkpKMM4MstjcaL4dKg8SP\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listunspent", "params": [6, 9999999 "[\"t1PGFqEzfmQch1gKD3ra4k18PNj3tTUUSqg\",\"t1LtvqCaApEdUGFkpKMM4MstjcaL4dKg8SP\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### lockunspent
@@ -3819,7 +3824,7 @@ Unlock the transaction again
 > commercium-cli lockunspent true "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"
 
 As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "lockunspent", "params": [false, "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "lockunspent", "params": [false, "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### move
@@ -3847,7 +3852,7 @@ Move 0.01 CMM timotei to akiko with a comment and funds have 6 confirmations
 > commercium-cli move "timotei" "akiko" 0.01 6 "happy birthday!"
 
 As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "move", "params": ["timotei", "akiko", 0.01, 6, "happy birthday!"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "move", "params": ["timotei", "akiko", 0.01, 6, "happy birthday!"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### sendfrom
@@ -3880,7 +3885,7 @@ Send 0.01 from the tabby account to the given address, funds must have at least 
 > commercium-cli sendfrom "tabby" "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd" 0.01 6 "donation" "seans outpost"
 
 As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendfrom", "params": ["tabby", "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd", 0.01, 6, "donation", "seans outpost"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendfrom", "params": ["tabby", "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd", 0.01, 6, "donation", "seans outpost"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### sendmany
@@ -3923,7 +3928,7 @@ Send two amounts to two different addresses, subtract fee from amount:
 > commercium-cli sendmany "" "{\"t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1\":0.01,\"t1353tsE8YMTA4EuV7dgUXGjNFf9KpVvKHz\":0.02}" 1 "" "[\"t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1\",\"t1353tsE8YMTA4EuV7dgUXGjNFf9KpVvKHz\"]"
 
 As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendmany", "params": ["", "{\"t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1\":0.01,\"t1353tsE8YMTA4EuV7dgUXGjNFf9KpVvKHz\":0.02}", 6, "testing"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendmany", "params": ["", "{\"t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1\":0.01,\"t1353tsE8YMTA4EuV7dgUXGjNFf9KpVvKHz\":0.02}", 6, "testing"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### sendtoaddress
@@ -3950,7 +3955,7 @@ Examples:
 > commercium-cli sendtoaddress "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd" 0.1
 > commercium-cli sendtoaddress "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd" 0.1 "donation" "seans outpost"
 > commercium-cli sendtoaddress "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd" 0.1 "" "" true
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendtoaddress", "params": ["t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd", 0.1, "donation", "seans outpost"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendtoaddress", "params": ["t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd", 0.1, "donation", "seans outpost"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### setaccount
@@ -3965,7 +3970,7 @@ Arguments:
 
 Examples:
 > commercium-cli setaccount "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1" "tabby"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setaccount", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", "tabby"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setaccount", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", "tabby"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### settxfee
@@ -3982,7 +3987,7 @@ true|false        (boolean) Returns true if successful
 
 Examples:
 > commercium-cli settxfee 0.00001
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "settxfee", "params": [0.00001] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "settxfee", "params": [0.00001] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### signmessage
@@ -4010,7 +4015,7 @@ Verify the signature
 > commercium-cli verifymessage "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1" "signature" "my message"
 
 As json rpc
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "signmessage", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", "my message"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "signmessage", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", "my message"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### z_exportkey
@@ -4029,7 +4034,7 @@ Result:
 Examples:
 > commercium-cli z_exportkey "myaddress"
 > commercium-cli z_importkey "mykey"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_exportkey", "params": ["myaddress"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_exportkey", "params": ["myaddress"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### z_exportviewingkey
@@ -4047,7 +4052,7 @@ Result:
 
 Examples:
 > commercium-cli z_exportviewingkey "myaddress"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_exportviewingkey", "params": ["myaddress"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_exportviewingkey", "params": ["myaddress"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### z_exportwallet
@@ -4064,7 +4069,7 @@ Result:
 
 Examples:
 > commercium-cli z_exportwallet "test"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_exportwallet", "params": ["test"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_exportwallet", "params": ["test"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### z_getbalance
@@ -4131,7 +4136,7 @@ Result:
 Examples:
 ```
 > commercium-cli z_getoperationresult '["operationid", ... ]'
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_getoperationresult", "params": ['["operationid", ... ]'] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_getoperationresult", "params": ['["operationid", ... ]'] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### z_getoperationstatus
@@ -4182,7 +4187,7 @@ The total amount in the wallet at least 5 blocks confirmed
 > commercium-cli z_gettotalbalance 5
 
 As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_gettotalbalance", "params": [5] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_gettotalbalance", "params": [5] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### z_importkey
@@ -4243,7 +4248,7 @@ Re-import the viewing key with longer partial rescan
 > commercium-cli z_importviewingkey "vkey" yes 20000
 
 As a JSON-RPC call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_importviewingkey", "params": ["vkey", "no"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_importviewingkey", "params": ["vkey", "no"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### z_importwallet
@@ -4264,7 +4269,7 @@ Import the wallet
 > commercium-cli z_importwallet "path/to/exportdir/nameofbackup"
 
 Import using the json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_importwallet", "params": ["path/to/exportdir/nameofbackup"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_importwallet", "params": ["path/to/exportdir/nameofbackup"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ## z_listaddresses
@@ -4304,7 +4309,7 @@ $ ./commercium-cli z_listoperationids
 [
 ]
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_listoperationids", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_listoperationids", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 
 ```
 
@@ -4331,7 +4336,7 @@ Result:
 
 Examples:
 > commercium-cli z_listreceivedbyaddress "ztfaW34Gj9FrnGUEf833ywDVL62NWXBM81u6EQnM6VR45eYnXhwztecW1SjxA7JrmAXKJhxhj3vDNEpVCQoSvVoSpmbhtjf"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_listreceivedbyaddress", "params": ["ztfaW34Gj9FrnGUEf833ywDVL62NWXBM81u6EQnM6VR45eYnXhwztecW1SjxA7JrmAXKJhxhj3vDNEpVCQoSvVoSpmbhtjf"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_listreceivedbyaddress", "params": ["ztfaW34Gj9FrnGUEf833ywDVL62NWXBM81u6EQnM6VR45eYnXhwztecW1SjxA7JrmAXKJhxhj3vDNEpVCQoSvVoSpmbhtjf"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### z_listunspent
@@ -4375,7 +4380,7 @@ Result
 Examples
 > commercium-cli z_listunspent
 > commercium-cli z_listunspent 6 9999999 false "[\"ztbx5DLDxa5ZLFTchHhoPNkKs57QzSyib6UqXpEdy76T1aUdFxJt1w9318Z8DJ73XzbnWHKEZP9Yjg712N5kMmP4QzS9iC9\",\"ztfaW34Gj9FrnGUEf833ywDVL62NWXBM81u6EQnM6VR45eYnXhwztecW1SjxA7JrmAXKJhxhj3vDNEpVCQoSvVoSpmbhtjf\"]"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_listunspent", "params": [6 9999999 false "[\"ztbx5DLDxa5ZLFTchHhoPNkKs57QzSyib6UqXpEdy76T1aUdFxJt1w9318Z8DJ73XzbnWHKEZP9Yjg712N5kMmP4QzS9iC9\",\"ztfaW34Gj9FrnGUEf833ywDVL62NWXBM81u6EQnM6VR45eYnXhwztecW1SjxA7JrmAXKJhxhj3vDNEpVCQoSvVoSpmbhtjf\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_listunspent", "params": [6 9999999 false "[\"ztbx5DLDxa5ZLFTchHhoPNkKs57QzSyib6UqXpEdy76T1aUdFxJt1w9318Z8DJ73XzbnWHKEZP9Yjg712N5kMmP4QzS9iC9\",\"ztfaW34Gj9FrnGUEf833ywDVL62NWXBM81u6EQnM6VR45eYnXhwztecW1SjxA7JrmAXKJhxhj3vDNEpVCQoSvVoSpmbhtjf\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### z_mergetoaddress
@@ -4435,7 +4440,7 @@ Result:
 
 Examples:
 > commercium-cli z_mergetoaddress '["ANY_SAPLING", "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd"]' ztestsapling19rnyu293v44f0kvtmszhx35lpdug574twc0lwyf4s7w0umtkrdq5nfcauxrxcyfmh3m7slemqsj
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_mergetoaddress", "params": [["ANY_SAPLING", "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd"], "ztestsapling19rnyu293v44f0kvtmszhx35lpdug574twc0lwyf4s7w0umtkrdq5nfcauxrxcyfmh3m7slemqsj"] }' -H 'content-type: text/plain;' http://127.0.0.1:12019/
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_mergetoaddress", "params": [["ANY_SAPLING", "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd"], "ztestsapling19rnyu293v44f0kvtmszhx35lpdug574twc0lwyf4s7w0umtkrdq5nfcauxrxcyfmh3m7slemqsj"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ## z_sendmany
