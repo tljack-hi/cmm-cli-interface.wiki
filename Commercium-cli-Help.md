@@ -3296,12 +3296,15 @@ amount              (numeric) The total amount in CMM received for this account.
 
 **Examples:**<br/>
 The total amount in the wallet<br/>
-`$ ./commercium-cli getbalance
-11460.50512376`
+```$ ./commercium-cli getbalance
+11460.50512376
+```
 
 The total amount in the wallet at least 5 blocks confirmed<br/>
-`$ ./commercium-cli getbalance "*" 6
+```
+$ ./commercium-cli getbalance "*" 6
 11460.50512376`
+```
 
 As a json rpc call
 ```
@@ -3335,8 +3338,9 @@ This is for use with raw transactions, NOT normal use.
 
 **Examples:**<br/>
 ```
-> commercium-cli getrawchangeaddress
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getrawchangeaddress", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+$ ./commercium-cli getrawchangeaddress
+
+$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getrawchangeaddress", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getreceivedbyaccount
@@ -3353,8 +3357,8 @@ This is for use with raw transactions, NOT normal use.
 amount              (numeric) The total amount in CMM received for this account.
 
 **Examples:**<br/>
-```
 Amount received by the default account with at least 1 confirmation
+```
 $ ./commercium-cli getreceivedbyaccount ""
 7333522.34693031
 
@@ -3362,9 +3366,11 @@ $ ./commercium-cli getreceivedbyaccount "tabby" 0
 error code: -11
 error message:
 Accounts are unsupported
+```
 
 As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaccount", "params": ["tabby", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+```
+$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaccount", "params": ["tabby", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 ### getreceivedbyaddress
 
@@ -3381,21 +3387,27 @@ amount   (numeric) The total amount in CMM received at this address.
 
 **Examples:**<br/>
 
-```
 The amount from transactions with at least 1 confirmation
+```
 $ ./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9"
-194296.84062814
+1996.84062814
+```
 
 The amount including unconfirmed transactions, zero confirmations
+```
 $ ./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9" 0
-194296.84062814
+1996.84062814
+```
 
 The amount with at least 6 confirmations, very safe
+```
 $ ./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9" 6
-194296.84062814
+1996.84062814
+```
 
 As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaddress", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+```
+$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaddress", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### gettransaction
@@ -3416,38 +3428,65 @@ As a json rpc call
   "blockhash" : "hash",    (string) The block hash
   "blockindex" : xx,       (numeric) The block index
   "blocktime" : ttt,       (numeric) The time in seconds since epoch (1 Jan 1970 GMT)
-  "txid" : "transactionid",   (string) The transaction id.
+  "txid" : "transactionid",(string) The transaction id.
   "time" : ttt,            (numeric) The transaction time in seconds since epoch (1 Jan 1970 GMT)
   "timereceived" : ttt,    (numeric) The time received in seconds since epoch (1 Jan 1970 GMT)
   "details" : [
     {
       "account" : "accountname",  (string) DEPRECATED. The account name involved in the transaction, can be "" for the default account.
-      "address" : "commerciumaddress",   (string) The Commercium address involved in the transaction     
+      "address" : "commerciumaddress",(string) The Commercium address involved in the transaction     
       "category" : "send|receive",    (string) The category, either 'send' or 'receive'                  
-      "amount" : x.xxx                  (numeric) The amount in CMM
-      "vout" : n,                       (numeric) the vout value
+      "amount" : x.xxx                (numeric) The amount in CMM
+      "vout" : n,                     (numeric) the vout value
     }
     ,...
   ],
   "vjoinsplit" : [
     {
-      "anchor" : "treestateref",          (string) Merkle root of note commitment tree
-      "nullifiers" : [ string, ... ]      (string) Nullifiers of input notes
-      "commitments" : [ string, ... ]     (string) Note commitments for note outputs
-      "macs" : [ string, ... ]            (string) Message authentication tags
-      "vpub_old" : x.xxx                  (numeric) The amount removed from the transparent value pool
-      "vpub_new" : x.xxx,                 (numeric) The amount added to the transparent value pool
+      "anchor" : "treestateref",      (string) Merkle root of note commitment tree
+      "nullifiers" : [ string, ... ]  (string) Nullifiers of input notes
+      "commitments" : [ string, ... ] (string) Note commitments for note outputs
+      "macs" : [ string, ... ]        (string) Message authentication tags
+      "vpub_old" : x.xxx              (numeric) The amount removed from the transparent value pool
+      "vpub_new" : x.xxx,             (numeric) The amount added to the transparent value pool
     }
     ,...
   ],
-  "hex" : "data"         (string) Raw data for transaction
+  "hex" : "data"                      (string) Raw data for transaction
 }
 ```
+
 **Examples:**<br/>
-TODO2020 - find and use some valid transactions - these are invalid
 ```
-$ ./commercium-cli gettransaction "1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d"
-$ ./commercium-cli gettransaction "1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d" true
+./commercium-cli gettransaction 244ea6209284ae6ae65d3e69e02ee695d2efe614e62b56fa468fe23ec07689ff
+{
+  "amount": 1.80000000,
+  "confirmations": 271,
+  "generated": true,
+  "blockhash": "0000010c1e740d86910d4fb495bec51c88d19a04d88e9134d95e46649b1726f9",
+  "blockindex": 0,
+  "blocktime": 1608308955,
+  "expiryheight": 0,
+  "txid": "244ea6209284ae6ae65d3e69e02ee695d2efe614e62b56fa468fe23ec07689ff",
+  "walletconflicts": [
+  ],
+  "time": 1608308955,
+  "timereceived": 1608308994,
+  "vjoinsplit": [
+  ],
+  "details": [
+    {
+      "account": "",
+      "address": "CH3GP1YZzWja38oMhPA2RRDa2fGxT1U49F",
+      "category": "generate",
+      "amount": 1.80000000,
+      "vout": 1,
+      "size": 252
+    }
+  ],
+  "hex": "0400008085202f89010000000000000000000000000000000000000000000000000000000000000000ffffffff2e039a490f00434d4d20526170746f7220506f6f6c20687474703a2f2f636d6d2e726170746f72706f6f6c2e6f7267ffffffff0400e6df0c000000001976a91478115c572a4a3968453b183c14c6d8f1a32eb34688ac0095ba0a000000001976a914064feec236a6897e6519a1a04aa3700a033d11ef88ac80841e00000000001976a9143adb00cb0a125701daa95eeb29996543d124b15e88ac80841e00000000001976a9146c3b0f68770acbd6fdd8cf155151821b04a6512c88ac00000000000000000000000000000000000000"
+}
+
 $ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettransaction", "params": ["1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
@@ -3602,7 +3641,6 @@ $ ./commercium-cli listaccounts
   "yes": 0.00000000
 }
 ```
-
 List account balances including zero confirmation transactions<br/>
 $ `./commercium-cli listaccounts 0`
 
@@ -3635,7 +3673,27 @@ made public by common use as inputs or as the resulting change in past transacti
 ```
 
 **Examples:**<br/>
-$ `./commercium-cli listaddressgroupings`
+```
+$ ./commercium-cli listaddressgroupings
+[
+  [
+    [
+      "CGWDz63Ua1PdPypfFE7ofmMvDXHKLwbNRA",
+      0.00000000,
+      ""
+    ]
+  ],
+  [
+    [
+      "CGXeK94Bu8Ju9sjyfU3VncGBgh1hwyCKeS",
+      0.00000000,
+      ""
+    ]
+  ],
+ ...
+]
+
+```
 
 ### listlockunspent
 
@@ -3657,16 +3715,51 @@ See the lockunspent call to lock and unlock transactions for spending.
 
 **Examples:**<br/>
 List the unspent transactions<br/>
-$ `./commercium-cli listunspent`
+```
+$ ./commercium-cli listunspent
+[
+  {
+    "txid": "cd0dc7a93cf366affe5e8e274b37744c9f7c8ef56beb01cebbbd02f77747a700",
+    "vout": 1,
+    "generated": true,
+    "address": "CH3GP1YZzWja38oMhPA2RRDa2fGxT1U49F",
+    "account": "",
+    "scriptPubKey": "76a914064feec236a6897e6519a1a04aa3700a033d11ef88ac",
+    "amount": 1.80000000,
+    "confirmations": 353,
+    "spendable": true
+  },
+  ...
+]
+```
 
 Lock an unspent transaction<br/>
-$ `./commercium-cli lockunspent false "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"`
+```
+$ ./commercium-cli lockunspent false "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"
+true
+```
 
 List the locked transactions<br/>
-$ `./commercium-cli listlockunspent`
+```
+$ ./commercium-cli listlockunspent
+[
+  {
+    "txid": "be2506c0aee27728d0cdeae507dba2c8fdc17df364ffec3eb9fa3748b2361e03",
+    "vout": 0
+  },
+  {
+    "txid": "a3071adfabd2b6e5b80628b2dbd34cd96ad8d0e94519cf3a42503c111643cc08",
+    "vout": 0
+  },
+  ...
+}
+```
 
 Unlock the transaction again<br/>
-$ `./commercium-cli lockunspent true "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"`
+```
+$ ./commercium-cli lockunspent true "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"`
+true
+```
 
 As a json rpc call<br/>
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listlockunspent", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
@@ -3696,8 +3789,31 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 ```
 
 **Examples:**<br/>
-$ `./commercium-cli listreceivedbyaccount`<br/>
-$ `./commercium-cli listreceivedbyaccount 6 true`<br/>
+```
+$ ./commercium-cli listreceivedbyaccount
+[
+  {
+    "account": "",
+    "amount": 7333.14643031,
+    "confirmations": 748
+  }
+]
+
+$ ./commercium-cli listreceivedbyaccount 6 true
+[
+  {
+    "account": "",
+    "amount": 7334613.14643031,
+    "confirmations": 748
+  },
+  {
+    "account": "yes",
+    "amount": 0.00000000,
+    "confirmations": 0
+  }
+]
+```
+
 $ `./curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listreceivedbyaccount", "params": [6, true, true] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### listreceivedbyaddress
@@ -3726,8 +3842,51 @@ $ `./curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "
 ```
 
 **Examples:**<br/>
-$ `./commercium-cli listreceivedbyaddress`<br/>
-$ `./commercium-cli listreceivedbyaddress 6 true`<br/>
+```
+$ ./commercium-cli listreceivedbyaddress
+[
+  {
+    "address": "CeZ5jYCWN8kZ4nbj5MDrgq633M9dyjYtTm",
+    "account": "",
+    "amount": 100000.00000000,
+    "confirmations": 12334,
+    "txids": [
+      "e8e64abe0738aa8bd63314b43e984c824be96519b3f64f8c1e4193229bb0719b"
+    ]
+  },
+  {
+    "address": "CexRCFvXv6VjideWEnAJcSUkqBCV5yiAwf",
+    "account": "",
+    "amount": 100000.00000000,
+    "confirmations": 839832,
+    "txids": [
+      "78af4be71aac928e4cc74f59ef8dd26fa784ece2aa59012ead6bcdb9a17c58ca"
+    ]
+  }
+]
+
+$ ./commercium-cli listreceivedbyaddress 6 true
+[
+  {
+    "address": "CfRq4a9UD3EKssErTBHzaqdwLMw62N5448",
+    "account": "",
+    "amount": 1257.70539129,
+    "confirmations": 993625,
+    "txids": [
+      "a3071adfabd2b6e5b80628b2dbd34cd96ad8d0e94519cf3a42503c111643cc08",
+      "be4a80022d1b75a322e68939f9e8dec11920c286e4e42a0b24fc61ca60569333",
+      "c7a899539caafe50a14cc2e77af2cc9d2a43212e10d9c59e9591cb3c9e3e7f3f"
+    ]
+  },
+  {
+    "address": "Cfk1wq55KCq25FQWkbae7pWK8qan6fqVZf",
+    "account": "",
+    "amount": 0.00000000,
+    "confirmations": 0,
+    "txids": [
+    ]
+  }
+
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listreceivedbyaddress", "params": [6, true, true] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### listsinceblock
@@ -3737,19 +3896,18 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 **Short Description:** Get all transactions in blocks since block [blockhash], or all transactions if omitted
 
 **Arguments:**<br/>
-1. "blockhash"   (string, optional) The block hash to list transactions since
-2. target-confirmations:    (numeric, optional) The confirmations required, must be 1 or more
-3. includeWatchonly:        (bool, optional, default=false) Include transactions to watchonly addresses (see 'importaddress')
+1. "blockhash"            (string, optional) The block hash to list transactions since
+2. target-confirmations:  (numeric, optional) The confirmations required, must be 1 or more
+3. includeWatchonly:      (bool, optional, default=false) Include transactions to watchonly addresses (see 'importaddress')
 
 **Result:**<br/>
 ```
 {
   "transactions": [
     "account":"accountname",       (string) DEPRECATED. The account name associated with the transaction. Will be "" for the default account.
-    "address":"commerciumaddress",    (string) The Commercium address of the transaction. Not present for move transactions (category = move).
+    "address":"commerciumaddress", (string) The Commercium address of the transaction. Not present for move transactions (category = move).
     "category":"send|receive",     (string) The transaction category. 'send' has negative amounts, 'receive' has positive amounts.
-    "amount": x.xxx,          (numeric) The amount in CMM. This is negative for the 'send' category, and for the 'move' category for moves
-                                          outbound. It is positive for the 'receive' category, and for the 'move' category for inbound funds.
+    "amount": x.xxx,               (numeric) The amount in CMM. This is negative for the 'send' category, and for the 'move' category for moves outbound. It is positive for the 'receive' category, and for the 'move' category for inbound funds.
     "vout" : n,               (numeric) the vout value
     "fee": x.xxx,             (numeric) The amount of the fee in CMM. This is negative and only available for the 'send' category of transactions.
     "confirmations": n,       (numeric) The number of confirmations for the transaction. Available for 'send' and 'receive' category of transactions.
@@ -3767,8 +3925,113 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 ```
 
 **Examples:**<br/>
-$ `./commercium-cli listsinceblock`<br/>
-$ `./commercium-cli listsinceblock "000000000000000bacf66f7497b7dc45ef753ee9a7d38571037cdb1a57f663ad" 6`<br/>
+These commands take a while to run and the output is very long. These examples have all been pruned heavily.
+
+$ `./commercium-cli listsinceblock
+```
+{
+  "transactions": [
+    {
+      "account": "",
+      "address": "CQBbbjKg16AXUNKGA7QYMWBnSt3o7Rma7j",
+      "category": "generate",
+      "amount": 1.80000000,
+      "vout": 1,
+      "confirmations": 453758,
+      "generated": true,
+      "blockhash": "0000012e6b647584d5b69e510f8ae8a870b94c9e0672d599ab34decd4c8e286e",
+      "blockindex": 0,
+      "blocktime": 1580670965,
+      "expiryheight": 0,
+      "txid": "8f7b1c1ae7686b544db6d5178de720ce5e7cc2341702c00103e8e94bdc390000",
+      "walletconflicts": [
+      ],
+      "time": 1580670965,
+      "timereceived": 1580671020,
+      "vjoinsplit": [
+      ],
+      "size": 196
+    },
+    {
+      "account": "",
+      "address": "CLLbqBiJ29GE6bq9WHEFBJYjSraRE2t8Rv",
+      "category": "generate",
+      "amount": 3.60000000,
+      "vout": 2,
+      "confirmations": 501737,
+      "generated": true,
+      "blockhash": "0000001a95869ad3d09abf81bb67595da1ba06a67fa50c84fd9087c3545a1597",
+      "blockindex": 0,
+      "blocktime": 1577654575,
+      "expiryheight": 0,
+      "txid": "c996e56089a7d52b0887d9123620740b45cfee30633e6a7fe1179787e9d9feff",
+      "walletconflicts": [
+      ],
+      "time": 1577654575,
+      "timereceived": 1577654613,
+      "vjoinsplit": [
+      ],
+      "size": 250
+    }
+  ],
+  "lastblock": "0000006a49806e0d466c2985628bea882f5b76741f209c214f3037c7589224e2"
+}
+
+$ ./commercium-cli listsinceblock "000000000000000bacf66f7497b7dc45ef753ee9a7d38571037cdb1a57f663ad" 
+{
+  "transactions": [
+    {
+      "account": "",
+      "category": "send",
+      "amount": -1438.19990000,
+      "vout": 0,
+      "fee": -0.00010000,
+      "confirmations": -1,
+      "txid": "7a4357293a8b68bc83ce591243b5592466ec29902082f355539e28727d5cf102",
+      "walletconflicts": [
+        "8cf641cb58c31f1042db8bcb7bed11bfc6831790a1eb9f136120b00893316b23",
+        "6837a1c0ba3ae66d6edae7eaa7892cf1dca5c60a888bab5cd9ca3bda4770b664",
+        "316c201967f23fc59311c4ccf58ff3115a2f4af927569cfabc748b64483cef7d",
+        "7a3fddb50988f105d1ef77db155c75ab585aaa2d440bd70be39d666a7927f494",
+        "d9b278439a1f6e8e052fa4dbee529a35e7f826ce4c64131d39af000786c66fef"
+      ],
+      "time": 1607413048,
+      "timereceived": 1607457412,
+      "vjoinsplit": [
+        {
+          "vpub_old": 1438.19990000,
+          "vpub_oldZat": 143819990000,
+          "vpub_new": 0.00000000,
+          "vpub_newZat": 0,
+          "anchor": "917dec609451e3fd1f2f46adf4148f7217dce8cdb7fafc43c82d8aa9cf41d0ca",
+          "nullifiers": [
+            "f50affe77f2c610c43cccde7aefc616e9748b2282c073519f64c56cc0e8f810f",
+            "8f9354f489ee199ba6f4985f0705e87e9bd65839528284d65f7422f6acc568a1"
+          ],
+          "commitments": [
+            "c610530d362cdcdb2c44381c4f74998f9cbac66fa1af970e4d8441b3d70791c2",
+            "ea0d870f36ccae4bb4fee230711ea94ad6f3a8a7809a05aff1ce6c1e5308f5fc"
+          ],
+          "onetimePubKey": "52c2877b7546d85d39c20cfe795c6ee6a0930ef3d9c4912eeb7a6325bfd2fe02",
+          "randomSeed": "3151ec1668100c6b6d519f3b4daf66e4e08c2a3e15c670cb3fee3b4bb579c73d",
+          "macs": [
+            "c507eee51f8ec82218989e5a626d1b44c5f0c063fec40db27748ed93ca895589",
+            "87b60e6572c9b6cab0de21b3b15a04a6575cc5e6303d5b61ad0e5be567c1bd0d"
+          ],
+          "proof": "a0bed742b303498363bb6a1b4cce656c5baabd8d78a4f291ec4dc665d97d858db38f9ed15cc7d8cab9228b82e8fc722aaa8c7f0bddd5e0ce7b064c37215a04af067e7d12c6ace60aedd7d0ee2deaf4e3f72afd2162bb7eab47daf81cbf7f95ef10ecbb3534fae42c58505f8bf4e92eb81b998529c17a3dcd0c2b4cb93a5d043621c63df4508ac373aad5a83d7f6e14cf8d5bb261eedda8248eebfa6cd191b78a717f7df04d2e9ce20909267b31d55dbeb3031c9d01aa53e183ba0b7b764d55b7",
+          "ciphertexts": [
+            "cf583df2b749201f1d53ea7604e8a54776953358b0d29656ec265e86774726c2af3d83d1935623c33ff4533acda37e10390f61b350e55cf9115d5c79ff3e5eb60d03f2f72d554e0f29538cff775677be7b656af6358c835b87b6891c6ffa94223ee635a469465d70c73d99c975662836e433cd88b7b9f56873c53b9ee2315e60219d5cf880df4b97836633229a584e97906014acd2da73e15e31e98e0f6c2b49ddba5086d653022327067e0720f35017df0a151690221021dde33426e7332586c104a29d17b1f15a84ce4dec649a9d8bf8e7b515b2554cd3931cf1a03e8dd4e4bab9a817a60b00bece4cb67ef353f1a4d5e11a7a62c7a98c8f5c31760b18f926a77e96c55a128b74138b03852df00addfd1e234d847ec92b0bbe75eac21711c3f6398fca4eaa0e80b0f04fd7dd99b1fcf11f8a782d4a1688e8376fa27210db8714dc30ab394a464107fc4b7b368109909895e107572e21e3b110db95c8ab2e6be4747b3733ec54f63749db6372596290832ae9f8e13910e60714104e4541421f4bbe87c9450a2183095c82e7b6fba3adb7ca34b789ec3a222c1d48bef59e52b69feb098c169b68aa816c4844e9c9aad2f65d89977e36b25683e0febac54f68cbe1ceb54dafe7ff8859116072e746805cf811d55b76a57d7a4be9fa520ed1d7e10b36a86bd538e4b483ee3711ecfbd6fe2e9c57a2bd9edd90bb9d155881746dcda1ee7253e7d60168ef1b78b56855a6df11bfcd46275702cbbf69db535f36504f4c92456e226ae675b845ef5fe1043734310891e961870a8e5ff3258f6dadb0ca1cd3d6d65a424c608792cf71b487b223256194f36611179d94",
+            "14d5c03852209e299df7b04e4be572b27c33001e7d2ee1c4b0881ddc1bcebada21389cb092b375f90cdbd76031b0fcca55c4ba9d863c5c72884eae29fe471ed549006ef44db15fce4fc7dc8371f4c82794c617df7e1eee0860f728646ba23745348652567fa987fcb41545bbc1a24dbd52759c98a87cb5aee6b5c9756f48f7a7d158763d0393a7a4b6b56b45088f42a7c4bc5ade8ba55f0c358d0f75ba0de28fe866da6501a29a39661a91f39ac675118de686c95f4fa80368ab5dd9ab21f85b1ca526266674bad0ebdaeb4360c0623a63e37cf51e1263b793532863c1c6fbdea7c9447c61dfb5d118d2d16df85f388b873a8847b056f8d0f5980faba331a372cb56d72a00236205ef122a8d7d6e9b437c0c3fdc4d7c1017cfad576c31f36bed2080db74c6d81f8fd4e6dba46bdc0729c3c4a34efc889cadbf7ab26116f2d1d383c099a2b843ca6d53f25167486e87f257c1462760b1f590a019279a92a9a40eb31c14cb5cc473b98e226c10b9229b1f361a805dbc1e7f4a03e3a62e57a674a62eaa85d80a5ff5d8d3c3f4a0e20a23779d687efe28e3ec50bd279f5ed53cef1cf4aa1af1c27fe526e00c2502b42b4c24433d9ee2a8610b0d09ce9bd4eb6a5e4645de377f59da60ed38e907337295a9b8e181e25f0e1e3910822aa6ed7de120d7b7a1c42ac1ea1ad6755e13a614a14f3b0559e60c983d97b619a6b45fe89537990f0654eaa1f90942623e0b27f40a9e531555665cb351cef11605306c096fdd796ce06d986c9d546f55230b56826cf00d9f8b91a16481ebe57dff92106ce0038a607ccd430909d1f7096f6e41cdb681e5cd5feeed07e20224c3"
+          ]
+        }
+      ],
+      "size": 119693
+    }
+  ],
+  "lastblock": "0000001ad83f8ad2eefe5b8ab31446b57a7c37d0490da8dc358402473cdda4e3"
+}
+
+```
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listsinceblock", "params": ["000000000000000bacf66f7497b7dc45ef753ee9a7d38571037cdb1a57f663ad", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 
