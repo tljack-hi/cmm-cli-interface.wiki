@@ -4380,13 +4380,13 @@ As a json rpc call<br/>
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "move", "params": ["timotei", "akiko", 0.01, 6, "happy birthday!"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### sendfrom
-```
-sendfrom "fromaccount" "tocommerciumaddress" amount ( minconf "comment" "comment-to" )
 
-DEPRECATED (use sendtoaddress). Sent an amount from an account to a Commercium address.
-The amount is a real and is rounded to the nearest 0.00000001.
 
-Arguments:
+**Usage:** sendfrom "fromaccount" "tocommerciumaddress" amount ( minconf "comment" "comment-to" )
+
+**Short Description:** DEPRECATED (use sendtoaddress). Sent an amount from an account to a Commercium address. The amount is a real and is rounded to the nearest 0.00000001.
+
+**Arguments:**<br/>
 1. "fromaccount"       (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
 2. "tocommerciumaddress"  (string, required) The commercium address to send funds to.
 3. amount                (numeric, required) The amount in CMM (transaction fee is added on top).
@@ -4397,383 +4397,516 @@ Arguments:
                                      to which you're sending the transaction. This is not part of the transaction,
                                      it is just kept in your wallet.
 
-Result:
+**Result:**<br/>
 "transactionid"        (string) The transaction id.
 
-Examples:
-
-Send 0.01 CMM from the default account to the address, must have at least 1 confirmation
-> commercium-cli sendfrom "" "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd" 0.01
-
-Send 0.01 from the tabby account to the given address, funds must have at least 6 confirmations
-> commercium-cli sendfrom "tabby" "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd" 0.01 6 "donation" "seans outpost"
-
-As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendfrom", "params": ["tabby", "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd", 0.01, 6, "donation", "seans outpost"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+**Examples:**<br/>
+Send 0.01 CMM from the default account to the address, must have at least 1 confirmation<br/>
+$ `./commercium-cli sendfrom "" "CPmvbgTS4udzXB3nuyVA7Q8TV3Wfo9VQGb" 0.01`
 ```
+6ca198793d679eea22b2cec7efb113cb2fb6f4b5bfb6def5801159496855394b
+```
+Here we can see what it did:<br/>
+$ `./commercium-cli gettransaction 6ca198793d679eea22b2cec7efb113cb2fb6f4b5bfb6def5801159496855394b`
+```
+{
+  "amount": 0.00000000,
+  "fee": -0.00000245,
+  "confirmations": 3,
+  "blockhash": "0000007fec9e95b5a7fb8a6ba9717a50b3819740546e20ca6e2c1a758ab59d4e",
+  "blockindex": 1,
+  "blocktime": 1608332581,
+  "expiryheight": 1002297,
+  "txid": "6ca198793d679eea22b2cec7efb113cb2fb6f4b5bfb6def5801159496855394b",
+  "walletconflicts": [
+  ],
+  "time": 1608332534,
+  "timereceived": 1608332534,
+  "vjoinsplit": [
+  ],
+  "details": [
+    {
+      "account": "",
+      "address": "CPmvbgTS4udzXB3nuyVA7Q8TV3Wfo9VQGb",
+      "category": "send",
+      "amount": -0.01000000,
+      "vout": 0,
+      "fee": -0.00000245,
+      "size": 244
+    },
+    {
+      "account": "",
+      "address": "CPmvbgTS4udzXB3nuyVA7Q8TV3Wfo9VQGb",
+      "category": "receive",
+      "amount": 0.01000000,
+      "vout": 0,
+      "size": 244
+    }
+  ],
+  "hex": "0400008085202f8901eac454cd3b34498f88e986e3034b0d4605755d5af1a9413d1fdb16a175a8e4bf000000006a473044022062050a772d8ed4c6b794ef4617237ba706a9966a214c57b060229f30fde37d260220634787a6c9115b87b4a4b507f16aef5609eebf77161f91b32219191c0892aa96012102dbd6c6a3bd2f69252e21960f2ec87a6007c932027174307c9916083d5798cabafeffffff0240420f00000000001976a91450320f982903af8e1e42d95a08bd9f48b434833688ac6b2c5202000000001976a9141b481edcfa5b2bd4a45db973bbdff55b00fb14c088ac1a4b0f00394b0f000000000000000000000000"
+}
+````
+
+Send 0.01 from the tabby account to the given address, funds must have at least 6 confirmations<br/>
+$ `./commercium-cli sendfrom "tabby" "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd" 0.01 6 "donation" "seans outpost"`
+```
+error code: -11
+error message:
+Accounts are unsupported
+```
+
+As a json rpc call<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendfrom", "params": ["tabby", "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd", 0.01, 6, "donation", "seans outpost"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### sendmany
-```
-sendmany "fromaccount" {"address":amount,...} ( minconf "comment" ["address",...] )
 
-Send multiple times. Amounts are decimal numbers with at most 8 digits of precision.
+**Usage:** sendmany "fromaccount" {"address":amount,...} ( minconf "comment" ["address",...] )
 
-Arguments:
+**Short Description:** Send multiple times. Amounts are decimal numbers with at most 8 digits of precision.
+
+**Arguments:**<br/>
 1. "fromaccount"         (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
 2. "amounts"             (string, required) A json object with addresses and amounts
+```
     {
       "address":amount   (numeric) The commercium address is the key, the numeric amount in CMM is the value
       ,...
     }
+```
 3. minconf                 (numeric, optional, default=1) Only use the balance confirmed at least this many times.
 4. "comment"             (string, optional) A comment
 5. subtractfeefromamount   (string, optional) A json array with addresses.
                            The fee will be equally deducted from the amount of each selected address.
                            Those recipients will receive less Commercium than you enter in their corresponding amount field.
                            If no addresses are specified here, the sender pays the fee.
+```
     [
       "address"            (string) Subtract fee from this address
       ,...
     ]
+```
 
-Result:
+**Result:**<br/>
 "transactionid"          (string) The transaction id for the send. Only 1 transaction is created regardless of
                                     the number of addresses.
 
-Examples:
-
-Send two amounts to two different addresses:
-> commercium-cli sendmany "" "{\"t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1\":0.01,\"t1353tsE8YMTA4EuV7dgUXGjNFf9KpVvKHz\":0.02}"
-
-Send two amounts to two different addresses setting the confirmation and comment:
-> commercium-cli sendmany "" "{\"t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1\":0.01,\"t1353tsE8YMTA4EuV7dgUXGjNFf9KpVvKHz\":0.02}" 6 "testing"
-
-Send two amounts to two different addresses, subtract fee from amount:
-> commercium-cli sendmany "" "{\"t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1\":0.01,\"t1353tsE8YMTA4EuV7dgUXGjNFf9KpVvKHz\":0.02}" 1 "" "[\"t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1\",\"t1353tsE8YMTA4EuV7dgUXGjNFf9KpVvKHz\"]"
-
-As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendmany", "params": ["", "{\"t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1\":0.01,\"t1353tsE8YMTA4EuV7dgUXGjNFf9KpVvKHz\":0.02}", 6, "testing"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+**Examples:**<br/>
+Send two amounts to two different addresses:<br/>
+$ `./commercium-cli sendmany "" "{\"CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa\":0.01,\"CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ\":0.02}"`
 ```
+8a6f53645f6a8177b5ee492e8ddfcc36b00c1c03d1dcb46162d74815cb0e18e4
+```
+Let's see what happened:<br/>
+$ `./commercium-cli gettransaction 8a6f53645f6a8177b5ee492e8ddfcc36b00c1c03d1dcb46162d74815cb0e18e4`
+```
+{
+  "amount": 0.00000000,
+  "fee": -0.00000278,
+  "confirmations": 0,
+  "txid": "8a6f53645f6a8177b5ee492e8ddfcc36b00c1c03d1dcb46162d74815cb0e18e4",
+  "walletconflicts": [
+  ],
+  "time": 1608333112,
+  "timereceived": 1608333112,
+  "vjoinsplit": [
+  ],
+  "details": [
+    {
+      "account": "",
+      "address": "CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa",
+      "category": "send",
+      "amount": -0.01000000,
+      "vout": 0,
+      "fee": -0.00000278,
+      "size": 278
+    },
+    {
+      "account": "",
+      "address": "CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ",
+      "category": "send",
+      "amount": -0.02000000,
+      "vout": 2,
+      "fee": -0.00000278,
+      "size": 278
+    },
+    {
+      "account": "",
+      "address": "CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa",
+      "category": "receive",
+      "amount": 0.01000000,
+      "vout": 0,
+      "size": 278
+    },
+    {
+      "account": "",
+      "address": "CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ",
+      "category": "receive",
+      "amount": 0.02000000,
+      "vout": 2,
+      "size": 278
+    }
+  ],
+  "hex": "0400008085202f89014b39556849591180f5deb6bfb5f4b62fcb13b1efc7ceb222ea9e673d7998a16c010000006a47304402201338feb47b7713674e45400e93e902622748e3d648975abd77528b892b948646022072ada0a35cd19175044973c2a18f2737199b46b8a32ce26e9f8a6e6717d70e5b0121022e645724b8043c2f136f606f62b94e2f400672534a64b9bf8369d9c5f4cea944feffffff0340420f00000000001976a914adf7c8c551667a18d514c85f811b6c836fb89d6c88ac95642402000000001976a9146a5dc2bd613f213594ddfe29be5250a484157e6888ac80841e00000000001976a91460c006ff43a25e995bd099f51875f93e4d7bfd2888ac1f4b0f003e4b0f000000000000000000000000"
+}
+```
+It actually did something. Interesting.
+```
+            CPmvbgTS4udzXB3nuyVA7Q8TV3Wfo9VQGb      10893.91572376
+            CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa          0.01000000
+            CSAJWyyMmnDSLW31eL3V2sj89R1vqtgZm5          0.35939477
+            CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ          0.02000000
+```
+
+Send two amounts to two different addresses setting the confirmation and comment:<br/>
+$ `./commercium-cli sendmany "" "{\"CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa\":0.01,\"CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ\":0.02}" 6 "testing"`
+
+Send two amounts to two different addresses, subtract fee from amount:<br/>
+$ `./commercium-cli sendmany "" "{\"CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa\":0.01,\"CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ\":0.02}" 1 "" "[\"CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa\",\"CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ\"]"`
+
+As a json rpc call<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendmany", "params": ["", "{\"t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1\":0.01,\"t1353tsE8YMTA4EuV7dgUXGjNFf9KpVvKHz\":0.02}", 6, "testing"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### sendtoaddress
-```
-sendtoaddress "commerciumaddress" amount ( "comment" "comment-to" subtractfeefromamount )
 
-Send an amount to a given address. The amount is a real and is rounded to the nearest 0.00000001
+**Usage:** sendtoaddress "commerciumaddress" amount ( "comment" "comment-to" subtractfeefromamount )
 
-Arguments:
+**Short Description:** Send an amount to a given address. The amount is a real and is rounded to the nearest 0.00000001
+
+
+**Arguments:**<br/>
 1. "commerciumaddress"  (string, required) The commercium address to send to.
-2. "amount"      (numeric, required) The amount in CMM to send. eg 0.1
-3. "comment"     (string, optional) A comment used to store what the transaction is for.
+2. "amount"             (numeric, required) The amount in CMM to send. eg 0.1
+3. "comment"            (string, optional) A comment used to store what the transaction is for.
                              This is not part of the transaction, just kept in your wallet.
-4. "comment-to"  (string, optional) A comment to store the name of the person or organization
+4. "comment-to"         (string, optional) A comment to store the name of the person or organization
                              to which you're sending the transaction. This is not part of the
                              transaction, just kept in your wallet.
-5. subtractfeefromamount  (boolean, optional, default=false) The fee will be deducted from the amount being sent.
-                             The recipient will receive less Commercium than you enter in the amount field.
+5. subtractfeefromamount (boolean, optional, default=false) The fee will be deducted from the amount being sent. The recipient will receive the amount you entered minus the transaction fee.
 
-Result:
+**Result:**<br/>
 "transactionid"  (string) The transaction id.
 
-Examples:
-> commercium-cli sendtoaddress "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd" 0.1
-> commercium-cli sendtoaddress "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd" 0.1 "donation" "seans outpost"
-> commercium-cli sendtoaddress "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd" 0.1 "" "" true
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendtoaddress", "params": ["t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd", 0.1, "donation", "seans outpost"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Examples:**<br/>
+$ `./commercium-cli sendtoaddress "CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa" 0.1`
+
+$ `./commercium-cli sendtoaddress "CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa" 0.1 "donation" "seans outpost"`
+
+$ `./commercium-cli sendtoaddress "CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa" 0.1 "" "" true`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendtoaddress", "params": ["t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd", 0.1, "donation", "seans outpost"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### setaccount
-```
-setaccount "commerciumaddress" "account"
 
-DEPRECATED. Sets the account associated with the given address.
+**Usage:** setaccount "commerciumaddress" "account"
 
-Arguments:
+**Short Description:** DEPRECATED. Sets the account associated with the given address.
+
+**Arguments:**<br/>
 1. "commerciumaddress"  (string, required) The Commercium address to be associated with an account.
 2. "account"         (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
 
-Examples:
-> commercium-cli setaccount "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1" "tabby"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setaccount", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", "tabby"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+**Result:**<br/>
+```
+error code: -11
+error message:
+Accounts are unsupported
+```
+
+**Examples:**<br/>
+$ `./commercium-cli setaccount "CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa" "tabby"`
+```
+error code: -11
+error message:
+Accounts are unsupported
+```
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setaccount", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", "tabby"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 ```
 
 ### settxfee
-```
-settxfee amount
 
-Set the transaction fee per kB.
+**Usage:** settxfee amount
 
-Arguments:
+**Short Description:** Set the transaction fee per kB.
+
+**Arguments:**<br/>
 1. amount         (numeric, required) The transaction fee in CMM/kB rounded to the nearest 0.00000001
 
-Result
+**Result:**<br/>
 true|false        (boolean) Returns true if successful
 
-Examples:
-> commercium-cli settxfee 0.00001
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "settxfee", "params": [0.00001] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Examples:**<br/>
+$ `./commercium-cli settxfee 0.00001`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "settxfee", "params": [0.00001] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### signmessage
-```
-signmessage "commerciumaddress" "message"
 
-Sign a message with the private key of an address
+**Usage:** signmessage "commerciumaddress" "message"
 
-Arguments:
+**Short Description:** Sign a message with the private key of an address
+
+**Arguments:**<br/>
 1. "commerciumaddress"  (string, required) The Commercium address to use for the private key.
 2. "message"         (string, required) The message to create a signature of.
 
-Result:
+**Result:**<br/>
 "signature"          (string) The signature of the message encoded in base 64
 
-Examples:
+**Examples:**<br/>
+Unlock the wallet for 30 seconds<br/>
+$ `./commercium-cli walletpassphrase "mypassphrase" 30`
 
-Unlock the wallet for 30 seconds
-> commercium-cli walletpassphrase "mypassphrase" 30
+Create the signature<br/>
+$ `./commercium-cli signmessage "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1" "my message"`
 
-Create the signature
-> commercium-cli signmessage "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1" "my message"
+Verify the signature<br/>
+$ `./commercium-cli verifymessage "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1" "signature" "my message"`
 
-Verify the signature
-> commercium-cli verifymessage "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1" "signature" "my message"
-
-As json rpc
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "signmessage", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", "my message"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+As json rpc<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "signmessage", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", "my message"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### z_exportkey
-```
-z_exportkey "zaddr"
 
-Reveals the zkey corresponding to 'zaddr'.
+**Usage:** z_exportkey "zaddr"
+
+**Short Description:** Reveals the zkey corresponding to 'zaddr'.
 Then the z_importkey can be used with this output
 
-Arguments:
+**Arguments:**<br/>
 1. "zaddr"   (string, required) The zaddr for the private key
 
-Result:
+**Result:**<br/>
 "key"                  (string) The private key
 
-Examples:
-> commercium-cli z_exportkey "myaddress"
-> commercium-cli z_importkey "mykey"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_exportkey", "params": ["myaddress"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Examples:**<br/>
+$ `./commercium-cli z_exportkey "myaddress"`
+
+$ `./commercium-cli z_importkey "mykey"`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_exportkey", "params": ["myaddress"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### z_exportviewingkey
-```
-z_exportviewingkey "zaddr"
 
-Reveals the viewing key corresponding to 'zaddr'.
+**Usage:** z_exportviewingkey "zaddr"
+
+**Short Description:** Reveals the viewing key corresponding to 'zaddr'.
 Then the z_importviewingkey can be used with this output
 
-Arguments:
+**Arguments:**<br/>
 1. "zaddr"   (string, required) The zaddr for the viewing key
 
-Result:
+**Result:**<br/>
 "vkey"                  (string) The viewing key
 
-Examples:
-> commercium-cli z_exportviewingkey "myaddress"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_exportviewingkey", "params": ["myaddress"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Examples:**<br/>
+$ `./commercium-cli z_exportviewingkey "myaddress"`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_exportviewingkey", "params": ["myaddress"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### z_exportwallet
-```
-z_exportwallet "filename"
 
-Exports all wallet keys, for taddr and zaddr, in a human-readable format.  Overwriting an existing file is not permitted.
+**Usage:** z_exportwallet "filename"
 
-Arguments:
+**Short Description:** Exports all wallet keys, for taddr and zaddr, in a human-readable format.  Overwriting an existing file is not permitted.
+
+**Arguments:**<br/>
 1. "filename"    (string, required) The filename, saved in folder set by commerciumd -exportdir option
 
-Result:
+**Result:**<br/>
 "path"           (string) The full path of the destination file
 
-Examples:
-> commercium-cli z_exportwallet "test"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_exportwallet", "params": ["test"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Examples:**<br/>
+
+$ `./commercium-cli z_exportwallet "test"`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_exportwallet", "params": ["test"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### z_getbalance
 
 **Usage:** z_getbalance "address" ( minconf )
 
-Returns the balance of a taddr or zaddr belonging to the node's wallet.
+**Short Description:** Returns the balance of a taddr or zaddr belonging to the node's wallet.
 
 CAUTION: If the wallet has only an incoming viewing key for this address, then spends cannot be
 detected, and so the returned balance may be larger than the actual balance.
 
-Arguments:
+**Arguments:**<br/>
 1. "address" (string) The selected address. It may be a transparent or private address.
 2. minconf (numeric, optional, default=1) Only include transactions confirmed at least this many times.
 
-Result:
-
+**Result:**<br/>
 amount (numeric) The total amount in CMM received for this address.
 
-TODO2020 - use actual addresses here
-Examples:
+**Examples:**<br/>
 
 The total amount received by address "myaddress"
 
-`$ ./commercium-cli z_getbalance "myaddress"`
+$ `./commercium-cli z_getbalance "myaddress"`<br/>
+
+$ `./commercium-cli z_getbalance zs15l49dzdj50e4r8h93ykxzxjxygylsp8788pxf56u440yfc3d38e7qt4gfuau6xdv87myye5ek7s$ `
+```
+0.00000000
+```
 
 The total amount received by address "myaddress" at least 5 blocks confirmed
 
-`$ ./commercium-cli z_getbalance "myaddress" 5`
+$ `./commercium-cli z_getbalance "myaddress" 5`
 
 ### z_getnewaddress
 
 **Usage:** z_getnewaddress ( type )
 
-Returns a new shielded address for receiving payments.
+**Short Description:** Returns a new shielded address for receiving payments.
 
 With no arguments, returns a Sapling address.
 
-Arguments:
+**Arguments:**<br/>
 1. "type" (string, optional, default="sapling") The type of address. One of ["sprout", "sapling"].
 
-Result:
-
+**Result:**<br/>
 "zcashaddress" (string) The new shielded address.
 
-Examples:
+**Examples:**<br/>
+
+$ `./commercium-cli z_getnewaddress`
 ```
-$ ./commercium-cli z_getnewaddress
-$ ./commercium-cli z_getnewaddress sapling
+zs158h8ge55xa5m0d20hx0amzc0w8d08e9l2j9prcrncdk9mkk0f56kakkxx4laxu7eezfdwlaf7sr
+```
+$ `./commercium-cli z_getnewaddress sapling`
+```
+zs1njt28p0kt26fl3qhnkwgtmz3v9ay08dlpqhzd5qhp3lqwznjmwe6kq2qled36szv4scw24q0uzu
 ```
 
 ### z_getoperationresult
 
 **Usage:** z_getoperationresult (["operationid", ... ])
 
-Retrieve the result and status of an operation which has finished, and then remove the operation from memory.
+**Short Description:** Retrieve the result and status of an operation which has finished, and then remove the operation from memory.
 
-Arguments:
+HINT: Use the command `./commercium-cli z_listoperationids` to get a list of "operationid".
+
+**Arguments:**<br/>
 1. "operationid"         (array, optional) A list of operation ids we are interested in.  If not provided, examine all operations known to the node.
 
-Result:
+**Result:**<br/>
 "    [object, ...]"      (array) A list of JSON objects
 
-Examples:
-```
-> commercium-cli z_getoperationresult '["operationid", ... ]'
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_getoperationresult", "params": ['["operationid", ... ]'] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Examples:**<br/>
+
+$ `./commercium-cli z_getoperationresult '["operationid", ... ]'`
+
+$ `./commercium-cli z_getoperationresult '["opid-674f497c-c117-4d48-aa48-3e813ce140f4"]'`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_getoperationresult", "params": ['["operationid", ... ]'] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### z_getoperationstatus
 
 **Usage:** z_getoperationstatus (["operationid", ... ])
 
-Get operation status and any associated result or error data. The operation will remain in memory.
+**Short Description:** Get operation status and any associated result or error data. The operation will remain in memory.
 
-Arguments:
-1. "operationid" (array, optional) A list of operation ids we are interested in. If not provided, examine all operations known to the node.
+**Arguments:**<br/>1. "operationid" (array, optional) A list of operation ids we are interested in. If not provided, examine all operations known to the node.
 
-Result:
-
+**Result:**<br/>
 " [object, ...]" (array) A list of JSON objects
 
-Examples:
-```
-$ ./commercium-cli z_getoperationstatus '["opid-e21030af-048b-48b7-8408-6ee5417e280d"]'
-```
+**Examples:**<br/>
+$ `./commercium-cli z_getoperationstatus '["opid-e21030af-048b-48b7-8408-6ee5417e280d"]'`
 
 ### z_gettotalbalance
-```
-z_gettotalbalance ( minconf includeWatchonly )
 
-Return the total value of funds stored in the node's wallet.
+**Usage:** z_gettotalbalance ( minconf includeWatchonly )
+
+**Short Description:** Return the total value of funds stored in the node's wallet.
 
 CAUTION: If the wallet contains any addresses for which it only has incoming viewing keys,
 the returned private balance may be larger than the actual balance, because spends cannot
 be detected with incoming viewing keys.
 
-Arguments:
+**Arguments:**<br/>
 1. minconf          (numeric, optional, default=1) Only include private and transparent transactions confirmed at least this many times.
 2. includeWatchonly (bool, optional, default=false) Also include balance in watchonly addresses (see 'importaddress' and 'z_importviewingkey')
 
-Result:
+**Result:**<br/>
+```
 {
   "transparent": xxxxx,     (numeric) the total balance of transparent funds
   "private": xxxxx,         (numeric) the total balance of private funds (in both Sprout and Sapling addresses)
   "total": xxxxx,           (numeric) the total balance of both transparent and private funds
 }
-
-Examples:
-
-The total amount in the wallet
-> commercium-cli z_gettotalbalance
-
-The total amount in the wallet at least 5 blocks confirmed
-> commercium-cli z_gettotalbalance 5
-
-As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_gettotalbalance", "params": [5] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+The total amount in the wallet<br/>
+$ `./commercium-cli z_gettotalbalance`
+
+The total amount in the wallet at least 5 blocks confirmed<br/>
+$ `./commercium-cli z_gettotalbalance 5`
+
+As a json rpc call<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_gettotalbalance", "params": [5] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### z_importkey
-```
-z_importkey "zkey" ( rescan startHeight )
 
-Adds a zkey (as returned by z_exportkey) to your wallet.
+**Usage:** z_importkey "zkey" ( rescan startHeight )
 
-Arguments:
+**Short Description:** Adds a zkey (as returned by z_exportkey) to your wallet.
+
+**Arguments:**<br/>
 1. "zkey"             (string, required) The zkey (see z_exportkey)
 2. rescan             (string, optional, default="whenkeyisnew") Rescan the wallet for transactions - can be "yes", "no" or "whenkeyisnew"
 3. startHeight        (numeric, optional, default=0) Block height to start rescan from
 
 Note: This call can take minutes to complete if rescan is true.
 
-Examples:
+**Result:**<br/>
 
-Export a zkey
-> commercium-cli z_exportkey "myaddress"
+**Examples:**<br/>
+Export a zkey<br/>
+$ `./commercium-cli z_exportkey "myaddress"`
 
-Import the zkey with rescan
-> commercium-cli z_importkey "mykey"
+Import the zkey with rescan<br/>
+$ `./commercium-cli z_importkey "mykey"`
 
-Import the zkey with partial rescan
-> commercium-cli z_importkey "mykey" whenkeyisnew 30000
+Import the zkey with partial rescan<br/>
+$ `./commercium-cli z_importkey "mykey" whenkeyisnew 30000`
 
-Re-import the zkey with longer partial rescan
-> commercium-cli z_importkey "mykey" yes 20000
+Re-import the zkey with longer partial rescan<br/>
+$ `./commercium-cli z_importkey "mykey" yes 20000`
 
-As a JSON-RPC call
-```
+As a JSON-RPC call<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_importkey", "params": ["mykey", "no"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### z_importviewingkey
-```
-z_importviewingkey "vkey" ( rescan startHeight )
 
-Adds a viewing key (as returned by z_exportviewingkey) to your wallet.
+**Usage:** z_importviewingkey "vkey" ( rescan startHeight )
 
-Arguments:
+**Short Description:** Adds a viewing key (as returned by z_exportviewingkey) to your wallet.
+
+**Arguments:**<br/>
 1. "vkey"             (string, required) The viewing key (see z_exportviewingkey)
 2. rescan             (string, optional, default="whenkeyisnew") Rescan the wallet for transactions - can be "yes", "no" or "whenkeyisnew"
 3. startHeight        (numeric, optional, default=0) Block height to start rescan from
 
 Note: This call can take minutes to complete if rescan is true.
 
-Examples:
+**Result:**<br/>
 
-Import a viewing key
-> commercium-cli z_importviewingkey "vkey"
+**Examples:**<br/>
+Import a viewing key<br/>
+$ `./commercium-cli z_importviewingkey "vkey"`
 
-Import the viewing key without rescan
-> commercium-cli z_importviewingkey "vkey", no
+Import the viewing key without rescan<br/>
+$ `./commercium-cli z_importviewingkey "vkey", no`
 
-Import the viewing key with partial rescan
-> commercium-cli z_importviewingkey "vkey" whenkeyisnew 30000
+Import the viewing key with partial rescan<br/>
+$ `./commercium-cli z_importviewingkey "vkey" whenkeyisnew 30000`
 
-Re-import the viewing key with longer partial rescan
-> commercium-cli z_importviewingkey "vkey" yes 20000
+Re-import the viewing key with longer partial rescan<br/>
+$ `./commercium-cli z_importviewingkey "vkey" yes 20000`
 
-As a JSON-RPC call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_importviewingkey", "params": ["vkey", "no"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+As a JSON-RPC call<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_importviewingkey", "params": ["vkey", "no"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### z_importwallet
 ```
