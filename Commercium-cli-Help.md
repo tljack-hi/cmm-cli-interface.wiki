@@ -3424,11 +3424,13 @@ $ ./commercium-cli getunconfirmedbalance
 ```
 
 ### getwalletinfo
-```
-getwalletinfo
-Returns an object containing various wallet state info.
 
-Result:
+**Usage:** getwalletinfo
+
+**Short Description:** Returns an object containing various wallet state info.
+
+**Result:**<br/>
+```
 {
   "walletversion": xxxxx,     (numeric) the wallet version
   "balance": xxxxxxx,         (numeric) the total confirmed balance of the wallet in CMM
@@ -3441,64 +3443,64 @@ Result:
   "paytxfee": x.xxxx,         (numeric) the transaction fee configuration, set in CMM/kB
   "seedfp": "uint256",        (string) the BLAKE2b-256 hash of the HD seed
 }
+```
 
-Examples:
-> commercium-cli getwalletinfo
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getwalletinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+**Examples:**<br/>
+```
+$ ./commercium-cli getwalletinfo
+$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getwalletinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### importaddress
-```
-importaddress "address" ( "label" rescan )
 
-Adds an address or script (in hex) that can be watched as if it were in your wallet but cannot be used to spend.
+**Usage:** importaddress "address" ( "label" rescan )
 
-Arguments:
+**Short Description:** Adds an address or script (in hex) that can be watched as if it were in your wallet but cannot be used to spend.
+
+**Arguments:**<br/>
 1. "address"          (string, required) The address
 2. "label"            (string, optional, default="") An optional label
-3. rescan               (boolean, optional, default=true) Rescan the wallet for transactions
+3. rescan             (boolean, optional, default=true) Rescan the wallet for transactions
 
 Note: This call can take minutes to complete if rescan is true.
 
-Examples:
-
+**Examples:**<br/>
 Import an address with rescan
-> commercium-cli importaddress "myaddress"
+$ `./commercium-cli importaddress "myaddress"`
 
 Import using a label without rescan
-> commercium-cli importaddress "myaddress" "testing" false
+$ `./commercium-cli importaddress "myaddress" "testing" false`
 
 As a JSON-RPC call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "importaddress", "params": ["myaddress", "testing", false] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+`$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "importaddress", "params": ["myaddress", "testing", false] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### importprivkey
-```
-importprivkey "commerciumprivkey" ( "label" rescan )
 
-Adds a private key (as returned by dumpprivkey) to your wallet.
+**Usage:** importprivkey "commerciumprivkey" ( "label" rescan )
 
-Arguments:
+**Short Description:** Adds a private key (as returned by dumpprivkey) to your wallet.
+
+**Arguments:**<br/>
 1. "commerciumprivkey"   (string, required) The private key (see dumpprivkey)
 2. "label"            (string, optional, default="") An optional label
 3. rescan               (boolean, optional, default=true) Rescan the wallet for transactions
 
 Note: This call can take minutes to complete if rescan is true.
 
-Examples:
+**Examples:**<br/>
 
 Dump a private key
-> commercium-cli dumpprivkey "myaddress"
+$ `./commercium-cli dumpprivkey "myaddress"`
 
 Import the private key with rescan
-> commercium-cli importprivkey "mykey"
+$ `./commercium-cli importprivkey "mykey"`
 
 Import using a label and without rescan
-> commercium-cli importprivkey "mykey" "testing" false
+$ `./commercium-cli importprivkey "mykey" "testing" false`
 
 As a JSON-RPC call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "importprivkey", "params": ["mykey", "testing", false] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "importprivkey", "params": ["mykey", "testing", false] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 ### importwallet
 ```
