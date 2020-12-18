@@ -3160,57 +3160,86 @@ As a json rpc call<br/>
 ```
 
 ### getaccount
-```
-getaccount "commerciumaddress"
 
-DEPRECATED. Returns the account associated with the given address.
+**Usage:** getaccount "commerciumaddress"
 
-Arguments:
+**Short Description:** DEPRECATED. Returns the account associated with the given address.
+
+**Arguments:**<br/>
 1. "commerciumaddress"  (string, required) The Commercium address for account lookup.
 
-Result:
-"accountname"        (string) the account address
+**Result:**<br/>
+Returns nothing. Nada. Zilch. Unless it is an invalid address, then it complains.
 
-Examples:
-> commercium-cli getaccount "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaccount", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+**Examples:**<br/>
+```
+$ ./commercium-cli getaccount "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"
+error code: -5
+error message:
+Invalid Commercium address
+
+$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaccount", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getaccountaddress
-```
-getaccount "commerciumaddress"
 
-DEPRECATED. Returns the account associated with the given address.
+**Usage:** getaccountaddress "commerciumaddress"
 
-Arguments:
+**Short Description:** DEPRECATED. Returns the account associated with the given address.
+
+**Arguments:**<br/>
 1. "commerciumaddress"  (string, required) The Commercium address for account lookup.
 
-Result:
-"accountname"        (string) the account address
+**Result:**<br/>
+```
+error code: -11
+error message:
+Accounts are unsupported
+```
 
-Examples:
-> commercium-cli getaccount "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaccount", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+**Examples:**<br/>
+```
+$ ./commercium-cli getaccount "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"
+error code: -11
+error message:
+Accounts are unsupported
+
+$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaccount", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getaddressesbyaccount
-```
-getaddressesbyaccount "account"
 
-DEPRECATED. Returns the list of addresses for the given account.
+**Usage:** getaddressesbyaccount "account"
 
-Arguments:
+**Short Description:** DEPRECATED. Returns the list of addresses for the given account.
+
+NOTE: This is actually useful, with an empty string as an argument it will return all caddrs associated with the account
+
+**Arguments:**<br/>
 1. "account"  (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
 
-Result:
+**Result:**<br/>
+```
 [                     (json array of string)
   "commerciumaddress"  (string) a Commercium address associated with the given account
   ,...
 ]
+```
 
-Examples:
-> commercium-cli getaddressesbyaccount "tabby"
-> curl --user myusername --data-binary
+**Examples:**<br/>
+```
+$ ./commercium-cli getaddressesbyaccount "tabby"
+error code: -11
+error message:
+Accounts are unsupported
+
+$ ./commercium-cli getaddressesbyaccount ""
+[
+  "CKLMnEJawT39keuGPDeLtLjLhYv3e374oG",
+  "Cfk1wq55KCq25FQWkbae7pWK8qan6fqVZf"
+]
+
+> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressesbyaccount", "params": ["tabby"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getbalance
@@ -3240,103 +3269,107 @@ As a json rpc call
 ```
 
 ### getnewaddress
-**Usage:** getnewaddress
-```
-Returns a new Commercium address for receiving payments.
 
-Result:
+**Usage:** getnewaddress
+
+**Short Description:** Returns a new Commercium address for receiving payments.
+
+**Result:**<br/>
     "commerciumaddress" (string) The new Commercium address
 
-Examples:
-
-    $ ./commercium-cli getnewaddress
-    Cd6qkg5pksuUV26NwroUcQDsya5Ae6BzQh
+**Examples:**<br/>
+```
+$ ./commercium-cli getnewaddress
+Cd6qkg5pksuUV26NwroUcQDsya5Ae6BzQh
 ```
 
 ### getrawchangeaddress
-```
-getrawchangeaddress
 
-Returns a new Commercium address, for receiving change.
+**Usage:** getrawchangeaddress
+
+**Short Description:** Returns a new Commercium address, for receiving change.
 This is for use with raw transactions, NOT normal use.
 
-Result:
+**Result:**<br/>
 "address"    (string) The address
 
-Examples:
+**Examples:**<br/>
+```
 > commercium-cli getrawchangeaddress
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getrawchangeaddress", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getreceivedbyaccount
-```
-getreceivedbyaccount "account" ( minconf )
 
-DEPRECATED. Returns the total amount received by addresses with <account> in transactions with at least [minconf] confirmations.
+**Usage:** getreceivedbyaccount "account" ( minconf )
 
-Arguments:
+**Short Description:** DEPRECATED. Returns the total amount received by addresses with <account> in transactions with at least [minconf] confirmations.
+
+**Arguments:**<br/>
 1. "account"      (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
 2. minconf          (numeric, optional, default=1) Only include transactions confirmed at least this many times.
 
-Result:
+**Result:**<br/>
 amount              (numeric) The total amount in CMM received for this account.
 
-Examples:
-
+**Examples:**<br/>
+```
 Amount received by the default account with at least 1 confirmation
-> commercium-cli getreceivedbyaccount ""
+$ ./commercium-cli getreceivedbyaccount ""
+7333522.34693031
 
-Amount received at the tabby account including unconfirmed amounts with zero confirmations
-> commercium-cli getreceivedbyaccount "tabby" 0
-
-The amount with at least 6 confirmation, very safe
-> commercium-cli getreceivedbyaccount "tabby" 6
+$ ./commercium-cli getreceivedbyaccount "tabby" 0
+error code: -11
+error message:
+Accounts are unsupported
 
 As a json rpc call
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaccount", "params": ["tabby", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
-
 ### getreceivedbyaddress
-```
-getreceivedbyaddress "commerciumaddress" ( minconf )
 
-Returns the total amount received by the given Commercium address in transactions with at least minconf confirmations.
+**Usage:** getreceivedbyaddress "commerciumaddress" ( minconf )
 
-Arguments:
+**Short Description:** Returns the total amount received by the given Commercium address in transactions with at least minconf confirmations.
+
+**Arguments:**<br/>
 1. "commerciumaddress"  (string, required) The Commercium address for transactions.
 2. minconf             (numeric, optional, default=1) Only include transactions confirmed at least this many times.
 
-Result:
+**Result:**<br/>
 amount   (numeric) The total amount in CMM received at this address.
 
-Examples:
+**Examples:**<br/>
 
+```
 The amount from transactions with at least 1 confirmation
-> commercium-cli getreceivedbyaddress "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"
+$ ./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9"
+194296.84062814
 
 The amount including unconfirmed transactions, zero confirmations
-> commercium-cli getreceivedbyaddress "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1" 0
+$ ./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9" 0
+194296.84062814
 
 The amount with at least 6 confirmations, very safe
-> commercium-cli getreceivedbyaddress "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1" 6
+$ ./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9" 6
+194296.84062814
 
 As a json rpc call
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaddress", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
-
 ### gettransaction
 
 **Usage:** gettransaction "txid" ( includeWatchonly )
 
-Get detailed information about in-wallet transaction
+**Short Description:** Get detailed information about in-wallet transaction
 
-Arguments:
+**Arguments:**<br/>
 1. "txid" (string, required) The transaction id
 2. "includeWatchonly" (bool, optional,#!/usr/bin/env python3 default=false) Whether to include watchonly addresses in balance calculation and details[]
 
+**Result:**<br/>
 ```
-Result:
 {
   "amount" : x.xxx,        (numeric) The transaction amount in CMM
   "confirmations" : n,     (numeric) The number of confirmations
@@ -3363,26 +3396,29 @@ Result:
       "commitments" : [ string, ... ]     (string) Note commitments for note outputs
       "macs" : [ string, ... ]            (string) Message authentication tags
       "vpub_old" : x.xxx                  (numeric) The amount removed from the transparent value pool
-      "vpub_new" : x.xxx,                 (numeric) The amount added to the transparent va(not like before)lue pool
+      "vpub_new" : x.xxx,                 (numeric) The amount added to the transparent value pool
     }
     ,...
   ],
   "hex" : "data"         (string) Raw data for transaction
 }
 ```
-Examples:
+**Examples:**<br/>
 TODO2020 - find and use some valid transactions - these are invalid
 ```
 $ ./commercium-cli gettransaction "1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d"
 $ ./commercium-cli gettransaction "1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d" true
+$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettransaction", "params": ["1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
 ### getunconfirmedbalance
-```
-getunconfirmedbalance
-Returns the server's total unconfirmed balance
 
-Examples:
+**Usage:** getunconfirmedbalance
+
+**Short Description:** Returns the server's total unconfirmed balance
+
+**Examples:**<br/>
+```
 $ ./commercium-cli getunconfirmedbalance
 0.00000000
 ```
