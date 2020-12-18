@@ -3043,15 +3043,16 @@ As json rpc
 ```
 
 ### z_validateaddress
-```
-z_validateaddress "zaddr"
 
-Return information about the given z address.
+**Usage:** z_validateaddress "zaddr"
 
-Arguments:
+**Short Description:** Return information about the given z address.
+
+**Arguments:**<br/>
 1. "zaddr"     (string, required) The z address to validate
 
-Result:
+**Result:**<br/>
+```
 {
   "isvalid" : true|false,      (boolean) If the address is valid or not. If not, this is the only property returned.
   "address" : "zaddr",         (string) The z address validated
@@ -3062,12 +3063,22 @@ Result:
   "diversifier" : "hex",       (string) [sapling] The hex value of the diversifier, d
   "diversifiedtransmissionkey" : "hex", (string) [sapling] The hex value of pk_d
 }
-
-Examples:
-> commercium-cli z_validateaddress "zcWsmqT4X2V4jgxbgiCzyrAfRT1vi1F4sn7M5Pkh66izzw8Uk7LBGAH3DtcSMJeUb2pi3W4SQF8LMKkU2cUuVP68yAGcomL"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_validateaddress", "params": ["zcWsmqT4X2V4jgxbgiCzyrAfRT1vi1F4sn7M5Pkh66izzw8Uk7LBGAH3DtcSMJeUb2pi3W4SQF8LMKkU2cUuVP68yAGcomL"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+**Examples:**<br/>
+$ `./commercium-cli z_validateaddress "zcWsmqT4X2V4jgxbgiCzyrAfRT1vi1F4sn7M5Pkh66izzw8Uk7LBGAH3DtcSMJeUb2pi3W4SQF8LMKkU2cUuVP68yAGcomL"`
+```
+{
+  "isvalid": true,
+  "address": "zcWsmqT4X2V4jgxbgiCzyrAfRT1vi1F4sn7M5Pkh66izzw8Uk7LBGAH3DtcSMJeUb2pi3W4SQF8LMKkU2cUuVP68yAGcomL",
+  "type": "sprout",
+  "payingkey": "f5bb3c888ccc9831e3f6ba06e7528e26a312eec3acc1823be8918b6a3a5e20ad",
+  "transmissionkey": "7a58c7132446564e6b810cf895c20537b3528357dc00150a8e201f491efa9c1a",
+  "ismine": false
+}
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_validateaddress", "params": ["zcWsmqT4X2V4jgxbgiCzyrAfRT1vi1F4sn7M5Pkh66izzw8Uk7LBGAH3DtcSMJeUb2pi3W4SQF8LMKkU2cUuVP68yAGcomL"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ## Wallet
 
@@ -3094,13 +3105,13 @@ If 'account' is specified (DEPRECATED), assign address to that account.
 "commerciumaddress"  (string) A Commercium address associated with the keys.
 
 **Examples:**<br/>
-```
-Add a multisig address from 2 addresses
-> commercium-cli addmultisigaddress 2 "[\"t16sSauSf5pF2UkUwvKGq4qjNRzBZYqgEL5\",\"t171sgjn4YtPu27adkKGrdDwzRTxnRkBfKV\"]"
 
-As json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "addmultisigaddress", "params": [2, "[\"t16sSauSf5pF2UkUwvKGq4qjNRzBZYqgEL5\",\"t171sgjn4YtPu27adkKGrdDwzRTxnRkBfKV\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+Add a multisig address from 2 addresses<br/>
+$ `./commercium-cli addmultisigaddress 2 "[\"t16sSauSf5pF2UkUwvKGq4qjNRzBZYqgEL5\",\"t171sgjn4YtPu27adkKGrdDwzRTxnRkBfKV\"]"`
+
+As json rpc call<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "addmultisigaddress", "params": [2, "[\"t16sSauSf5pF2UkUwvKGq4qjNRzBZYqgEL5\",\"t171sgjn4YtPu27adkKGrdDwzRTxnRkBfKV\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 ### backupwallet
 
 **Usage:** backupwallet "destination"
@@ -3114,11 +3125,13 @@ As json rpc call
 "path"             (string) The full path of the destination file
 
 **Examples:**<br/>
-```
-> commercium-cli backupwallet "backupdata"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "backupwallet", "params": ["backupdata"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+
+$ `./commercium-cli backupwallet "backupdata"`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "backupwallet", "params": ["backupdata"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 ### dumpprivkey
+
 **Usage:** dumpprivkey "t-addr"
 
 **Short Description:** Reveals the private key corresponding to 't-addr'.
@@ -3131,11 +3144,13 @@ Then the importprivkey can be used with this output
 "key"         (string) The private key
 
 **Examples:**<br/>
-```
-> commercium-cli dumpprivkey "myaddress"
-> commercium-cli importprivkey "mykey"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "dumpprivkey", "params": ["myaddress"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+
+$ `./commercium-cli dumpprivkey "myaddress"`
+
+$ `./commercium-cli importprivkey "mykey"`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "dumpprivkey", "params": ["myaddress"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 ### dumpwallet
 **Usage:** dumpwallet "filename"
@@ -3149,10 +3164,11 @@ Then the importprivkey can be used with this output
 "path"           (string) The full path of the destination file
 
 **Examples:**<br/>
-```
-$ ./commercium-cli dumpwallet "test"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "dumpwallet", "params": ["test"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+
+$ `./commercium-cli dumpwallet "test"`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "dumpwallet", "params": ["test"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 ### encryptwallet
 
 **Usage:** encryptwallet "passphrase"
@@ -3181,21 +3197,19 @@ developerencryptwallet=1
 **Examples:**<br/>
 
 Encrypt you wallet<br/>
-`./commercium-cli encryptwallet "my pass phrase"`
+$ `./commercium-cli encryptwallet "my pass phrase"`
 
 Now set the passphrase to use the wallet, such as for signing or sending Commercium<br/>
-`./commercium-cli walletpassphrase "my pass phrase"`
+$ `./commercium-cli walletpassphrase "my pass phrase"`
 
 Now we can so something like sign<br/>
-`./commercium-cli signmessage "commerciumaddress" "test message"`
+$ `./commercium-cli signmessage "commerciumaddress" "test message"`
 
 Now lock the wallet again by removing the passphrase<br/>
-`./commercium-cli walletlock`
+$ `./commercium-cli walletlock`
 
 As a json rpc call<br/>
-`
-$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "encryptwallet", "params": ["my pass phrase"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
-
+`$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "encryptwallet", "params": ["my pass phrase"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getaccount
 
@@ -3210,8 +3224,9 @@ $ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "met
 Returns nothing. Nada. Zilch. Unless it is an invalid address, then it complains.
 
 **Examples:**<br/>
+
+$ `./commercium-cli getaccount "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"`
 ```
-$ ./commercium-cli getaccount "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"
 error code: -5
 error message:
 Invalid Commercium address
@@ -3237,8 +3252,9 @@ Accounts are unsupported
 ```
 
 **Examples:**<br/>
+
+$ `./commercium-cli getaccount "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"`
 ```
-$ ./commercium-cli getaccount "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"
 error code: -11
 error message:
 Accounts are unsupported
@@ -3265,17 +3281,21 @@ NOTE: This is actually useful, with an empty string as an argument it will retur
 ```
 
 **Examples:**<br/>
-```
-$ ./commercium-cli getaddressesbyaccount "tabby"
-error code: -11
-error message:
-Accounts are unsupported
 
-$ ./commercium-cli getaddressesbyaccount ""
+$ `./commercium-cli getaddressesbyaccount ""`
+```
 [
   "CKLMnEJawT39keuGPDeLtLjLhYv3e374oG",
   "Cfk1wq55KCq25FQWkbae7pWK8qan6fqVZf"
 ]
+```
+
+
+$ `./commercium-cli getaddressesbyaccount "tabby"`
+```
+error code: -11
+error message:
+Accounts are unsupported
 ```
 
 `$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressesbyaccount", "params": ["tabby"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
@@ -3296,15 +3316,13 @@ amount              (numeric) The total amount in CMM received for this account.
 
 **Examples:**<br/>
 The total amount in the wallet<br/>
-```$ ./commercium-cli getbalance
-11460.50512376
-```
+$ `./commercium-cli getbalance`<br/>
+`11460.50512376`
 
 The total amount in the wallet at least 5 blocks confirmed<br/>
-```
-$ ./commercium-cli getbalance "*" 6
-11460.50512376`
-```
+$ `./commercium-cli getbalance "*" 6`<br/>
+`11460.50512376`
+
 As a json rpc call<br/>
 `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbalance", "params": ["*", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
@@ -3318,10 +3336,9 @@ As a json rpc call<br/>
     "commerciumaddress" (string) The new Commercium address
 
 **Examples:**<br/>
-```
-$ ./commercium-cli getnewaddress
-Cd6qkg5pksuUV26NwroUcQDsya5Ae6BzQh
-```
+
+$ `./commercium-cli getnewaddress`
+`Cd6qkg5pksuUV26NwroUcQDsya5Ae6BzQh`
 
 ### getrawchangeaddress
 
@@ -3352,18 +3369,18 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 amount            (numeric) The total amount in CMM received for this account.
 
 **Examples:**<br/>
-Amount received by the default account with at least 1 confirmation
-```
-$ ./commercium-cli getreceivedbyaccount ""
-7333522.34693031
+Amount received by the default account with at least 1 confirmation<br/>
 
-$ ./commercium-cli getreceivedbyaccount "tabby" 0
+$ `./commercium-cli getreceivedbyaccount ""`
+`7333522.34693031`
+
+$ `./commercium-cli getreceivedbyaccount "tabby" 0`
+```
 error code: -11
 error message:
 Accounts are unsupported
 ```
-
-As a json rpc call
+As a json rpc call<br>
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaccount", "params": ["tabby", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getreceivedbyaddress
@@ -3380,26 +3397,22 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 amount   (numeric) The total amount in CMM received at this address.
 
 **Examples:**<br/>
+The amount from transactions with at least 1 confirmation<br/>
 
-The amount from transactions with at least 1 confirmation
-```
-$ ./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9"
-1996.84062814
-```
+$ `./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9"`<br/>
+`1996.84062814`
 
-The amount including unconfirmed transactions, zero confirmations
-```
-$ ./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9" 0
-1996.84062814
-```
+The amount including unconfirmed transactions, zero confirmations<br/>
 
-The amount with at least 6 confirmations, very safe
-```
-$ ./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9" 6
-1996.84062814
-```
+$ `./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9" 0`<br/>
+`1996.84062814`
 
-As a json rpc call
+The amount with at least 6 confirmations, very safe<br/>
+
+$ `./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9" 6`<br/>
+`1996.84062814`
+
+As a json rpc call<br/>
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaddress", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### gettransaction
@@ -3449,8 +3462,8 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 ```
 
 **Examples:**<br/>
+$ `./commercium-cli gettransaction 244ea6209284ae6ae65d3e69e02ee695d2efe614e62b56fa468fe23ec07689ff`
 ```
-./commercium-cli gettransaction 244ea6209284ae6ae65d3e69e02ee695d2efe614e62b56fa468fe23ec07689ff
 {
   "amount": 1.80000000,
   "confirmations": 271,
@@ -3489,10 +3502,9 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 **Short Description:** Returns the server's total unconfirmed balance
 
 **Examples:**<br/>
-```
-$ ./commercium-cli getunconfirmedbalance
-0.00000000
-```
+
+$ `./commercium-cli getunconfirmedbalance`<br/>
+`0.00000000`
 
 ### getwalletinfo
 
@@ -3517,10 +3529,24 @@ $ ./commercium-cli getunconfirmedbalance
 ```
 
 **Examples:**<br/>
+
+$ `./commercium-cli getwalletinfo`
 ```
-$ ./commercium-cli getwalletinfo
-$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getwalletinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+{
+  "walletversion": 60000,
+  "balance": 11541.50512376,
+  "unconfirmed_balance": 0.00000000,
+  "immature_balance": 79.20000000,
+  "txcount": 128883,
+  "keypoololdest": 1546495732,
+  "keypoolsize": 101,
+  "paytxfee": 0.00000000,
+  "seedfp": "202e6775cb4a90aa558a4baa5b58d1c377876b7cb53188fd7b1c83a7c2d081fa"
+}
 ```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getwalletinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 ### importaddress
 
@@ -3543,7 +3569,7 @@ Import using a label without rescan<br/>
 $ `./commercium-cli importaddress "myaddress" "testing" false`
 
 As a JSON-RPC call<br/>
-`$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "importaddress", "params": ["myaddress", "testing", false] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "importaddress", "params": ["myaddress", "testing", false] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### importprivkey
 
@@ -3602,7 +3628,9 @@ Import using the json rpc call<br/>
 1. newsize     (numeric, optional, default=100) The new keypool size
 
 **Examples:**<br/>
+
 $ `./commercium-cli keypoolrefill`
+
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "keypoolrefill", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### listaccounts
@@ -3625,14 +3653,15 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Examples:**<br/>
 
-List account balances where there at least 1 confirmation
+List account balances where there at least 1 confirmation<br/>
+$ `./commercium-cli listaccounts`
 ```
-$ ./commercium-cli listaccounts
 {
   "": 10873.70562376,
   "yes": 0.00000000
 }
 ```
+
 List account balances including zero confirmation transactions<br/>
 $ `./commercium-cli listaccounts 0`
 
@@ -3707,9 +3736,9 @@ See the lockunspent call to lock and unlock transactions for spending.
 
 **Examples:**<br/>
 List the unspent transactions<br/>
-```
-$ ./commercium-cli listunspent
-[
+
+$ `./commercium-cli listunspent`
+```[
   {
     "txid": "cd0dc7a93cf366affe5e8e274b37744c9f7c8ef56beb01cebbbd02f77747a700",
     "vout": 1,
@@ -3726,14 +3755,14 @@ $ ./commercium-cli listunspent
 ```
 
 Lock an unspent transaction<br/>
-```
-$ ./commercium-cli lockunspent false "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"
-true
-```
+
+$ `./commercium-cli lockunspent false "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"`
+`true`
 
 List the locked transactions<br/>
+
+$ `./commercium-cli listlockunspent`
 ```
-$ ./commercium-cli listlockunspent
 [
   {
     "txid": "be2506c0aee27728d0cdeae507dba2c8fdc17df364ffec3eb9fa3748b2361e03",
@@ -3748,8 +3777,9 @@ $ ./commercium-cli listlockunspent
 ```
 
 Unlock the transaction again<br/>
+
+$ `./commercium-cli lockunspent true "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"`
 ```
-$ ./commercium-cli lockunspent true "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"`
 true
 ```
 
@@ -3781,8 +3811,8 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 ```
 
 **Examples:**<br/>
+$ `./commercium-cli listreceivedbyaccount`
 ```
-$ ./commercium-cli listreceivedbyaccount
 [
   {
     "account": "",
@@ -3790,8 +3820,10 @@ $ ./commercium-cli listreceivedbyaccount
     "confirmations": 748
   }
 ]
+```
 
-$ ./commercium-cli listreceivedbyaccount 6 true
+$ `./commercium-cli listreceivedbyaccount 6 true`
+```
 [
   {
     "account": "",
@@ -3834,8 +3866,8 @@ $ `./curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "
 ```
 
 **Examples:**<br/>
+$ `./commercium-cli listreceivedbyaddress`
 ```
-$ ./commercium-cli listreceivedbyaddress
 [
   {
     "address": "CeZ5jYCWN8kZ4nbj5MDrgq633M9dyjYtTm",
@@ -3856,8 +3888,10 @@ $ ./commercium-cli listreceivedbyaddress
     ]
   }
 ]
+```
 
-$ ./commercium-cli listreceivedbyaddress 6 true
+$ `./commercium-cli listreceivedbyaddress 6 true`
+```
 [
   {
     "address": "CfRq4a9UD3EKssErTBHzaqdwLMw62N5448",
@@ -3879,6 +3913,7 @@ $ ./commercium-cli listreceivedbyaddress 6 true
     ]
   }
 ```
+
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listreceivedbyaddress", "params": [6, true, true] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### listsinceblock
@@ -3919,8 +3954,8 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 **Examples:**<br/>
 These commands take a while to run and the output is very long. These examples have all been pruned heavily.
 
+$ `./commercium-cli listsinceblock`
 ```
-$ ./commercium-cli listsinceblock
 {
   "transactions": [
     {
@@ -3970,8 +4005,8 @@ $ ./commercium-cli listsinceblock
 }
 ```
 
+$ `./commercium-cli listsinceblock "000000000000000bacf66f7497b7dc45ef753ee9a7d38571037cdb1a57f663ad"`
 ```
-$ ./commercium-cli listsinceblock "000000000000000bacf66f7497b7dc45ef753ee9a7d38571037cdb1a57f663ad" 
 {
   "transactions": [
     {
@@ -4079,8 +4114,8 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Examples:**<br/>
 List the most recent 10 transactions in the systems<br/>
+$ `./commercium-cli listtransactions`
 ```
-$ ./commercium-cli listtransactions
 [
   {
     "account": "",
@@ -4108,8 +4143,8 @@ $ ./commercium-cli listtransactions
 ```
 
 List transactions 100 to 101<br/>
+$ `./commercium-cli listtransactions "*" 2 100`
 ```
-$ ./commercium-cli listtransactions "*" 2 100
 [
   {
     "account": "",
@@ -4200,8 +4235,8 @@ Results are an array of Objects, each of which has:
 
 **Examples:**<br/>
 These produce a lot of output, so the examples are heavily prunned.
+$ `./commercium-cli listunspent`
 ```
-$ ./commercium-cli listunspent
 [
   {
     "txid": "cd0dc7a93cf366affe5e8e274b37744c9f7c8ef56beb01cebbbd02f77747a700",
@@ -4229,8 +4264,8 @@ $ ./commercium-cli listunspent
 ]
 ```
 
+$ `./commercium-cli listunspent 6 9999999 "[\"CYMFPvmhcLYNvvvNxEMPVNrmqTTATocvKp\",\"CH3GP1YZzWja38oMhPA2RRDa2fGxT1U49F\"]"`
 ```
-$ ./commercium-cli listunspent 6 9999999 "[\"CYMFPvmhcLYNvvvNxEMPVNrmqTTATocvKp\",\"CH3GP1YZzWja38oMhPA2RRDa2fGxT1U49F\"]"
 
 [
   {
@@ -4306,32 +4341,43 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 
 ### move
-```
-move "fromaccount" "toaccount" amount ( minconf "comment" )
 
-DEPRECATED. Move a specified amount from one account in your wallet to another.
+**Usage:** move "fromaccount" "toaccount" amount ( minconf "comment" )
 
-Arguments:
+**Short Description:** DEPRECATED. Move a specified amount from one account in your wallet to another.
+
+Accounts are not supported so this command will always return an error.
+
+**Arguments:**<br/>
 1. "fromaccount"   (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
 2. "toaccount"     (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
 3. amount            (numeric) Quantity of CMM to move between accounts.
 4. minconf           (numeric, optional, default=1) Only use funds with at least this many confirmations.
 5. "comment"       (string, optional) An optional comment, stored in the wallet only.
 
-Result:
+**Result:**<br/>
 true|false           (boolean) true if successful.
 
-Examples:
+**Examples:**<br/>
 
-Move 0.01 CMM from the default account to the account named tabby
-> commercium-cli move "" "tabby" 0.01
-
-Move 0.01 CMM timotei to akiko with a comment and funds have 6 confirmations
-> commercium-cli move "timotei" "akiko" 0.01 6 "happy birthday!"
-
-As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "move", "params": ["timotei", "akiko", 0.01, 6, "happy birthday!"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+Move 0.01 CMM from the default account to the account named tabby<br/>
+$ `./commercium-cli move "" "tabby" 0.01`
 ```
+error code: -11
+error message:
+Accounts are unsupported
+```
+
+Move 0.01 CMM timotei to akiko with a comment and funds have 6 confirmations<br/>
+$ `./commercium-cli move "timotei" "akiko" 0.01 6 "happy birthday!"`
+```
+error code: -11
+error message:
+Accounts are unsupported
+```
+
+As a json rpc call<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "move", "params": ["timotei", "akiko", 0.01, 6, "happy birthday!"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### sendfrom
 ```
