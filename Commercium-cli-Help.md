@@ -3465,13 +3465,13 @@ $ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "met
 Note: This call can take minutes to complete if rescan is true.
 
 **Examples:**<br/>
-Import an address with rescan
+Import an address with rescan<br/>
 $ `./commercium-cli importaddress "myaddress"`
 
-Import using a label without rescan
+Import using a label without rescan<br/>
 $ `./commercium-cli importaddress "myaddress" "testing" false`
 
-As a JSON-RPC call
+As a JSON-RPC call<br/>
 `$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "importaddress", "params": ["myaddress", "testing", false] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### importprivkey
@@ -3489,13 +3489,13 @@ Note: This call can take minutes to complete if rescan is true.
 
 **Examples:**<br/>
 
-Dump a private key
+Dump a private key<br/>
 $ `./commercium-cli dumpprivkey "myaddress"`
 
-Import the private key with rescan
+Import the private key with rescan<br/>
 $ `./commercium-cli importprivkey "mykey"`
 
-Import using a label and without rescan
+Import using a label and without rescan<br/>
 $ `./commercium-cli importprivkey "mykey" "testing" false`
 
 As a JSON-RPC call
@@ -3512,85 +3512,91 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Examples:**<br/>
 
-Dump the wallet
+Dump the wallet<br/>
 $ `./commercium-cli dumpwallet "nameofbackup"`
 
-Import the wallet
+Import the wallet<br/>
 $ `./commercium-cli importwallet "path/to/exportdir/nameofbackup"`
 
-Import using the json rpc call
+Import using the json rpc call<br/>
  `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "importwallet", "params": ["path/to/exportdir/nameofbackup"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### keypoolrefill
-```
-keypoolrefill ( newsize )
 
-Fills the keypool.
+**Usage:** keypoolrefill ( newsize )
 
-Arguments
+**Short Description:** Fills the keypool.
+
+**Arguments:**<br/>
 1. newsize     (numeric, optional, default=100) The new keypool size
 
-Examples:
-> commercium-cli keypoolrefill
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "keypoolrefill", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Examples:**<br/>
+$ `./commercium-cli keypoolrefill`
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "keypoolrefill", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### listaccounts
-```
-listaccounts ( minconf includeWatchonly)
 
-DEPRECATED. Returns Object that has account names as keys, account balances as values.
+**Usage:** listaccounts ( minconf includeWatchonly)
 
-Arguments:
+**Short Description:** DEPRECATED. Returns Object that has account names as keys, account balances as values.
+
+**Arguments:**<br/>
 1. minconf          (numeric, optional, default=1) Only include transactions with at least this many confirmations
 2. includeWatchonly (bool, optional, default=false) Include balances in watchonly addresses (see 'importaddress')
 
-Result:
+**Result:**<br/>
+```
 {                      (json object where keys are account names, and values are numeric balances
   "account": x.xxx,  (numeric) The property name is the account name, and the value is the total balance for the account.
   ...
 }
+```
 
-Examples:
+**Examples:**<br/>
 
 List account balances where there at least 1 confirmation
-> commercium-cli listaccounts
-
-List account balances including zero confirmation transactions
-> commercium-cli listaccounts 0
-
-List account balances for 6 or more confirmations
-> commercium-cli listaccounts 6
-
-As json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listaccounts", "params": [6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+$ ./commercium-cli listaccounts
+{
+  "": 10873.70562376,
+  "yes": 0.00000000
+}
+```
+
+List account balances including zero confirmation transactions<br/>
+$ `./commercium-cli listaccounts 0`
+
+List account balances for 6 or more confirmations<br/>
+$ `./commercium-cli listaccounts 6`
+
+As json rpc call<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listaccounts", "params": [6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ## listaddressgroupings
 
 **Usage:** listaddressgroupings
 
-Lists groups of addresses which have had their common ownership
-made public by common use as inputs or as the resulting change
-in past transactions
+**Short Description:** Lists groups of addresses which have had their common ownership
+made public by common use as inputs or as the resulting change in past transactions
 
+**Result:**<br/>
 ```
-Result:
 [
   [
     [
       "commerciumaddress",     (string) The commercium address
-      amount,                 (numeric) The amount in CMM
-      "account"             (string, optional) The account (DEPRECATED)
+      amount,                  (numeric) The amount in CMM
+      "account"                (string, optional) The account (DEPRECATED)
     ]
     ,...
   ]
   ,...
 ]
-
-Examples:
-$ ./commercium-cli listaddressgroupings
 ```
+
+**Examples:**<br/>
+$ `./commercium-cli listaddressgroupings`
+
 
 ### listlockunspent
 ```
