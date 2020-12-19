@@ -642,7 +642,7 @@ $ `./commercium-cli getblock "00000054594a835f07306cddde1164899600b243c7e02e90c8
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblock", "params": ["00000054594a835f07306cddde1164899600b243c7e02e90c82fa3bdf9600fe0"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-Get by hash:<br/>
+Get by block:<br/>
 $ `./commercium-cli getblock 12800`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblock", "params": [12800] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
@@ -1293,6 +1293,7 @@ $ `./commercium-cli checkbudgets`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "checkbudgets", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
+------------------------------------------------------------------------------------------
 ### createmasternodekey
 
 **Usage:** createmasternodekey
@@ -1307,6 +1308,7 @@ $ `./commercium-cli createmasternodekey`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createmasternodekey", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
+------------------------------------------------------------------------------------------
 ### getbudgetinfo
 
 **Usage:** getbudgetinfo ( "proposal" )
@@ -1923,6 +1925,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
   ]
 }
 ```
+
 **Examples:**<br/>
 $ `./commercium-cli mnbudgetvote "local" "ed2f83cedee59a91406f5f47ec4d60bf5a7f9ee6293913c82976bd2d3a658041" "yes"`
 ```
@@ -1939,7 +1942,7 @@ $ `./commercium-cli mnbudgetvote "local" "ed2f83cedee59a91406f5f47ec4d60bf5a7f9e
 ```
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "mnbudgetvote", "params": ["local" "ed2f83cedee59a91406f5f47ec4d60bf5a7f9ee6293913c82976bd2d3a658041" "yes"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
-```		
+
 
 ### mnfinalbudget		
 
