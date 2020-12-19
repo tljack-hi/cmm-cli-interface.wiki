@@ -3242,6 +3242,7 @@ Examples:
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "decodescript", "params": ["hexstring"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### fundrawtransaction
 ```
 fundrawtransaction "hexstring"
@@ -3276,7 +3277,7 @@ Sign the transaction
 Send the transaction
 > commercium-cli sendrawtransaction "signedtransactionhex"
 ```
-
+<hr>
 ### getrawtransaction
 ```
 getrawtransaction "txid" ( verbose )
