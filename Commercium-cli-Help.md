@@ -210,7 +210,7 @@ zcsamplejoinsplit|Deprecated|Perform a joinsplit and return the JSDescription.
 
 ### getaddressbalance
 
-**Usage:** getaddressbalance
+**Usage:** getaddressbalance {"addresses": ["caddr", ...]}
 
 **Short Description:** Returns the balance for an address(es) (requires addressindex to be enabled).
 
@@ -494,13 +494,13 @@ Result (for verbosity = 2):<br/>
 ```
 
 **Examples:**<br/>
-Get by hash:<br.>
-$ `./commercium-cli getblock "00000054594a835f07306cddde1164899600b243c7e02e90c82fa3bdf9600fe0"` 0
+Get by hash:<br/>
+$ `./commercium-cli getblock "00000054594a835f07306cddde1164899600b243c7e02e90c82fa3bdf9600fe0" 0`
 ```
 04000000a64201704d3bab42ee9daf551db17d35fad09bd3c279f06895ada04ddd000000171b876bd814256d3756dd61b1b2abc7a5ea1b8f5239ff6855bdf7c3f9eefe58fbe7c3ca05cd4e69917c7430f1f6072a3690674dc7cc6990a8889d5ec75db01ee355dd5f8b4b011e8100017ec4132600000000000000000000000000000000000000000000000000fd400500f56b19cfd4dcfed1ab614f11720d7753205b59f806ea6efd0451aacaddfea91da2d92c3e88b716564e0477c3e2bd204951ce2de737196dc481da367505bb15664ca6433b0523dc44c1f57ab7cc2d5a7850edff02bf0b70b4cbed8d6e2ee2537b9d1adcc6ab56da8949c6b4f42dad0fdfae4dd87b20ed23b26f24f96c5c18ef36e12594cc8736703378d0f6bd42ebc93c07e33621d2ddd156caeff503a4e8bc69896d61226f1b1a0370d1c34805206a3802805d2364398cc08118b2f503fef1d016840fb73835222aa1b8bf6959840e6e4c05710dfafcd44b1d24c99186ce618d59785737bdda9a404ee1f2674db7c6784a624065a6dae49018be8e07be038a794b12708b00c8ce224ca3e6b59098945d36b14a61019b5e45ae391622b9b583ea22567df0b10e2ebd2d4b869cfe79c9d4206b6e1e82caa87a732c33c383c1639a3f416ba2c372309c1c695378b06f6f033aeeacba9587f9025a64699174c79d7eaf37bcdb0bae1fc47393baa3f11bb307871be7194ddebb571c0651ee2aba183ad7795ac48fa4b5cb2df800d90cfd2b5d1610f12b2b357f8b242a4bfb1b522bbe5ee5ec279ca13de709f33f1342863b3d584a8677de7cc81767414b908c30d2fdcc8907f94a44e4a737bf7d1562485d8cada25821e2ce25648d6bb91bdf6a1d3e03944cc2656f6edaa6099170573f2874d032545b92f443050f54faaf6b2fa9bb0230a528ce78322c71d9bd69540aadc832ae67cda5dc967ff1d4ec034c64df19ac0af13d5bf817d527c0aee8a758e0246f6ab9bdd6023438dbc0d96fc53f82a013b8dcf33f3209f0db09eb08435ebe56fe7d05fef090a6d263f4b52820763397199c6386efe88d53632005553d309e9957604db5c71140eb6d6a9cd3e1f490a123635ee1cdda743ce6ee19532bb7b650b8e8fbf2c68201d6d1b60f0277868b01a6e36a804537a748d47628b5d7c579bf6c9c94441ce604b0c609d187ed2e26ed774ef425f93e7768360cf48626f04c36ed65f86138ed2d2da480a9da159b25360fd1d8d41f91671133908b1ff10165766c34c9054896c4d5515131ba0f213e536f7dd744811accdc10c156d0eec6c7e8cf2ba4061ccb86e6af8e595d9f1dde03e6621dd3d51459636525ced63dd1b7bb841941d11aff48ea07dfbad6156f9458adb1920d37eb750a334a762395338d4f7444efc15a2d16a1acd87d860e631889ecec25a5d7192626a9648689d57d374ac90ab655724e4a08ae7c27e79b3eca754a333ad2f4e8202483b59a1d79753c9723efe3b23b89328ab87b830b4069db684551dd5bdaf187e6e3262ef94db8b3f31112ce278d9dec8109df311ab424a61dee7611f05d40e256586366f4cb9665969fd7583e29dff45cd7097dd065c85ca6e945a593aa1173f8458b46a99f568f09ddd89511c913939a010193772d79e0b346060ab04bc58735973b7271f208c58bb9cab1ed76906d539d0f424b32ed64b829ca3f027e21fdb7e4a6a6ea67a422d3b932629c42c16fd1f30f4ab03819fd88b768400f974464f185c328783993cda0b1f7b52a66f8ad1612a1ad6da2972ceb49cb55550140ff6f4a5ddee539112e0b4b2ad0a651814268a01e4e6e029f78f8105d13b821992f53343cfbcf52366815a4b8da095eb6a00b2578e741587741a1105123b370fee4faeadb6c781aeba60f02480f01fb5c46398ac088d614edb268f91af6e617e40f4d5deaf5b339d85bd0fee3fddadd433228c5d513298f31912194410e75bd313b5bd705021a67baee17fca293f748421ee16d182a34c234cbef3d2b4fbd3fa0aff1587c7458b5df1e595cf99dafce46f8fc208b6eae37adde652da2cf343172827f1b306dbd07e7bbec9e81b9c2a8b63d47bb4341835cd3d7010400008085202f89010000000000000000000000000000000000000000000000000000000000000000ffffffff1b03ad4b0f04e355dd5f0800000000000000007a706f6f6c2e636100ffffffff030095ba0a000000001976a914ae407c3414ff79f9fc01f8614269af46badac78d88ac000000000000000017a91400000000000000000000000000000000000000008700ef1c0d000000001976a9142d8c8aed2d832e0cf06e6c08dc95080ebc8bec9588ac00000000000000000000000000000000000000
 ```
 
-$ `./commercium-cli getblock "00000054594a835f07306cddde1164899600b243c7e02e90c82fa3bdf9600fe0"` 1
+$ `./commercium-cli getblock "00000054594a835f07306cddde1164899600b243c7e02e90c82fa3bdf9600fe0" 1`
 ```
 {
   "hash": "00000054594a835f07306cddde1164899600b243c7e02e90c82fa3bdf9600fe0",
@@ -542,7 +542,7 @@ $ `./commercium-cli getblock "00000054594a835f07306cddde1164899600b243c7e02e90c8
   "nextblockhash": "0000001ac1b31acf28074d93700a00e50ed6479e17908e57dfd35d1a6d0d17d3"
 }
 ```
-$ `./commercium-cli getblock "00000054594a835f07306cddde1164899600b243c7e02e90c82fa3bdf9600fe0"` 1
+$ `./commercium-cli getblock "00000054594a835f07306cddde1164899600b243c7e02e90c82fa3bdf9600fe0" 2`
 ```
 {
   "hash": "00000054594a835f07306cddde1164899600b243c7e02e90c82fa3bdf9600fe0",
@@ -642,7 +642,7 @@ $ `./commercium-cli getblock "00000054594a835f07306cddde1164899600b243c7e02e90c8
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblock", "params": ["00000054594a835f07306cddde1164899600b243c7e02e90c82fa3bdf9600fe0"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-Get by hash:<br.>
+Get by hash:<br/>
 $ `./commercium-cli getblock 12800`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblock", "params": [12800] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
@@ -809,7 +809,6 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 n    (numeric) The current block count
 
 **Examples:**<br/>
-
 $ `./commercium-cli getblockcount`
 ```
 1002429
@@ -870,7 +869,7 @@ Result (for verbose = true):
 }
 ```
 
-Result (for verbose=false):
+Result (for verbose=false):<br/>
 "data"             (string) A string that is serialized, hex-encoded data for block 'hash'.
 
 **Examples:**<br/>
@@ -970,7 +969,9 @@ n.nnn       (numeric) the proof-of-work difficulty as a multiple of the minimum 
 **Examples:**<br/>
 
 $ `./commercium-cli getdifficulty`
+```
 2056.499992338926
+```
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getdifficulty", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
@@ -1494,37 +1495,45 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 
 ### getmasternodescores		
-```
-getmasternodescores ( blocks )
 
-Print list of winning masternode by score
+**Usage:** getmasternodescores ( blocks )
 
-Arguments:
+**Short Description:** Print list of winning masternode by score
+
+**Arguments:**<br/>
 1. blocks      (numeric, optional) Show the last n blocks (default 10)
 
-Result:
+**Result:**<br/>
+```
 {
   xxxx: "xxxx"   (numeric : string) Block height : Masternode hash
   ,...
 }
+```
 
-Examples:
-$ ./commercium-cli getmasternodescores
+**Examples:**<br/>
+$ `./commercium-cli getmasternodescores`
+```
 {
   "998156": "d4dde256fb36642be0b03461aec57a41444b064d5870726471bfd9e1acd77815",
   "998157": "d4dde256fb36642be0b03461aec57a41444b064d5870726471bfd9e1acd77815",
   "998158": "d4dde256fb36642be0b03461aec57a41444b064d5870726471bfd9e1acd77815",
   ...
 }
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodescores", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```		
-### getmasternodestatus		
 ```
-getmasternodestatus
 
-Print masternode status
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodescores", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-Result:
+### getmasternodestatus		
+
+**Usage:** getmasternodestatus
+
+**Short Description:** Print masternode status
+
+**Arguments:**<br/>
+
+**Result:**<br/>
+```
 {
   "txhash": "xxxx",      (string) Collateral transaction hash
   "outputidx": n,        (numeric) Collateral transaction output index number
@@ -1533,15 +1542,25 @@ Result:
   "status": "xxxx",      (string) Masternode status
   "message": "xxxx"      (string) Masternode status message
 }
+```
 
-Examples:
-$ ./commercium-cli getmasternodestatus
+**Examples:**<br/>
+
+Not on a masternode:<br/>
+$ `./commercium-cli getmasternodestatus`
+```
 error code: -1
 error message:
 This is not a masternode
+```
+On a masternode:<br/>
+$ `./commercium-cli getmasternodestatus`
+```
+[
+]
+```
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodestatus", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```		
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodestatus", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getmasternodewinners		
 
@@ -1584,64 +1603,89 @@ This is not a masternode
 ```
 
 **Examples:**<br/>
+$ `./commercium-cli getmasternodewinners`
 ```
-$ ./commercium-cli getmasternodewinners
+[
+  {
+    "nHeight": 1002481,
+    "winner": {
+      "address": "CYMFPvmhcLYNvvvNxEMPVNrmqTTATocvKp",
+      "nVotes": 10
+    }
+  },
+  {
+    "nHeight": 1002482,
+    "winner": {
+      "address": "CfBULgHXLjP7zMTYcXDbNdfmToJf6taJVq",
+      "nVotes": 10
+    }
+  },
+  ...
+]
+```
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodewinners", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```		
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodewinners", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 ### getnextsuperblock		
-```
-getnextsuperblock
 
-Print the next super block height
+**Usage:** getnextsuperblock
 
-Result:
+**Short Description:** Print the next super block height
+
+Something is wrong, always prints same negative number.
+
+**Result:**<br/>
 n      (numeric) Block height of the next super block
 
-Examples:
-$ ./commercium-cli getnextsuperblock
--224058496
-
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnextsuperblock", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+**Examples:**<br/>
+$ `./commercium-cli getnextsuperblock`
 ```
+-224058496
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnextsuperblock", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getpoolinfo
+
+**Usage:** getpoolinfo
+
+**Short Description:** Returns anonymous pool-related information
+
+**Result:**<br/>
 ```
-getpoolinfo
-
-Returns anonymous pool-related information
-
-Result:
 {
   "current": "addr",    (string) Commercium address of current masternode
   "state": xxxx,        (string) unknown
   "entries": xxxx,      (numeric) Number of entries
   "accepted": xxxx,     (numeric) Number of entries accepted
 }
+```
 
-Examples:
-
-$ ./commercium-cli getpoolinfo
+**Examples:**<br/>
+$ `./commercium-cli getpoolinfo`
+```
 {
   "current_masternode": "64.227.109.235:2019",
   "state": 1,
   "entries": 0,
   "entries_accepted": 0
 }
-
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getpoolinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```		
-### listmasternodeconf
 ```
-listmasternodeconf ( "filter" )
 
-Print masternode.conf in JSON format
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getpoolinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-Arguments:
+### listmasternodeconf
+
+**Usage:** listmasternodeconf ( "filter" )
+
+**Short Description:** Print masternode.conf in JSON format
+
+**Arguments:**<br/>
 1. "filter"    (string, optional) Filter search text. Partial match on alias, address, txHash, or status.
 
-Result:
+**Result:**<br/>
+```
 [
   {
     "alias": "xxxx",        (string) masternode alias
@@ -1653,9 +1697,11 @@ Result:
   }
   ,...
 ]
+```
 
-Examples:
-$ ./commercium-cli listmasternodeconf
+**Examples:**<br/>
+$ `./commercium-cli listmasternodeconf`
+```
 [
   [
   ],
@@ -1663,9 +1709,9 @@ $ ./commercium-cli listmasternodeconf
   ],
   ....
 ]
-
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listmasternodeconf", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listmasternodeconf", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### listmasternodes
 
@@ -1697,8 +1743,8 @@ Note: "listmasternodes" replaces the deprecated "masternode list"
 ```
 
 **Examples:**<br/>
+$ `./commercium-cli listmasternodes`
 ```
-$ ./commercium-cli listmasternodes
 [
   {
     "rank": 1,
@@ -1715,21 +1761,24 @@ $ ./commercium-cli listmasternodes
   },
   ...
 ]
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listmasternodes", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listmasternodes", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### masternode
-```
-masternode "command"...
 
-Set of commands to execute masternode related actions
+**Usage:** masternode "command"...
+
+**Short Description:** Set of commands to execute masternode related actions.
+
 This command is depreciated, please see individual command documentation for future reference
 
 
-Arguments:
+**Arguments:**<br/>
 1. "command"        (string or set of strings, required) The command to execute
 
 Available commands:
+```
   count        - Print count information of all known masternodes
   current      - Print info on current masternode winner
   debug        - Print masternode status
@@ -1745,24 +1794,25 @@ Available commands:
 ```		
 
 ### masternodeconnect		
-```
-masternodeconnect "address"
 
-Attempts to connect to specified masternode address
+**Usage:** masternodeconnect "address"
 
-Arguments:
+**Short Description:** Attempts to connect to specified masternode address
+
+**Arguments:**<br/>
 1. "address"     (string, required) IP or net address to connect to
 
-Examples:
-> commercium-cli masternodeconnect "192.168.0.6:2019"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "masternodeconnect", "params": ["192.168.0.6:2019"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Examples:**<br/>
+$ `./commercium-cli masternodeconnect "192.168.0.6:2019"`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "masternodeconnect", "params": ["192.168.0.6:2019"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### masternodecurrent		
-```
-Get current masternode winner
 
-Result:
+**Usage:** Get current masternode winner
+
+**Result:**<br/>
+```
 {
   "protocol": xxxx,        (numeric) Protocol version
   "txhash": "xxxx",      (string) Collateral transaction hash
@@ -1770,33 +1820,47 @@ Result:
   "lastseen": xxx,       (numeric) Time since epoch of last seen
   "activeseconds": xxx,  (numeric) Seconds MN has been active
 }
-
-Examples:
-> commercium-cli masternodecurrent
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "masternodecurrent", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+$ `./commercium-cli masternodecurrent`
+```
+{
+  "protocol": 170009,
+  "txhash": "1d8638a3902c2f936aa398731c73b312d5cd4f20a2e903a2f16ca19fdd12e611",
+  "pubkey": "CWCaBR8zRodgFQGAzMY19rFNVG38ju1tXz",
+  "lastseen": 1608345955,
+  "activeseconds": 242693
+}
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "masternodecurrent", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### masternodedebug		
-```
-Print masternode status
 
-Result:
+**Usage:** masternodedebug
+
+**Short Description:** Print masternode status
+
+**Result:**<br/>
 "status"     (string) Masternode status message
 
-Examples:
-> commercium-cli masternodedebug
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "masternodedebug", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```		
+**Examples:**<br/>
+$ `./commercium-cli masternodedebug`
+```
+Masternode successfully started
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "masternodedebug", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### mnbudget		
-```
-mnbudget "command"... ( "passphrase" )
 
-Vote or show current budgets
-This command is depreciated, please see individual command documentation for future reference
+**Usage:** mnbudget "command"... ( "passphrase" )
 
+**Short Description:** Vote or show current budgets. This command is depreciated, please see individual command documentation for future reference
 
 Available commands:
+```
   prepare            - Prepare proposal for network by signing and creating tx
   submit             - Submit proposal for network
   vote-many          - Vote on many initiatives
@@ -1808,16 +1872,15 @@ Available commands:
   projection         - Show the projection of which proposals will be paid the next cycle
   check              - Scan proposals and remove invalid
   nextblock          - Get next superblock for budget system
-
 ```		
 
 ### mnbudgetrawvote		
-```
-mnbudgetrawvote "masternode-tx-hash" masternode-tx-index "proposal-hash" yes|no time "vote-sig"
 
-Compile and relay a proposal vote with provided external signature instead of signing vote internally
+**Usage:** mnbudgetrawvote "masternode-tx-hash" masternode-tx-index "proposal-hash" yes|no time "vote-sig"
 
-Arguments:
+**Short Description:** Compile and relay a proposal vote with provided external signature instead of signing vote internally
+
+**Arguments:**<br/>
 1. "masternode-tx-hash"  (string, required) Transaction hash for the masternode
 2. masternode-tx-index   (numeric, required) Output index for the masternode
 3. "proposal-hash"       (string, required) Proposal vote hash
@@ -1825,27 +1888,29 @@ Arguments:
 5. time                  (numeric, required) Time since epoch in seconds
 6. "vote-sig"            (string, required) External signature
 
-Result:
+**Result:**<br/>
 "status"     (string) Vote status or error message
 
-Examples:
-> commercium-cli mnbudgetrawvote
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "mnbudgetrawvote", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```		
+**Examples:**<br/>
+$ `./commercium-cli mnbudgetrawvote`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "mnbudgetrawvote", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 ### mnbudgetvote		
-```
-mnbudgetvote "local|many|alias" "votehash" "yes|no" ( "alias" )
 
-Vote on a budget proposal
+**Usage:** mnbudgetvote "local|many|alias" "votehash" "yes|no" ( "alias" )
 
-Arguments:
+**Short Description:** Vote on a budget proposal
+
+**Arguments:**<br/>
 1. "mode"      (string, required) The voting mode. 'local' for voting directly from a masternode, 'many' for voting with a MN controller and casting the same vote for each MN, 'alias' for voting with a MN controller and casting a vote for a single MN
 2. "votehash"  (string, required) The vote hash for the proposal
 3. "votecast"  (string, required) Your vote. 'yes' to vote for the proposal, 'no' to vote against
 4. "alias"     (string, required for 'alias' mode) The MN alias to cast a vote for.
 
-Result:
+**Result:**<br/>
+```
 {
   "overall": "xxxx",      (string) The overall status message for the vote cast
   "detail": [
@@ -1857,18 +1922,33 @@ Result:
     ,...
   ]
 }
+```
+**Examples:**<br/>
+$ `./commercium-cli mnbudgetvote "local" "ed2f83cedee59a91406f5f47ec4d60bf5a7f9ee6293913c82976bd2d3a658041" "yes"`
+```
+{
+  "overall": "Voted successfully 0 time(s) and failed 1 time(s).",
+  "detail": [
+    {
+      "node": "local",
+      "result": "failed",
+      "error": "Masternode signing error, could not set key correctly: Invalid private key."
+    }
+  ]
+}
+```
 
-Examples:
-> commercium-cli mnbudgetvote "local" "ed2f83cedee59a91406f5f47ec4d60bf5a7f9ee6293913c82976bd2d3a658041" "yes"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "mnbudgetvote", "params": ["local" "ed2f83cedee59a91406f5f47ec4d60bf5a7f9ee6293913c82976bd2d3a658041" "yes"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "mnbudgetvote", "params": ["local" "ed2f83cedee59a91406f5f47ec4d60bf5a7f9ee6293913c82976bd2d3a658041" "yes"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 ```		
 
 ### mnfinalbudget		
-```
-mnfinalbudget "command"... ( "passphrase" )
-Vote or show current budgets
+
+**Usage:** mnfinalbudget "command"... ( "passphrase" )
+
+**Short Description:** Vote or show current budgets
 
 Available commands:
+```
   vote-many   - Vote on a finalized budget
   vote        - Vote on a finalized budget
   show        - Show existing finalized budgets
@@ -1876,15 +1956,17 @@ Available commands:
 ```
 
 ### mnsync		
-```
-mnsync "status|reset"
 
-Returns the sync status or resets sync.
+**Usage:** mnsync "status|reset"
 
-Arguments:
+**Short Description:** Returns the sync status or resets sync.
+
+**Arguments:**<br/>
 1. "mode"    (string, required) either 'status' or 'reset'
 
-Result ('status' mode):
+**Result:**<br/>
+Result ('status' mode):<br/>
+```
 {
   "IsBlockchainSynced": true|false,    (boolean) 'true' if blockchain is synced
   "lastMasternodeList": xxxx,        (numeric) Timestamp of last MN list message
@@ -1903,25 +1985,49 @@ Result ('status' mode):
   "RequestedMasternodeAssets": n, (numeric) Status code of last sync phase
   "RequestedMasternodeAttempt": n, (numeric) Status code of last sync attempt
 }
+```
 
-Result ('reset' mode):
+Result ('reset' mode):<br/>
+```
 "status"     (string) 'success'
+```
 
-Examples:
-> commercium-cli mnsync "status"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "mnsync", "params": ["status"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```		
+**Examples:**<br/>
+$ `./commercium-cli mnsync "status"`
+```
+{
+  "IsBlockchainSynced": true,
+  "lastMasternodeList": 1608284061,
+  "lastMasternodeWinner": 1608346808,
+  "lastBudgetItem": 0,
+  "lastFailure": 0,
+  "nCountFailures": 0,
+  "sumMasternodeList": 260,
+  "sumMasternodeWinner": 3020,
+  "sumBudgetItemProp": 0,
+  "sumBudgetItemFin": 0,
+  "countMasternodeList": 4,
+  "countMasternodeWinner": 4,
+  "countBudgetItemProp": 5,
+  "countBudgetItemFin": 5,
+  "RequestedMasternodeAssets": 999,
+  "RequestedMasternodeAttempt": 0
+}
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "mnsync", "params": ["status"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 ### obfuscation
 O	Obfuscation is not supported any more. User Zerocoin
 
 ### preparebudget		
-```
-preparebudget "proposal-name" "url" payment-count block-start "commercium-address" monthy-payment
 
-Prepare proposal for network by signing and creating tx
+**Usage:** preparebudget "proposal-name" "url" payment-count block-start "commercium-address" monthy-payment
 
-Arguments:
+**Short Description:** Prepare proposal for network by signing and creating tx
+
+**Arguments:**<br/>
 1. "proposal-name":  (string, required) Desired proposal name (20 character limit)
 2. "url":            (string, required) URL of proposal details (64 character limit)
 3. payment-count:    (numeric, required) Total number of monthly payments
@@ -1929,21 +2035,29 @@ Arguments:
 5. "commercium-address":   (string, required) Commercium address to send payments to
 6. monthly-payment:  (numeric, required) Monthly payment amount
 
-Result:
+**Result:**<br/>
 "xxxx"       (string) proposal fee hash (if successful) or error message (if failed)
 
-Examples:
-> commercium-cli preparebudget "test-proposal" "https://commercium.net/t/test-proposal" 2 820800 "C9oc6C3dttUbv8zd7zGNq1qKBGf4ZQ1XEE" 500
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "preparebudget", "params": ["test-proposal" "https://commercium.net/t/test-proposal" 2 820800 "C9oc6C3dttUbv8zd7zGNq1qKBGf4ZQ1XEE" 500] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```		
+**Examples:**<br/>
+
+$ `./commercium-cli preparebudget "test-proposal" "https://commercium.net/t/test-proposal" 2 820800 "C9oc6C3dttUbv8zd7zGNq1qKBGf4ZQ1XEE" 500`
+```
+error code: -1
+error message:
+JSON value is not an integer as expected
+```
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "preparebudget", "params": ["test-proposal" "https://commercium.net/t/test-proposal" 2 820800 "C9oc6C3dttUbv8zd7zGNq1qKBGf4ZQ1XEE" 500] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### spork		
-```
-spork <name> [<value>]
-<name> is the corresponding spork name, or 'show' to show all current spork settings, active to show which sporks are active<value> is a epoch datetime to enable or disable spork
 
-Examples:
-$ ./commercium-cli spork show
+**Usage:** spork <name> [<value>]
+
+**Arguments:**<br/>
+<name> is the corresponding spork name, or 'show' to show all current spork settings, active to show which sporks are active <value> is a epoch datetime to enable or disable spork
+
+**Examples:**<br/>
+$ `./commercium-cli spork show`
+```
 {
   "SPORK_2_SWIFTTX": 978307200,
   "SPORK_3_SWIFTTX_BLOCK_FILTERING": 1424217600,
@@ -1955,38 +2069,39 @@ $ ./commercium-cli spork show
   "SPORK_11_LOCK_INVALID_UTXO": 4070908800,
   "SPORK_13_ENABLE_SUPERBLOCKS": 4070908800
 }
-
 ```
 
 ### startalias		
-```
-startalias "aliasname"
 
-Attempts to start an alias
+**Usage:** startalias "aliasname"
 
-Arguments:
+**Short Description:** Attempts to start an alias
+
+**Arguments:**<br/>
 1. "aliasname"     (string, required) alias name
 
-Examples:
-> commercium-cli startalias "mn1"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "startalias", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Examples:**<br/>
+$ `./commercium-cli startalias "mn1"`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "startalias", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### startmasternode		
-```
-startmasternode "local|all|many|missing|disabled|alias" lockwallet ( "alias" )
 
-Attempts to start one or more masternode(s)
+**Usage:** startmasternode "local|all|many|missing|disabled|alias" lockwallet ( "alias" )
 
-Arguments:
+**Short Description:** Attempts to start one or more masternode(s)
+
+**Arguments:**<br/>
 1. set         (string, required) Specify which set of masternode(s) to start.
 2. lockwallet  (boolean, required) Lock wallet after completion.
 3. alias       (string) Masternode alias. Required if using 'alias' as the set.
 
-Result: (for 'local' set):
+**Result:**<br/>
+Result: (for 'local' set):<br/>
 "status"     (string) Masternode status message
 
-Result: (for other sets):
+Result: (for other sets):<br/>
+```
 {
   "overall": "xxxx",     (string) Overall status message
   "detail": [
@@ -1998,19 +2113,20 @@ Result: (for other sets):
     ,...
   ]
 }
-
-Examples:
-> commercium-cli startmasternode "alias" "0" "my_mn"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "startmasternode", "params": ["alias" "0" "my_mn"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
-### submitbudget		Submit proposal to the network
-```
-submitbudget "proposal-name" "url" payment-count block-start "commercium-address" monthy-payment "fee-tx"
+**Examples:**<br/>
+$ `./commercium-cli startmasternode "alias" "0" "my_mn"`
 
-Submit proposal to the network
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "startmasternode", "params": ["alias" "0" "my_mn"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-Arguments:
+### submitbudget
+
+**Usage:** submitbudget "proposal-name" "url" payment-count block-start "commercium-address" monthy-payment "fee-tx"
+
+**Short Description:** Submit proposal to the network
+
+**Arguments:**<br/>
 1. "proposal-name":  (string, required) Desired proposal name (20 character limit)
 2. "url":            (string, required) URL of proposal details (64 character limit)
 3. payment-count:    (numeric, required) Total number of monthly payments
@@ -2019,13 +2135,13 @@ Arguments:
 6. monthly-payment:  (numeric, required) Monthly payment amount
 7. "fee-tx":         (string, required) Transaction hash from preparebudget command
 
-Result:
+**Result:**<br/>
 "xxxx"       (string) proposal hash (if successful) or error message (if failed)
 
-Examples:
-> commercium-cli submitbudget "test-proposal" "https://commercium.net/t/test-proposal" 2 820800 "C9oc6C3dttUbv8zd7zGNq1qKBGf4ZQ1XEE" 500
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "submitbudget", "params": ["test-proposal" "https://commercium.net/t/test-proposal" 2 820800 "C9oc6C3dttUbv8zd7zGNq1qKBGf4ZQ1XEE" 500] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```		
+**Examples:**<br/>
+$ `./commercium-cli submitbudget "test-proposal" "https://commercium.net/t/test-proposal" 2 820800 "C9oc6C3dttUbv8zd7zGNq1qKBGf4ZQ1XEE" 500`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "submitbudget", "params": ["test-proposal" "https://commercium.net/t/test-proposal" 2 820800 "C9oc6C3dttUbv8zd7zGNq1qKBGf4ZQ1XEE" 500] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ## Control
 
