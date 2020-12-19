@@ -2256,7 +2256,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
                     Value of 3: Return all transactions in the last 30 days<br/>
                     Other number: Return all transactions in the last 24 hours<br/>
 
-**Results:**</ br>
+**Results:**<br/>
 TODO
 
 **Examples:**<br/>
