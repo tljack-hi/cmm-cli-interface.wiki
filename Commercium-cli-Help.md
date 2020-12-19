@@ -351,9 +351,11 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 ### getaddresstxids
 
-**Usage:** getaddresstxids
+**Usage:** getaddresstxids {"addresses": ["caddr", ...], ("start": n), ("end": n)}
 
 **Short Description:** Returns the txids for an address(es) (requires addressindex to be enabled).
+
+Returns the txids for given transparent addresses within the given (inclusive) block height range, default is the full blockchain.
 
 **Arguments:**<br/>
 ```
@@ -383,7 +385,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 ### getaddressutxos
 
-**Usage:** getaddressutxos
+**Usage:** getaddressutxos {"addresses": ["taddr", ...], ("chainInfo": true|false)}
 
 **Short Description:** Returns all unspent outputs for an address (requires addressindex to be enabled).
 
@@ -414,10 +416,9 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 ```
 
 **Examples:**<br/>
-$ `./``commercium-cli getaddressutxos '{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}'
+$ `./commercium-cli getaddressutxos '{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}'`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressutxos", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
-```
 
 ------------------------------------------------------------------------------------------
 
