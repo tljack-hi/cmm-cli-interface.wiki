@@ -1280,7 +1280,8 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 ## Commercium
 
-------------------------------------------------------------------------------------------
+<hr\>
+
 ### checkbudgets
 
 **Usage:** checkbudgets
