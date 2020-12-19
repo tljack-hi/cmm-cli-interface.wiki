@@ -1294,7 +1294,7 @@ $ `./commercium-cli checkbudgets`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "checkbudgets", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-------------------------------------------------------------------------------------------
+<hr>
 ### createmasternodekey
 
 **Usage:** createmasternodekey
@@ -1309,7 +1309,7 @@ $ `./commercium-cli createmasternodekey`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createmasternodekey", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-------------------------------------------------------------------------------------------
+<hr>
 ### getbudgetinfo
 
 **Usage:** getbudgetinfo ( "proposal" )
@@ -1352,6 +1352,7 @@ $ `./commercium-cli getbudgetinfo`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbudgetinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
+<hr>
 ### getbudgetprojection		
 
 **Usage:** getbudgetprojection
@@ -1393,6 +1394,7 @@ $ `./commercium-cli getbudgetprojection`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbudgetprojection", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
+<hr>
 ### getbudgetvotes		
 
 **Usage:** getbudgetvotes "proposal-name"
@@ -1426,7 +1428,7 @@ Unknown proposal name
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbudgetvotes", "params": ["test-proposal"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-
+<hr>
 ### getmasternodecount
 
 **Usage:** getmasternodecount
@@ -1461,7 +1463,7 @@ $ `./commercium-cli getmasternodecount`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodecount", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-
+<hr>
 ### getmasternodeoutputs		
 
 **Usage:** getmasternodeoutputs
@@ -1496,7 +1498,7 @@ $ `./commercium-cli getmasternodeoutputs`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodeoutputs", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-
+<hr>
 ### getmasternodescores		
 
 **Usage:** getmasternodescores ( blocks )
@@ -1527,6 +1529,7 @@ $ `./commercium-cli getmasternodescores`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodescores", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
+<hr>
 ### getmasternodestatus		
 
 **Usage:** getmasternodestatus
@@ -1565,6 +1568,7 @@ $ `./commercium-cli getmasternodestatus`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodestatus", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
+<hr>
 ### getmasternodewinners		
 
 **Usage:** getmasternodewinners ( blocks "filter" )
@@ -1629,7 +1633,7 @@ $ `./commercium-cli getmasternodewinners`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodewinners", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-
+<hr>
 ### getnextsuperblock		
 
 **Usage:** getnextsuperblock
@@ -1649,6 +1653,7 @@ $ `./commercium-cli getnextsuperblock`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnextsuperblock", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
+<hr>
 ### getpoolinfo
 
 **Usage:** getpoolinfo
@@ -1678,6 +1683,7 @@ $ `./commercium-cli getpoolinfo`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getpoolinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
+<hr>
 ### listmasternodeconf
 
 **Usage:** listmasternodeconf ( "filter" )
@@ -1716,6 +1722,7 @@ $ `./commercium-cli listmasternodeconf`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listmasternodeconf", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
+<hr>
 ### listmasternodes
 
 **Usage:** listmasternodes ( "filter" )
@@ -1768,6 +1775,7 @@ $ `./commercium-cli listmasternodes`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listmasternodes", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
+<hr>
 ### masternode
 
 **Usage:** masternode "command"...
@@ -1796,6 +1804,7 @@ Available commands:
   winners      - Print list of masternode winners
 ```		
 
+<hr>
 ### masternodeconnect		
 
 **Usage:** masternodeconnect "address"
@@ -1810,6 +1819,7 @@ $ `./commercium-cli masternodeconnect "192.168.0.6:2019"`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "masternodeconnect", "params": ["192.168.0.6:2019"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
+<hr>
 ### masternodecurrent		
 
 **Usage:** Get current masternode winner
@@ -1839,6 +1849,7 @@ $ `./commercium-cli masternodecurrent`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "masternodecurrent", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
+<hr>
 ### masternodedebug		
 
 **Usage:** masternodedebug
@@ -1856,6 +1867,7 @@ Masternode successfully started
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "masternodedebug", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
+<hr>
 ### mnbudget		
 
 **Usage:** mnbudget "command"... ( "passphrase" )
@@ -1877,6 +1889,7 @@ Available commands:
   nextblock          - Get next superblock for budget system
 ```		
 
+<hr>
 ### mnbudgetrawvote		
 
 **Usage:** mnbudgetrawvote "masternode-tx-hash" masternode-tx-index "proposal-hash" yes|no time "vote-sig"
@@ -1899,7 +1912,7 @@ $ `./commercium-cli mnbudgetrawvote`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "mnbudgetrawvote", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-
+<hr>
 ### mnbudgetvote		
 
 **Usage:** mnbudgetvote "local|many|alias" "votehash" "yes|no" ( "alias" )
@@ -1944,7 +1957,7 @@ $ `./commercium-cli mnbudgetvote "local" "ed2f83cedee59a91406f5f47ec4d60bf5a7f9e
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "mnbudgetvote", "params": ["local" "ed2f83cedee59a91406f5f47ec4d60bf5a7f9ee6293913c82976bd2d3a658041" "yes"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-
+<hr>
 ### mnfinalbudget		
 
 **Usage:** mnfinalbudget "command"... ( "passphrase" )
@@ -1958,7 +1971,7 @@ Available commands:
   show        - Show existing finalized budgets
   getvotes     - Get vote information for each finalized budget
 ```
-
+<hr>
 ### mnsync		
 
 **Usage:** mnsync "status|reset"
@@ -2021,10 +2034,11 @@ $ `./commercium-cli mnsync "status"`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "mnsync", "params": ["status"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-
+<hr>
 ### obfuscation
 O	Obfuscation is not supported any more. User Zerocoin
 
+<hr>
 ### preparebudget		
 
 **Usage:** preparebudget "proposal-name" "url" payment-count block-start "commercium-address" monthy-payment
@@ -2052,6 +2066,7 @@ JSON value is not an integer as expected
 ```
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "preparebudget", "params": ["test-proposal" "https://commercium.net/t/test-proposal" 2 820800 "C9oc6C3dttUbv8zd7zGNq1qKBGf4ZQ1XEE" 500] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
+<hr>
 ### spork		
 
 **Usage:** spork <name> [<value>]
@@ -2075,6 +2090,7 @@ $ `./commercium-cli spork show`
 }
 ```
 
+<hr>
 ### startalias		
 
 **Usage:** startalias "aliasname"
@@ -2089,6 +2105,7 @@ $ `./commercium-cli startalias "mn1"`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "startalias", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
+<hr>
 ### startmasternode		
 
 **Usage:** startmasternode "local|all|many|missing|disabled|alias" lockwallet ( "alias" )
@@ -2124,6 +2141,7 @@ $ `./commercium-cli startmasternode "alias" "0" "my_mn"`
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "startmasternode", "params": ["alias" "0" "my_mn"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
+<hr>
 ### submitbudget
 
 **Usage:** submitbudget "proposal-name" "url" payment-count block-start "commercium-address" monthy-payment "fee-tx"
@@ -2147,8 +2165,10 @@ $ `./commercium-cli submitbudget "test-proposal" "https://commercium.net/t/test-
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "submitbudget", "params": ["test-proposal" "https://commercium.net/t/test-proposal" 2 820800 "C9oc6C3dttUbv8zd7zGNq1qKBGf4ZQ1XEE" 500] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
+<hr>
 ## Control
 
+<hr>
 ### getalldata
 
 **Usage:** getalldata "datatype transactiontype "
@@ -2254,6 +2274,7 @@ $ ./commercium-cli getalldata 0
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getalldata", "params": [0] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### getinfo
 
 **Usage:** getinfo
@@ -2306,6 +2327,7 @@ $ ./commercium-cli getinfo
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/    
 ```
 
+<hr>
 ### help
 
 **Usage:** help ( "command" )
@@ -2332,6 +2354,7 @@ Result:
 "text"     (string) The help text
 ```
 
+<hr>
 ### stop
 ```
 stop
@@ -2341,9 +2364,10 @@ Stop Commercium server.
 Stops the commerciumd daemon.
 ```
 
-
+<hr>
 ## Disclosure
 
+<hr>
 ### z_getpaymentdisclosure
 ```
 z_getpaymentdisclosure "txid" "js_index" "output_index" ("message")
@@ -2375,6 +2399,7 @@ Examples:
 
 ```
 
+<hr>
 ### z_validatepaymentdisclosure
 ```
 z_validatepaymentdisclosure "paymentdisclosure"
@@ -2399,9 +2424,10 @@ Examples:
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_validatepaymentdisclosure", "params": ["zpd:706462ff004c561a0447ba2ec51184e6c204..."] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
-
+<hr>
 ## Generating
 
+<hr>
 ### generate
 ```
 generate numblocks
@@ -2422,6 +2448,7 @@ Generate 11 blocks
 > commercium-cli generate 11
 ```
 
+<hr>
 ### getgenerate
 ```
 getgenerate
@@ -2438,6 +2465,7 @@ Examples:
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getgenerate", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### setgenerate
 ```
 setgenerate generate ( genproclimit )
@@ -2465,10 +2493,10 @@ Using json rpc
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setgenerate", "params": [true, 1] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
-
-
+<hr>
 ## Mining
 
+<hr>
 ### getblocksubsidy
 ```
 getblocksubsidy height
@@ -2489,6 +2517,7 @@ Examples:
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockubsidy", "params": [1000] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### getblocktemplate
 ```
 getblocktemplate ( "jsonrequestobject" )
@@ -2556,6 +2585,7 @@ Examples:
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblocktemplate", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### getlocalsolps
 ```
 getlocalsolps
@@ -2571,6 +2601,7 @@ Examples:
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getlocalsolps", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### getmininginfo
 ```
 getmininginfo
@@ -2613,6 +2644,7 @@ $ ./commercium-cli getmininginfo
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmininginfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### getnetworkhashps
 ```
 getnetworkhashps ( blocks height )
@@ -2635,6 +2667,7 @@ Examples:
 > curl --user myuser
 ```
 
+<hr>
 ### getnetworksolps
 ```
 getnetworksolps ( blocks height )
@@ -2664,6 +2697,7 @@ Examples:
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnetworksolps", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### prioritisetransaction
 ```
 prioritisetransaction <txid> <priority delta> <fee delta>
@@ -2686,6 +2720,7 @@ Examples:
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "prioritisetransaction", "params": ["txid", 0.0, 10000] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### submitblock
 ```
 submitblock "hexdata" ( "jsonparametersobject" )
@@ -2714,9 +2749,10 @@ Examples:
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "submitblock", "params": ["mydata"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
-
+<hr>
 ## Network
 
+<hr>
 ### addnode
 ```
 addnode "node" "add|remove|onetry"
@@ -2734,6 +2770,7 @@ Examples:
 
 ```
 
+<hr>
 ### clearbanned
 ```
 clearbanned
@@ -2745,6 +2782,7 @@ Examples:
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "clearbanned", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### disconnectnode
 ```
 disconnectnode "node"
@@ -2759,6 +2797,7 @@ Examples:
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "disconnectnode", "params": ["192.168.0.6:2018"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### getaddednodeinfo
 ```
 getaddednodeinfo dns ( "node" )
@@ -2794,6 +2833,7 @@ Examples:
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddednodeinfo", "params": [true, "192.168.0.201"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### getconnectioncount
 ```
 getconnectioncount
@@ -2808,6 +2848,7 @@ Examples:
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getconnectioncount", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### getdeprecationinfo
 ```
 getdeprecationinfo
@@ -2831,6 +2872,7 @@ Examples:
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getdeprecationinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### getnettotals
 ```
 getnettotals
@@ -2856,6 +2898,7 @@ $ ./commercium-cli getnettotals
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnettotals", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### getnetworkinfo
 ```
 getnetworkinfo
@@ -2932,6 +2975,7 @@ $ ./commercium-cli getnetworkinfo
 
 ```
 
+<hr>
 ### getpeerinfo
 ```
 getpeerinfo
@@ -3003,6 +3047,7 @@ $ ./commercium-cli getpeerinfo
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getpeerinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### listbanned
 ```
 listbanned
@@ -3017,6 +3062,7 @@ $ ./commercium-cli listbanned
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listbanned", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### ping
 ```
 ping
@@ -3029,7 +3075,7 @@ Examples:
 > commercium-cli ping
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "ping", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
-
+<hr>
 ### setban
 ```
 setban "ip(/netmask)" "add|remove" (bantime) (absolute)
@@ -3048,9 +3094,10 @@ Examples:
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setban", "params": ["192.168.0.6", "add" 86400] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
-
+<hr>
 ## Rawtransactions
 
+<hr>
 ### createrawtransaction
 ```
 createrawtransaction [{"txid":"id","vout":n},...] {"address":amount,...} ( locktime ) ( expiryheight )
@@ -3086,6 +3133,7 @@ Examples
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createrawtransaction", "params": ["[{\"txid\":\"myid\",\"vout\":0}]", "{\"address\":0.01}"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### decoderawtransaction
 ```
 Usage: decoderawtransaction "hexstring"
@@ -3166,6 +3214,7 @@ Examples:
 > curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "decoderawtransaction", "params": ["hexstring"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+<hr>
 ### decodescript
 ```
 Usage: decodescript "hex"
