@@ -3337,8 +3337,10 @@ As a json rpc call<br/>
 
 **Examples:**<br/>
 
-$ `./commercium-cli getnewaddress`
-`Cd6qkg5pksuUV26NwroUcQDsya5Ae6BzQh`
+$ `./commercium-cli getnewaddress`<br/>
+```
+Cd6qksya5Aeg5pksuUV26NwroUcQD6BzQh
+```
 
 ### getrawchangeaddress
 
@@ -3372,7 +3374,9 @@ amount            (numeric) The total amount in CMM received for this account.
 Amount received by the default account with at least 1 confirmation<br/>
 
 $ `./commercium-cli getreceivedbyaccount ""`
-`7333522.34693031`
+```
+73322.34693031
+```
 
 $ `./commercium-cli getreceivedbyaccount "tabby" 0`
 ```
@@ -3398,19 +3402,22 @@ amount   (numeric) The total amount in CMM received at this address.
 
 **Examples:**<br/>
 The amount from transactions with at least 1 confirmation<br/>
-
-$ `./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9"`<br/>
-`1996.84062814`
+$ `./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9"`
+```
+1996.84062814
+```
 
 The amount including unconfirmed transactions, zero confirmations<br/>
-
-$ `./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9" 0`<br/>
-`1996.84062814`
+$ `./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9" 0`
+```
+1996.84062814
+```
 
 The amount with at least 6 confirmations, very safe<br/>
-
-$ `./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9" 6`<br/>
-`1996.84062814`
+$ `./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9" 6`
+```
+1996.84062814
+```
 
 As a json rpc call<br/>
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaddress", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
@@ -3504,7 +3511,9 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 **Examples:**<br/>
 
 $ `./commercium-cli getunconfirmedbalance`<br/>
-`0.00000000`
+```
+0.00000000
+```
 
 ### getwalletinfo
 
@@ -3694,8 +3703,8 @@ made public by common use as inputs or as the resulting change in past transacti
 ```
 
 **Examples:**<br/>
+$ `./commercium-cli listaddressgroupings`
 ```
-$ ./commercium-cli listaddressgroupings
 [
   [
     [
@@ -3738,7 +3747,8 @@ See the lockunspent call to lock and unlock transactions for spending.
 List the unspent transactions<br/>
 
 $ `./commercium-cli listunspent`
-```[
+```
+[
   {
     "txid": "cd0dc7a93cf366affe5e8e274b37744c9f7c8ef56beb01cebbbd02f77747a700",
     "vout": 1,
@@ -3757,7 +3767,9 @@ $ `./commercium-cli listunspent`
 Lock an unspent transaction<br/>
 
 $ `./commercium-cli lockunspent false "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"`
-`true`
+```
+true
+```
 
 List the locked transactions<br/>
 
@@ -4234,7 +4246,7 @@ Results are an array of Objects, each of which has:
 ```
 
 **Examples:**<br/>
-These produce a lot of output, so the examples are heavily prunned.
+These produce a lot of output, so the examples are heavily prunned.<br/>
 $ `./commercium-cli listunspent`
 ```
 [
@@ -4266,7 +4278,6 @@ $ `./commercium-cli listunspent`
 
 $ `./commercium-cli listunspent 6 9999999 "[\"CYMFPvmhcLYNvvvNxEMPVNrmqTTATocvKp\",\"CH3GP1YZzWja38oMhPA2RRDa2fGxT1U49F\"]"`
 ```
-
 [
   {
     "txid": "cd0dc7a93cf366affe5e8e274b37744c9f7c8ef56beb01cebbbd02f77747a700",
@@ -4909,78 +4920,84 @@ As a JSON-RPC call<br/>
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_importviewingkey", "params": ["vkey", "no"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### z_importwallet
-```
-z_importwallet "filename"
 
-Imports taddr and zaddr keys from a wallet export file (see z_exportwallet).
+**Usage:** z_importwallet "filename"
 
-Arguments:
+**Short Description:** Imports taddr and zaddr keys from a wallet export file (see z_exportwallet).
+
+**Arguments:**<br/>
 1. "filename"    (string, required) The wallet file
 
-Examples:
+**Result:**<br/>
 
-Dump the wallet
-> commercium-cli z_exportwallet "nameofbackup"
+**Examples:**<br/>
 
-Import the wallet
-> commercium-cli z_importwallet "path/to/exportdir/nameofbackup"
+Dump the wallet<br/>
+$ `./commercium-cli z_exportwallet "nameofbackup"`
 
-Import using the json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_importwallet", "params": ["path/to/exportdir/nameofbackup"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+Import the wallet<br/>
+$ `./commercium-cli z_importwallet "path/to/exportdir/nameofbackup"`
+
+Import using the json rpc call<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_importwallet", "params": ["path/to/exportdir/nameofbackup"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ## z_listaddresses
 
 **Usage:** z_listaddresses ( includeWatchonly )
 
-Returns the list of Sprout and Sapling shielded addresses belonging to the wallet.
+**Short Description:** Returns the list of Sprout and Sapling shielded addresses belonging to the wallet.
 
-Arguments:
+**Arguments:**<br/>
 1. includeWatchonly (bool, optional, default=false) Also include watchonly addresses (see 'z_importviewingkey')
 
-Result:
+**Result:**<br/>
     [ (json array of string) "zaddr" (string) a zaddr belonging to the wallet ,... ]
 
-Examples:
+**Examples:**<br/>
+$ `./commercium-cli z_listaddresses`
 ```
-$ ./commercium-cli z_listaddresses
+[
+  "zs1a56gfj8n7uax7pqvu4n3yf2h96y2dm0tty3sx6dncu50fnjzydm5adnkyylfke0hs85ejg4w6sw"
+]
 ```
 
 ### z_listoperationids
-```
-z_listoperationids
 
-Returns the list of operation ids currently known to the wallet.
+**Usage:** z_listoperationids
 
-Arguments:
+**Short Description:** Returns the list of operation ids currently known to the wallet.
+
+**Arguments:**<br/>
 1. "status"         (string, optional) Filter result by the operation's state e.g. "success".
 
-Result:
+**Result:**<br/>
+```
 [                     (json array of string)
   "operationid"       (string) an operation id belonging to the wallet
   ,...
 ]
+```
 
-Examples:
-$ ./commercium-cli z_listoperationids
+**Examples:**<br/>
+$ `./commercium-cli z_listoperationids`
+```
 [
 ]
-
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_listoperationids", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-
 ```
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_listoperationids", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### z_listreceivedbyaddress
-```
-z_listreceivedbyaddress "address" ( minconf )
 
-Return a list of amounts received by a zaddr belonging to the node's wallet.
+**Usage:** z_listreceivedbyaddress "address" ( minconf )
 
-Arguments:
+**Short Description:** Return a list of amounts received by a zaddr belonging to the node's wallet.
+
+**Arguments:**<br/>
 1. "address"        (string) The private address.
 2. minconf          (numeric, optional, default=1) Only include transactions confirmed at least this many times.
 
-Result:
+**Result:**<br/>
+```
 {
   "txid": "txid",           (string) the transaction id
   "amount": xxxxx,         (numeric) the amount of value in the note
@@ -4990,34 +5007,58 @@ Result:
   "outindex" (sapling) : n,     (numeric) the output index
   "change": true|false,    (boolean) true if the address that received the note is also one of the sending addresses
 }
-
-Examples:
-> commercium-cli z_listreceivedbyaddress "ztfaW34Gj9FrnGUEf833ywDVL62NWXBM81u6EQnM6VR45eYnXhwztecW1SjxA7JrmAXKJhxhj3vDNEpVCQoSvVoSpmbhtjf"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_listreceivedbyaddress", "params": ["ztfaW34Gj9FrnGUEf833ywDVL62NWXBM81u6EQnM6VR45eYnXhwztecW1SjxA7JrmAXKJhxhj3vDNEpVCQoSvVoSpmbhtjf"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+If zaddr is invalid returns:
+```
+error code: -5
+error message:
+Invalid zaddr.
+```
+
+**Examples:**<br/>
+$ `./commercium-cli z_listreceivedbyaddress "zs1a56gfj8n7uax7pqvu4n3yf2h96y2dm0tty3sx6dncu50fnjzydm5adnkyylfke0hs85ejg4w6sw"`
+```
+[
+  {
+    "txid": "c808c66d23a11e9a5df25b0ea287db629b79086e236330a0e3055bd6470c01ff",
+    "amount": 5400.00000000,
+    "memo": "f600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "jsindex": 0,
+    "jsoutindex": 1,
+    "change": false
+  }
+]
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_listreceivedbyaddress", "params": ["zs1a56gfj8n7uax7pqvu4n3yf2h96y2dm0tty3sx6dncu50fnjzydm5adnkyylfke0hs85ejg4w6sw"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### z_listunspent
-```
-z_listunspent ( minconf maxconf includeWatchonly ["zaddr",...] )
 
-Returns array of unspent shielded notes with between minconf and maxconf (inclusive) confirmations.
+**Usage:** z_listunspent ( minconf maxconf includeWatchonly ["zaddr",...] )
+
+**Short Description:** Returns array of unspent shielded notes with between minconf and maxconf (inclusive) confirmations.
+
 Optionally filter to only include notes sent to specified addresses.
 When minconf is 0, unspent notes with zero confirmations are returned, even though they are not immediately spendable.
-Results are an array of Objects, each of which has:
-{txid, jsindex, jsoutindex, confirmations, address, amount, memo} (Sprout)
-{txid, outindex, confirmations, address, amount, memo} (Sapling)
 
-Arguments:
+Results are an array of Objects, each of which has:<br/>
+{txid, jsindex, jsoutindex, confirmations, address, amount, memo} (Sprout)<br/>
+{txid, outindex, confirmations, address, amount, memo} (Sapling)<br/>
+
+**Arguments:**<br/>
 1. minconf          (numeric, optional, default=1) The minimum confirmations to filter
 2. maxconf          (numeric, optional, default=9999999) The maximum confirmations to filter
 3. includeWatchonly (bool, optional, default=false) Also include watchonly addresses (see 'z_importviewingkey')
 4. "addresses"      (string) A json array of zaddrs (both Sprout and Sapling) to filter on.  Duplicate addresses not allowed.
+```
     [
       "address"     (string) zaddr
       ,...
     ]
+```
 
-Result
+**Result:**<br/>
+```
 [                             (array of json object)
   {
     "txid" : "txid",          (string) the transaction id
@@ -5033,57 +5074,57 @@ Result
   }
   ,...
 ]
-
-Examples
-> commercium-cli z_listunspent
-> commercium-cli z_listunspent 6 9999999 false "[\"ztbx5DLDxa5ZLFTchHhoPNkKs57QzSyib6UqXpEdy76T1aUdFxJt1w9318Z8DJ73XzbnWHKEZP9Yjg712N5kMmP4QzS9iC9\",\"ztfaW34Gj9FrnGUEf833ywDVL62NWXBM81u6EQnM6VR45eYnXhwztecW1SjxA7JrmAXKJhxhj3vDNEpVCQoSvVoSpmbhtjf\"]"
 ```
-$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_listunspent", "params": [6 9999999 false "[\"ztbx5DLDxa5ZLFTchHhoPNkKs57QzSyib6UqXpEdy76T1aUdFxJt1w9318Z8DJ73XzbnWHKEZP9Yjg712N5kMmP4QzS9iC9\",\"ztfaW34Gj9FrnGUEf833ywDVL62NWXBM81u6EQnM6VR45eYnXhwztecW1SjxA7JrmAXKJhxhj3vDNEpVCQoSvVoSpmbhtjf\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
+**Examples:**<br/>
+TODO: some output would be nice.
+$ `./commercium-cli z_listunspent`
+
+$ `./commercium-cli z_listunspent 6 9999999 false "[\"zs1a56gfj8n7uax7pqvu4n3yf2h96y2dm0tty3sx6dncu50fnjzydm5adnkyylfke0hs85ejg4w6sw\",\"zs15l49dzdj50e4r8h93ykxzxjxygylsp8788pxf56u440yfc3d38e7qt4gfuau6xdv87myye5ek7s\"]"`
+
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_listunspent", "params": [6 9999999 false "[\"zs1a56gfj8n7uax7pqvu4n3yf2h96y2dm0tty3sx6dncu50fnjzydm5adnkyylfke0hs85ejg4w6sw\",\"zs15l49dzdj50e4r8h93ykxzxjxygylsp8788pxf56u440yfc3d38e7qt4gfuau6xdv87myye5ek7s\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### z_mergetoaddress
-```
-z_mergetoaddress ["fromaddress", ... ] "toaddress" ( fee ) ( transparent_limit ) ( shielded_limit ) ( memo )
 
-WARNING: z_mergetoaddress is disabled.
+**Usage:** z_mergetoaddress ["fromaddress", ... ] "toaddress" ( fee ) ( transparent_limit ) ( shielded_limit ) ( memo )
+
+**Short Description:** Merge multiple UTXOs and notes into a single UTXO or note.  Coinbase UTXOs are ignored; use `z_shieldcoinbase` to combine those into a single note.
+
+WARNING: z_mergetoaddress is disabled.<br/>
 To enable it, restart zcashd with the -experimentalfeatures and
 -zmergetoaddress commandline options, or add these two lines
 to the zcash.conf file:
 
-experimentalfeatures=1
-zmergetoaddress=1
+experimentalfeatures=1<br/>
+zmergetoaddress=1<br/>
 
-Merge multiple UTXOs and notes into a single UTXO or note.  Coinbase UTXOs are ignored; use `z_shieldcoinbase`
-to combine those into a single note.
-
-This is an asynchronous operation, and UTXOs selected for merging will be locked.  If there is an error, they
-are unlocked.  The RPC call `listlockunspent` can be used to return a list of locked UTXOs.
+This is an asynchronous operation, and UTXOs selected for merging will be locked.  If there is an error, they are unlocked.  The RPC call `listlockunspent` can be used to return a list of locked UTXOs.
 
 The number of UTXOs and notes selected for merging can be limited by the caller.  If the transparent limit
-parameter is set to zero, and Overwinter is not yet active, the -mempooltxinputlimit option will determine the
-number of UTXOs.  After Overwinter has activated -mempooltxinputlimit is ignored and having a transparent
-input limit of zero will mean limit the number of UTXOs based on the size of the transaction.  Any limit is
-constrained by the consensus rule defining a maximum transaction size of 100000 bytes before Sapling, and 2000000
-bytes once Sapling activates.
+parameter is set to zero, and Overwinter is not yet active, the -mempooltxinputlimit option will determine the number of UTXOs.  After Overwinter has activated -mempooltxinputlimit is ignored and having a transparent input limit of zero will mean limit the number of UTXOs based on the size of the transaction.  Any limit is constrained by the consensus rule defining a maximum transaction size of 100000 bytes before Sapling, and 2000000 bytes once Sapling activates.
 
-Arguments:
+**Arguments:**<br/>
 1. fromaddresses         (array, required) A JSON array with addresses.
                          The following special strings are accepted inside the array:
                              - "ANY_TADDR":   Merge UTXOs from any taddrs belonging to the wallet.
                              - "ANY_SPROUT":  Merge notes from any Sprout zaddrs belonging to the wallet.
                              - "ANY_SAPLING": Merge notes from any Sapling zaddrs belonging to the wallet.
                          If a special string is given, any given addresses of that type will be counted as duplicates and cause an error.
+```
     [
       "address"          (string) Can be a taddr or a zaddr
       ,...
     ]
+```
 2. "toaddress"           (string, required) The taddr or zaddr to send the funds to.
 3. fee                   (numeric, optional, default=0.0001) The fee amount to attach to this transaction.
 4. transparent_limit     (numeric, optional, default=50) Limit on the maximum number of UTXOs to merge.  Set to 0 to use node option -mempooltxinputlimit (before Overwinter), or as many as will fit in the transaction (after Overwinter).
 5. shielded_limit        (numeric, optional, default=20 Sprout or 200 Sapling Notes) Limit on the maximum number of notes to merge.  Set to 0 to merge as many as will fit in the transaction.
 6. "memo"                (string, optional) Encoded as hex. When toaddress is a zaddr, this will be stored in the memo field of the new note.
 
-Result:
+**Result:**<br/>
+```
 {
   "remainingUTXOs": xxx               (numeric) Number of UTXOs still available for merging.
   "remainingTransparentValue": xxx    (numeric) Value of UTXOs still available for merging.
@@ -5095,11 +5136,13 @@ Result:
   "mergingShieldedValue": xxx         (numeric) Value of notes being merged.
   "opid": xxx                         (string) An operationid to pass to z_getoperationstatus to get the result of the operation.
 }
-
-Examples:
-> commercium-cli z_mergetoaddress '["ANY_SAPLING", "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd"]' ztestsapling19rnyu293v44f0kvtmszhx35lpdug574twc0lwyf4s7w0umtkrdq5nfcauxrxcyfmh3m7slemqsj
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_mergetoaddress", "params": [["ANY_SAPLING", "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd"], "ztestsapling19rnyu293v44f0kvtmszhx35lpdug574twc0lwyf4s7w0umtkrdq5nfcauxrxcyfmh3m7slemqsj"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+**Examples:**<br/>
+
+$ `./commercium-cli z_mergetoaddress '["ANY_SAPLING", "CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa"]' zs15l49dzdj50e4r8h93ykxzxjxygylsp8788pxf56u440yfc3d38e7qt4gfuau6xdv87myye5ek7s`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_mergetoaddress", "params": [["ANY_SAPLING", "t1M72Sfpbz1BPpXFHz9m3CdqATR44Jvaydd"], "ztestsapling19rnyu293v44f0kvtmszhx35lpdug574twc0lwyf4s7w0umtkrdq5nfcauxrxcyfmh3m7slemqsj"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 ## z_sendmany
 
@@ -5152,8 +5195,8 @@ $ `./commercium-cli z_sendmany "CeZ5jYCWN8q633M9dykZ4nbj5MDrgjYtTm" '[{"address"
 ```
 
 **Examples:**<br/>
+$ `./commercium-cli z_shieldcoinbase "*" "zcE1ZcsGbFnhLwLerHkqQmQtizK6wyGeJRAViDxwxEuJpLj6rpPZzcantBxrUwBike2gqfSWRP4CwvEUjjUoaA7HZ3RSLNH" 0.0001 5000`
 ```
-$ ./commercium-cli z_shieldcoinbase "*" "zcE1ZcsGbFnhLwLerHkqQmQtizK6wyGeJRAViDxwxEuJpLj6rpPZzcantBxrUwBike2gqfSWRP4CwvEUjjUoaA7HZ3RSLNH" 0.0001 5000
 {
   "remainingUTXOs": 0,
   "remainingValue": 0.00000000,
