@@ -204,9 +204,11 @@ zcsamplejoinsplit|Deprecated|Perform a joinsplit and return the JSDescription.
 
 
 <hr>
+
 ## Addressindex
 
 <hr>
+
 ### getaddressbalance
 
 **Usage:** getaddressbalance {"addresses": ["caddr", ...]}
