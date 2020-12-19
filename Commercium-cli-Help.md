@@ -5525,7 +5525,6 @@ error message:
 Accounts are unsupported
 ```
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setaccount", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", "tabby"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
-```
 
 <hr>
 
