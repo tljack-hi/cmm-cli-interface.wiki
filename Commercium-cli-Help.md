@@ -2413,8 +2413,9 @@ $ ./commercium-cli getinfo
 "text"     (string) The help text
 
 **Examples:**<br/>
+
+$ `./commercium-cli help help`
 ```
-$ ./commercium-cli help help
 help ( "command" )
 
 List all commands, or get help for a specified command.
@@ -2424,6 +2425,7 @@ Arguments:
 
 Result:
 "text"     (string) The help text
+```
 
 <hr>
 
@@ -2442,10 +2444,10 @@ Stops the commerciumd daemon.
 <hr>
 
 ### z_getpaymentdisclosure
-```
-z_getpaymentdisclosure "txid" "js_index" "output_index" ("message")
 
-Generate a payment disclosure for a given joinsplit output.
+**Usage:** z_getpaymentdisclosure "txid" "js_index" "output_index" ("message")
+
+**Short Description:** Generate a payment disclosure for a given joinsplit output.
 
 EXPERIMENTAL FEATURE
 
@@ -2454,31 +2456,30 @@ To enable it, restart zcashd with the -experimentalfeatures and
 -paymentdisclosure commandline options, or add these two lines
 to the commercium.conf file:
 
-experimentalfeatures=1
-paymentdisclosure=1
+experimentalfeatures=1<br/>
+paymentdisclosure=1<br/>
 
-Arguments:
+**Arguments:**<br/>
 1. "txid"            (string, required)
 2. "js_index"        (string, required)
 3. "output_index"    (string, required)
 4. "message"         (string, optional)
 
-Result:
+**Result:**<br/>
 "paymentdisclosure"  (string) Hex data string, with "zpd:" prefix.
 
-Examples:
-> commercium-cli z_getpaymentdisclosure 96f12882450429324d5f3b48630e3168220e49ab7b0f066e5c2935a6b88bb0f2 0 0 "refund"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_getpaymentdisclosure", "params": ["96f12882450429324d5f3b48630e3168220e49ab7b0f066e5c2935a6b88bb0f2", 0, 0, "refund"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+**Examples:**<br/>
+$ `./commercium-cli z_getpaymentdisclosure 96f12882450429324d5f3b48630e3168220e49ab7b0f066e5c2935a6b88bb0f2 0 0 "refund"`
 
-```
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_getpaymentdisclosure", "params": ["96f12882450429324d5f3b48630e3168220e49ab7b0f066e5c2935a6b88bb0f2", 0, 0, "refund"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### z_validatepaymentdisclosure
-```
-z_validatepaymentdisclosure "paymentdisclosure"
 
-Validates a payment disclosure.
+**Usage:** z_validatepaymentdisclosure "paymentdisclosure"
+
+**Short Description:** Validates a payment disclosure.
 
 EXPERIMENTAL FEATURE
 
@@ -2487,16 +2488,16 @@ To enable it, restart zcashd with the -experimentalfeatures and
 -paymentdisclosure commandline options, or add these two lines
 to the commercium.conf file:
 
-experimentalfeatures=1
+experimentalfeatures=1<br/>
 paymentdisclosure=1
 
-Arguments:
+**Arguments:**<br/>
 1. "paymentdisclosure"     (string, required) Hex data string, with "zpd:" prefix.
 
-Examples:
-> commercium-cli z_validatepaymentdisclosure "zpd:706462ff004c561a0447ba2ec51184e6c204..."
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_validatepaymentdisclosure", "params": ["zpd:706462ff004c561a0447ba2ec51184e6c204..."] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Examples:**<br/>
+$ `./commercium-cli z_validatepaymentdisclosure "zpd:706462ff004c561a0447ba2ec51184e6c204..."`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "z_validatepaymentdisclosure", "params": ["zpd:706462ff004c561a0447ba2ec51184e6c204..."] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
@@ -2505,71 +2506,67 @@ Examples:
 <hr>
 
 ### generate
-```
-generate numblocks
 
-Mine blocks immediately (before the RPC call returns)
+**Usage:** generate numblocks
+
+**Short Description:** Mine blocks immediately (before the RPC call returns)
 
 Note: this function can only be used on the regtest network
 
-Arguments:
+**Arguments:**<br/>
 1. numblocks    (numeric) How many blocks are generated immediately.
 
-Result
+**Result:**<br/>
 [ blockhashes ]     (array) hashes of blocks generated
 
-Examples:
-
-Generate 11 blocks
-> commercium-cli generate 11
-```
+**Examples:**<br/>
+Generate 11 blocks<br/>
+$ `./commercium-cli generate 11`
 
 <hr>
 
 ### getgenerate
-```
-getgenerate
 
-Return if the server is set to generate coins or not. The default is false.
-It is set with the command line argument -gen (or commercium.conf setting gen)
+**Usage:** getgenerate
+
+**Short Description:** Return if the server is set to generate coins or not. The default is false.
+It is set with the command line argument -gen (or commercium.conf setting gen). 
 It can also be set with the setgenerate call.
 
-Result
+**Arguments:**<br/>
 true|false      (boolean) If the server is set to generate coins or not
 
-Examples:
-> commercium-cli getgenerate
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getgenerate", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Examples:**<br/>
+$ `./commercium-cli getgenerate`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getgenerate", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### setgenerate
-```
-setgenerate generate ( genproclimit )
 
-Set 'generate' true or false to turn generation on or off.
+**Usage:** setgenerate generate ( genproclimit )
+
+**Short Description:** Set 'generate' true or false to turn generation on or off.
 Generation is limited to 'genproclimit' processors, -1 is unlimited.
 See the getgenerate call for the current setting.
 
-Arguments:
+**Arguments:**<br/>
 1. generate         (boolean, required) Set to true to turn on generation, off to turn off.
 2. genproclimit     (numeric, optional) Set the processor limit for when generation is on. Can be -1 for unlimited.
 
-Examples:
+**Examples:**<br/>
+Set the generation on with a limit of one processor<br/>
+$ `./commercium-cli setgenerate true 1`
 
-Set the generation on with a limit of one processor
-> commercium-cli setgenerate true 1
+Check the setting<br/>
+$ `./commercium-cli getgenerate`
 
-Check the setting
-> commercium-cli getgenerate
+Turn off generation<br/>
+$ `./commercium-cli setgenerate false`
 
-Turn off generation
-> commercium-cli setgenerate false
-
-Using json rpc
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setgenerate", "params": [true, 1] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+Using json rpc<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setgenerate", "params": [true, 1] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
@@ -2578,36 +2575,38 @@ Using json rpc
 <hr>
 
 ### getblocksubsidy
-```
-getblocksubsidy height
 
-Returns block subsidy reward, taking into account the mining slow start and the founders reward, of block at index provided.
+**Usage:** getblocksubsidy height
 
-Arguments:
+**Short Description:** Returns block subsidy reward, taking into account the mining slow start and the founders reward, of block at index provided.
+
+**Arguments:**<br/>
 1. height         (numeric, optional) The block height.  If not provided, defaults to the current height of the chain.
 
-Result:
+**Result:**<br/>
+```
 {
   "miner" : x.xxx           (numeric) The mining reward amount in CMM.
   "founders" : x.xxx        (numeric) The founders reward amount in CMM.
 }
-
-Examples:
-> commercium-cli getblocksubsidy 1000
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockubsidy", "params": [1000] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+$ `./commercium-cli getblocksubsidy 1000`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockubsidy", "params": [1000] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### getblocktemplate
-```
-getblocktemplate ( "jsonrequestobject" )
 
-If the request parameters include a 'mode' key, that is used to explicitly select between the default 'template' request or a 'proposal'.
+**Usage:** getblocktemplate ( "jsonrequestobject" )
+
+**Short Description:** If the request parameters include a 'mode' key, that is used to explicitly select between the default 'template' request or a 'proposal'.
 It returns data needed to construct a block to work on.
 See https://en.bitcoin.it/wiki/BIP_0022 for full specification.
 
-Arguments:
+**Arguments:**<br/>
 1. "jsonrequestobject"       (string, optional) A json object in the following spec
      {
        "mode":"template"    (string, optional) This must be set to "template" or omitted
@@ -2617,8 +2616,8 @@ Arguments:
          ]
      }
 
-
-Result:
+**Result:**<br/>
+```
 {
   "version" : n,                     (numeric) The block version
   "previousblockhash" : "xxxx",    (string) The hash of current highest block
@@ -2660,37 +2659,85 @@ Result:
   "masternode_payments" : true|false,         (boolean) true, if masternode payments are enabled
   "enforce_masternode_payments" : true|false  (boolean) true, if masternode payments are enforced
 }
-
-Examples:
-> commercium-cli getblocktemplate
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblocktemplate", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+$ `./commercium-cli getblocktemplate`
+```
+{
+  "capabilities": [
+    "proposal"
+  ],
+  "version": 4,
+  "previousblockhash": "000000459056345553a33f98e943e9d4685bcbae4764a02172a2e12e01675ab3",
+  "finalsaplingroothash": "0934d5d958d316802eab4a4a5447e1158edb136babf83cb58078b883f2197a25",
+  "transactions": [
+  ],
+  "coinbasetxn": {
+    "data": "0400008085202f89010000000000000000000000000000000000000000000000000000000000000000ffffffff0503594c0f00ffffffff0200ef1c0d000000001976a914f22a9228f7bce43d7620de8c6cd76d9d1ac2cffd88ac0095ba0a000000001976a914c6fe3335b3d2887d2e90f4354dfbc6376726769788ac000000006d4c0f000000000000000000000000",
+    "hash": "e835a360d78ed57a980bea116c57ce718bf90859e4253f6dbc15df9f5660064e",
+    "depends": [
+    ],
+    "fee": 0,
+    "sigops": 2,
+    "foundersreward": 180000000,
+    "required": true
+  },
+  "longpollid": "000000459056345553a33f98e943e9d4685bcbae4764a02172a2e12e01675ab31763",
+  "target": "000001347b000000000000000000000000000000000000000000000000000000",
+  "mintime": 1608350948,
+  "mutable": [
+    "time",
+    "transactions",
+    "prevblock"
+  ],
+  "noncerange": "00000000ffffffff",
+  "sigoplimit": 20000,
+  "sizelimit": 2000000,
+  "curtime": 1608351131,
+  "bits": "1e01347b",
+  "height": 1002585,
+  "votes": [
+  ],
+  "payee": "Cac4t9mWWsyt4Vuu8MhAJ9FwSFbZvcfPH1",
+  "payee_amount": 180000000,
+  "masternode_payments": "true",
+  "enforce_masternode_payments": true
+}
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblocktemplate", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### getlocalsolps
-```
-getlocalsolps
 
-Returns the average local solutions per second since this node was started.
+**Usage:** getlocalsolps
+
+**Short Description:** Returns the average local solutions per second since this node was started.
 This is the same information shown on the metrics screen (if enabled).
 
-Result:
+**Result:**<br/>
 xxx.xxxxx     (numeric) Solutions per second average
 
-Examples:
-> commercium-cli getlocalsolps
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getlocalsolps", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+**Examples:**<br/>
+$ `./commercium-cli getlocalsolps`
 ```
+0
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getlocalsolps", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### getmininginfo
-```
-getmininginfo
 
-Returns a json object containing mining-related information.
-Result:
+**Usage:** getmininginfo
+
+**Short Description:** Returns a json object containing mining-related information.
+
+**Result:**<br/>
+```
 {
   "blocks": nnn,             (numeric) The current block
   "currentblocksize": nnn,   (numeric) The last block size
@@ -2705,9 +2752,11 @@ Result:
   "testnet": true|false      (boolean) If using testnet or not
   "chain": "xxxx",           (string) current network name as defined in BIP70 (main, test, regtest)
 }
+```
 
-Examples:
-$ ./commercium-cli getmininginfo
+**Examples:**<br/>
+$ `./commercium-cli getmininginfo`
+```
 {
   "blocks": 998281,
   "currentblocksize": 0,
@@ -2723,73 +2772,79 @@ $ ./commercium-cli getmininginfo
   "chain": "main",
   "generate": false
 }
-
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmininginfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmininginfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 <hr>
 
 ### getnetworkhashps
-```
-getnetworkhashps ( blocks height )
 
-DEPRECATED - left for backwards-compatibility. Use getnetworksolps instead.
+**Usage:** getnetworkhashps ( blocks height )
+
+**Short Description:** DEPRECATED - left for backwards-compatibility. Use getnetworksolps instead.
 
 Returns the estimated network solutions per second based on the last n blocks.
 Pass in [blocks] to override # of blocks, -1 specifies over difficulty averaging window.
 Pass in [height] to estimate the network speed at the time when a certain block was found.
 
-Arguments:
+**Arguments:**<br/>
 1. blocks     (numeric, optional, default=120) The number of blocks, or -1 for blocks over difficulty averaging window.
 2. height     (numeric, optional, default=-1) To estimate at the time of the given height.
 
-Result:
+**Result:**<br/>
 x             (numeric) Solutions per second estimated
 
-Examples:
-> commercium-cli getnetworkhashps
-> curl --user myuser
+**Examples:**<br/>
+$ `./commercium-cli getnetworkhashps`
 ```
+246925
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnetworkhashps", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### getnetworksolps
-```
-getnetworksolps ( blocks height )
 
-Returns the estimated network solutions per second based on the last n blocks.
+**Usage:** getnetworksolps ( blocks height )
+
+**Short Description:** Returns the estimated network solutions per second based on the last n blocks.
 Pass in [blocks] to override # of blocks, -1 specifies over difficulty averaging window.
 Pass in [height] to estimate the network speed at the time when a certain block was found.
 
-Arguments:
+**Arguments:**<br/>
 1. blocks     (numeric, optional, default=120) The number of blocks, or -1 for blocks over difficulty averaging window.
 2. height     (numeric, optional, default=-1) To estimate at the time of the given height.
 
-Result:
+**Result:**<br/>
 x             (numeric) Solutions per second estimated
 
-Examples:
-> commercium-cli getnetworksolps
-
-./commercium-cli getnetworksolps
-245697
-./commercium-cli getnetworksolps -1
-393941
-./commercium-cli getnetworksolps 998282
-406158
-
-
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnetworksolps", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+**Examples:**<br/>
+$ `./commercium-cli getnetworksolps`
 ```
+245697
+```
+$ `./commercium-cli getnetworksolps -1`
+```
+393941
+```
+$ `./commercium-cli getnetworksolps 998282`
+```
+406158
+```
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnetworksolps", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### prioritisetransaction
-```
-prioritisetransaction <txid> <priority delta> <fee delta>
-Accepts the transaction into mined blocks at a higher (or lower) priority
 
-Arguments:
+**Usage:** prioritisetransaction <txid> <priority delta> <fee delta>
+
+**Short Description:** Accepts the transaction into mined blocks at a higher (or lower) priority
+
+**Arguments:**<br/>
 1. "txid"       (string, required) The transaction id.
 2. priority delta (numeric, required) The priority to add or subtract.
                   The transaction selection algorithm considers the tx as it would have a higher priority.
@@ -2798,43 +2853,44 @@ Arguments:
                   The fee is not actually paid, only the algorithm for selecting transactions into a block
                   considers the transaction as it would have paid a higher (or lower) fee.
 
-Result
+**Result:**<br/>
 true              (boolean) Returns true
 
-Examples:
-> commercium-cli prioritisetransaction "txid" 0.0 10000
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "prioritisetransaction", "params": ["txid", 0.0, 10000] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Examples:**<br/>
+$ `./commercium-cli prioritisetransaction "txid" 0.0 10000`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "prioritisetransaction", "params": ["txid", 0.0, 10000] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### submitblock
-```
-submitblock "hexdata" ( "jsonparametersobject" )
 
-Attempts to submit new block to network.
+**Usage:** submitblock "hexdata" ( "jsonparametersobject" )
+
+**Short Description:** Attempts to submit new block to network.
+
 The 'jsonparametersobject' parameter is currently ignored.
 See https://en.bitcoin.it/wiki/BIP_0022 for full specification.
 
-Arguments
+**Arguments:**<br/>
 1. "hexdata"    (string, required) the hex-encoded block data to submit
 2. "jsonparametersobject"     (string, optional) object of optional parameters
     {
       "workid" : "id"    (string, optional) if the server provided a workid, it MUST be included with submissions
     }
 
-Result:
-"duplicate" - node already has valid copy of block
-"duplicate-invalid" - node already has block, but it is invalid
-"duplicate-inconclusive" - node already has block but has not validated it
-"inconclusive" - node has not validated the block, it may not be on the node's current best chain
-"rejected" - block was rejected as invalid
+**Result:**<br/>
+"duplicate" - node already has valid copy of block<br/>
+"duplicate-invalid" - node already has block, but it is invalid<br/>
+"duplicate-inconclusive" - node already has block but has not validated it<br/>
+"inconclusive" - node has not validated the block, it may not be on the node's current best chain<br/>
+"rejected" - block was rejected as invalid<br/>
 For more information on submitblock parameters and results, see: https://github.com/bitcoin/bips/blob/master/bip-0022.mediawiki#block-submission
 
-Examples:
-> commercium-cli submitblock "mydata"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "submitblock", "params": ["mydata"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Examples:**<br/>
+$ `./commercium-cli submitblock "mydata"`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "submitblock", "params": ["mydata"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
@@ -2843,67 +2899,67 @@ Examples:
 <hr>
 
 ### addnode
-```
-addnode "node" "add|remove|onetry"
 
-Attempts add or remove a node from the addnode list.
+**Usage:** addnode "node" "add|remove|onetry"
+
+**Short Description:** Attempts add or remove a node from the addnode list.
 Or try a connection to a node once.
 
-Arguments:
+**Arguments:**<br/>
 1. "node"     (string, required) The node (see getpeerinfo for nodes)
 2. "command"  (string, required) 'add' to add a node to the list, 'remove' to remove a node from the list, 'onetry' to try a connection to the node once
 
-Examples:
-> commercium-cli addnode "192.168.0.6:2018" "onetry"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "addnode", "params": ["192.168.0.6:2018", "onetry"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+**Examples:**<br/>
+$ `./commercium-cli addnode "192.168.0.6:2018" "onetry"`
 
-```
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "addnode", "params": ["192.168.0.6:2018", "onetry"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### clearbanned
-```
-clearbanned
 
-Clear all banned IPs.
+**Usage:** clearbanned
 
-Examples:
-> commercium-cli clearbanned
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "clearbanned", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Short Description:** Clear all banned IPs.
+
+**Examples:**<br/>
+$ `./commercium-cli clearbanned`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "clearbanned", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### disconnectnode
-```
-disconnectnode "node"
 
-Immediately disconnects from the specified node.
+**Usage:** disconnectnode "node"
 
-Arguments:
+**Short Description:** Immediately disconnects from the specified node.
+
+**Arguments:**<br/>
 1. "node"     (string, required) The node (see getpeerinfo for nodes)
 
-Examples:
-> commercium-cli disconnectnode "192.168.0.6:2018"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "disconnectnode", "params": ["192.168.0.6:2018"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Examples:**<br/>
+$ `./commercium-cli disconnectnode "192.168.0.6:2019"`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "disconnectnode", "params": ["192.168.0.6:2019"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### getaddednodeinfo
-```
-getaddednodeinfo dns ( "node" )
 
-Returns information about the given added node, or all added nodes
+**Usage:** getaddednodeinfo dns ( "node" )
+
+**Short Description:** Returns information about the given added node, or all added nodes
 (note that onetry addnodes are not listed here)
 If dns is false, only a list of added nodes will be provided,
 otherwise connected information will also be available.
 
-Arguments:
+**Arguments:**<br/>
 1. dns        (boolean, required) If false, only a list of added nodes will be provided, otherwise connected information will also be available.
 2. "node"   (string, optional) If provided, return information about this specific node, otherwise all nodes are returned.
 
-Result:
+**Result:**<br/>
+```
 [
   {
     "addednode" : "192.168.0.201",   (string) The node ip address
@@ -2918,89 +2974,151 @@ Result:
   }
   ,...
 ]
-
-Examples:
-> commercium-cli getaddednodeinfo true
-> commercium-cli getaddednodeinfo true "192.168.0.201"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddednodeinfo", "params": [true, "192.168.0.201"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+$ `./commercium-cli getaddednodeinfo true`
+```
+[
+  {
+    "addednode": "seed01.commercium.net",
+    "connected": true,
+    "addresses": [
+      {
+        "address": "116.203.215.251:2019",
+        "connected": "outbound"
+      }
+    ]
+  },
+  {
+    "addednode": "seed02.commercium.net",
+    "connected": false,
+    "addresses": [
+      {
+        "address": "46.166.163.34:2019",
+        "connected": "false"
+      }
+    ]
+  },
+  {
+    "addednode": "seed03.commercium.net",
+    "connected": false,
+    "addresses": [
+      {
+        "address": "66.42.80.36:2019",
+        "connected": "false"
+      }
+    ]
+  },
+  {
+    "addednode": "seed04.commercium.net",
+    "connected": true,
+    "addresses": [
+      {
+        "address": "149.248.63.143:2019",
+        "connected": "outbound"
+      }
+    ]
+  }
+]
+```
+
+$ `./commercium-cli getaddednodeinfo true "149.248.63.143"`
+```
+error code: -24
+error message:
+Error: Node has not been added.
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddednodeinfo", "params": [true, "192.168.0.201"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### getconnectioncount
-```
-getconnectioncount
 
-Returns the number of connections to other nodes.
+**Usage:** getconnectioncount
 
-bResult:
+**Short Description:** Returns the number of connections to other nodes.
+
+**Result:**<br/>
+Result:
 n          (numeric) The connection count
 
-Examples:
-> commercium-cli getconnectioncount
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getconnectioncount", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+**Examples:**<br/>
+$ `./commercium-cli getconnectioncount`
 ```
+30
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getconnectioncount", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### getdeprecationinfo
-```
-getdeprecationinfo
-Returns an object containing current version and deprecation block height. Applicable only on mainnet.
 
-Result:
+**Usage:** getdeprecationinfo
+
+**Short Description:** Returns an object containing current version and deprecation block height. Applicable only on mainnet.
+
+**Result:**<br/>
+```
 {
   "version": xxxxx,                      (numeric) the server version
   "subversion": "/MagicBean:x.y.z[-v]/",     (string) the server subversion string
   "deprecationheight": xxxxx,            (numeric) the block height at which this version will deprecate and shut down
 }
-
-Examples:
- commercium-cli getdeprecationinfo
+```
+**Examples:**<br/>
+$ `./commercium-cli getdeprecationinfo`
+```
 {
   "version": 2000350,
   "subversion": "/MagicBean:2.0.3/",
   "deprecationheight": 1505160
 }
-
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getdeprecationinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getdeprecationinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 <hr>
 
 ### getnettotals
+
+**Usage:** getnettotals
+
+**Short Description:** Returns information about network traffic, including bytes in, bytes out, and current time.
+
+**Result:**<br/>
 ```
-getnettotals
-
-Returns information about network traffic, including bytes in, bytes out, and current time.
-
-Result:
 {
   "totalbytesrecv": n,   (numeric) Total bytes received
   "totalbytessent": n,   (numeric) Total bytes sent
   "timemillis": t        (numeric) Total cpu time
 }
+```
 
-Examples:
-
-$ ./commercium-cli getnettotals
+**Examples:**<br/>
+$ `./commercium-cli getnettotals`
+```
 {
   "totalbytesrecv": 7102341,
   "totalbytessent": 3600119,
   "timemillis": 1608090993926
 }
-
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnettotals", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnettotals", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### getnetworkinfo
-```
-getnetworkinfo
-Returns an object containing various state info regarding P2P networking.
 
-Result:
+**Usage:** getnetworkinfo
+
+**Short Description:** Returns an object containing various state info regarding P2P networking.
+
+**Result:**<br/>
+```
 {
   "version": xxxxx,                      (numeric) the server version
   "subversion": "/MagicBean:x.y.z[-v]/",     (string) the server subversion string
@@ -3028,9 +3146,11 @@ Result:
   ]
   "warnings": "..."                    (string) any network warnings (such as alert messages)
 }
+```
 
-Examples:
-$ ./commercium-cli getnetworkinfo
+**Examples:**<br/>
+$ `./commercium-cli getnetworkinfo`
+```
 {
   "version": 2000350,
   "subversion": "/MagicBean:2.0.3/",
@@ -3066,20 +3186,20 @@ $ ./commercium-cli getnetworkinfo
   ],
   "warnings": ""
 }
-
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnetworkinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-
 ```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnetworkinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### getpeerinfo
+
+**Usage:** getpeerinfo
+
+**Short Description:** Returns data about each connected network node as a json array of objects.
+
+**Result:**<br/>
 ```
-getpeerinfo
-
-Returns data about each connected network node as a json array of objects.
-
-bResult:
 [
   {
     "id": n,                   (numeric) Peer index
@@ -3108,12 +3228,13 @@ bResult:
   }
   ,...
 ]
+```
 
-Examples:
+**Examples:**<br/>
+Currently there are 30 connections, so there are 30 of these (?)<br/>
 
-Currently there are 30 connections, so there are 30 of these (?)
-
-$ ./commercium-cli getpeerinfo
+$ `./commercium-cli getpeerinfo`
+```
 [
   {
     "id": 2,
@@ -3140,59 +3261,61 @@ $ ./commercium-cli getpeerinfo
   },
   ...
 ]  
-
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getpeerinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getpeerinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### listbanned
+
+**Usage:** listbanned
+
+**Short Description:** List all banned IPs/Subnets.
+
+**Examples:**<br/>
+$ `./commercium-cli listbanned`
 ```
-listbanned
-
-List all banned IPs/Subnets.
-
-Examples:
-$ ./commercium-cli listbanned
 [
 ]
-
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listbanned", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listbanned", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### ping
-```
-ping
 
-Requests that a ping be sent to all other nodes, to measure ping time.
+**Usage:** ping
+
+**Short Description:** Requests that a ping be sent to all other nodes, to measure ping time.
 Results provided in getpeerinfo, pingtime and pingwait fields are decimal seconds.
 Ping command is handled in queue with all other commands, so it measures processing backlog, not just network ping.
 
-Examples:
-> commercium-cli ping
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "ping", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Examples:**<br/>
+$ `./commercium-cli ping`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "ping", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 <hr>
 
 ### setban
-```
-setban "ip(/netmask)" "add|remove" (bantime) (absolute)
 
-Attempts add or remove a IP/Subnet from the banned list.
+**Usage:** setban "ip(/netmask)" "add|remove" (bantime) (absolute)
 
-Arguments:
+**Short Description:** Attempts add or remove a IP/Subnet from the banned list.
+
+**Arguments:**<br/>
 1. "ip(/netmask)" (string, required) The IP/Subnet (see getpeerinfo for nodes ip) with a optional netmask (default is /32 = single ip)
 2. "command"      (string, required) 'add' to add a IP/Subnet to the list, 'remove' to remove a IP/Subnet from the list
 3. "bantime"      (numeric, optional) time in seconds how long (or until when if [absolute] is set) the ip is banned (0 or empty means using the default time of 24h which can also be overwritten by the -bantime startup argument)
 4. "absolute"     (boolean, optional) If set, the bantime must be a absolute timestamp in seconds since epoch (Jan 1 1970 GMT)
 
-Examples:
-> commercium-cli setban "192.168.0.6" "add" 86400
-> commercium-cli setban "192.168.0.0/24" "add"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setban", "params": ["192.168.0.6", "add" 86400] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Examples:**<br/>
+$ `./commercium-cli setban "192.168.0.6" "add" 86400`
+
+$ `./commercium-cli setban "192.168.0.0/24" "add"`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setban", "params": ["192.168.0.6", "add" 86400] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
@@ -3201,15 +3324,16 @@ Examples:
 <hr>
 
 ### createrawtransaction
-```
-createrawtransaction [{"txid":"id","vout":n},...] {"address":amount,...} ( locktime ) ( expiryheight )
 
-Create a transaction spending the given inputs and sending to the given addresses.
+**Usage:** createrawtransaction [{"txid":"id","vout":n},...] {"address":amount,...} ( locktime ) ( expiryheight )
+
+**Short Description:** Create a transaction spending the given inputs and sending to the given addresses.
+
 Returns hex-encoded raw transaction.
 Note that the transaction's inputs are not signed, and
 it is not stored in the wallet or transmitted to the network.
 
-Arguments:
+**Arguments:**<br/>
 1. "transactions"        (string, required) A json array of json objects
      [
        {
@@ -3227,26 +3351,27 @@ Arguments:
 3. locktime              (numeric, optional, default=0) Raw locktime. Non-0 value also locktime-activates inputs
 4. expiryheight          (numeric, optional, default=nextblockheight+20) Expiry height of transaction (if Overwinter is active)
 
-Result:
+**Result:**<br/>
 "transaction"            (string) hex string of the transaction
 
-Examples
-> commercium-cli createrawtransaction "[{\"txid\":\"myid\",\"vout\":0}]" "{\"address\":0.01}"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createrawtransaction", "params": ["[{\"txid\":\"myid\",\"vout\":0}]", "{\"address\":0.01}"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Examples:**<br/>
+$ `./commercium-cli createrawtransaction "[{\"txid\":\"myid\",\"vout\":0}]" "{\"address\":0.01}"`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createrawtransaction", "params": ["[{\"txid\":\"myid\",\"vout\":0}]", "{\"address\":0.01}"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### decoderawtransaction
-```
-Usage: decoderawtransaction "hexstring"
 
-Return a JSON object representing the serialized, hex-encoded transaction.
+**Usage:** decoderawtransaction "hexstring"
 
-Arguments:
+**Short Description:** Return a JSON object representing the serialized, hex-encoded transaction.
+
+**Arguments:**<br/>
 1. "hex"      (string, required) The transaction hex string
 
-Result:
+**Result:**<br/>
+```
 {
   "txid" : "id",        (string) The transaction id
   "overwintered" : bool   (boolean) The Overwintered flag
@@ -3311,24 +3436,26 @@ Result:
      ,...
   ],
 }
-
-Examples:
-> commercium-cli decoderawtransaction "hexstring"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "decoderawtransaction", "params": ["hexstring"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+$ `./commercium-cli decoderawtransaction "hexstring"`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "decoderawtransaction", "params": ["hexstring"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### decodescript
-```
-Usage: decodescript "hex"
 
-Decode a hex-encoded script.
+**Usage:** decodescript "hex"
 
-Arguments:
+**Short Description:** Decode a hex-encoded script.
+
+**Arguments:**<br/>
 1. "hex"     (string) the hex encoded script
 
-Result:
+**Result:**<br/>
+```
 {
   "asm":"asm",   (string) Script public key
   "hex":"hex",   (string) hex encoded public key
@@ -3340,71 +3467,74 @@ Result:
   ],
   "p2sh","address" (string) script address
 }
-
-Examples:
-> commercium-cli decodescript "hexstring"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "decodescript", "params": ["hexstring"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+$ `./commercium-cli decodescript "hexstring"`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "decodescript", "params": ["hexstring"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### fundrawtransaction
-```
-fundrawtransaction "hexstring"
 
-Add inputs to a transaction until it has enough in value to meet its out value.
+**Usage:** fundrawtransaction "hexstring"
+
+**Short Description:** Add inputs to a transaction until it has enough in value to meet its out value.
 This will not modify existing inputs, and will add one change output to the outputs.
 Note that inputs which were signed may need to be resigned after completion since in/outputs have been added.
 The inputs added will not be signed, use signrawtransaction for that.
 
-Arguments:
+**Arguments:**<br/>
 1. "hexstring"    (string, required) The hex string of the raw transaction
 
-Result:
+**Result:**<br/>
+```
 {
   "hex":       "value", (string)  The resulting raw transaction (hex-encoded string)
   "fee":       n,         (numeric) The fee added to the transaction
   "changepos": n          (numeric) The position of the added change output, or -1
 }
 "hex"             
-
-Examples:
-
-Create a transaction with no inputs
-> commercium-cli createrawtransaction "[]" "{\"myaddress\":0.01}"
-
-Add sufficient unsigned inputs to meet the output value
-> commercium-cli fundrawtransaction "rawtransactionhex"
-
-Sign the transaction
-> commercium-cli signrawtransaction "fundedtransactionhex"
-
-Send the transaction
-> commercium-cli sendrawtransaction "signedtransactionhex"
 ```
+
+**Examples:**<br/>
+Create a transaction with no inputs<br/>
+$ `./commercium-cli createrawtransaction "[]" "{\"myaddress\":0.01}"`
+
+Add sufficient unsigned inputs to meet the output value<br/>
+$ `./commercium-cli fundrawtransaction "rawtransactionhex"`
+
+Sign the transaction<br/>
+$ `./commercium-cli signrawtransaction "fundedtransactionhex"`
+
+Send the transaction<br/>
+$ `./commercium-cli sendrawtransaction "signedtransactionhex"`
+
 <hr>
 
 ### getrawtransaction
-```
-getrawtransaction "txid" ( verbose )
 
-NOTE: By default this function only works sometimes. This is when the tx is in the mempool
-or there is an unspent output in the utxo for this transaction. To make it always work,
+**Usage:** getrawtransaction "txid" ( verbose )
+
+**Short Description:** NOTE: By default this function only works sometimes. This is when the tx is in the mempool or there is an unspent output in the utxo for this transaction. To make it always work,
 you need to maintain a transaction index, using the -txindex command line option.
 
 Return the raw transaction data.
 
-If verbose=0, returns a string that is serialized, hex-encoded data for 'txid'.
+If verbose=0, returns a string that is serialized, hex-encoded data for 'txid'.<br/>
 If verbose is non-zero, returns an Object with information about 'txid'.
 
-Arguments:
+**Arguments:**<br/>
 1. "txid"      (string, required) The transaction id
 2. verbose       (numeric, optional, default=0) If 0, return a string, other return a json object
 
-Result (if verbose is not set or set to 0):
+**Result:**<br/>
+Result (if verbose is not set or set to 0):<br/>
 "data"      (string) The serialized, hex-encoded data for 'txid'
 
-Result (if verbose > 0):
+Result (if verbose > 0):<br/>
+```
 {
   "hex" : "data",       (string) The serialized, hex-encoded data for 'txid'
   "txid" : "id",        (string) The transaction id (same as provided)
@@ -3472,59 +3602,61 @@ Result (if verbose > 0):
   "time" : ttt,             (numeric) The transaction time in seconds since epoch (Jan 1 1970 GMT)
   "blocktime" : ttt         (numeric) The block time in seconds since epoch (Jan 1 1970 GMT)
 }
-
-Examples:
-> commercium-cli getrawtransaction "mytxid"
-> commercium-cli getrawtransaction "mytxid" 1
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getrawtransaction", "params": ["mytxid", 1] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+$ `./commercium-cli getrawtransaction "mytxid"`
+
+$ `./commercium-cli getrawtransaction "mytxid" 1`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getrawtransaction", "params": ["mytxid", 1] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### sendrawtransaction
-```
-sendrawtransaction "hexstring" ( allowhighfees )
 
-Submits raw transaction (serialized, hex-encoded) to local node and network.
+**Usage:** sendrawtransaction "hexstring" ( allowhighfees )
+
+**Short Description:** Submits raw transaction (serialized, hex-encoded) to local node and network.
 
 Also see createrawtransaction and signrawtransaction calls.
 
-Arguments:
+**Arguments:**<br/>
 1. "hexstring"    (string, required) The hex string of the raw transaction)
 2. allowhighfees    (boolean, optional, default=false) Allow high fees
 
-Result:
+**Result:**<br/>
 "hex"             (string) The transaction hash in hex
 
-Examples:
+**Examples:**<br/>
+Create a transaction<br/>
+$ `./commercium-cli createrawtransaction "[{\"txid\" : \"mytxid\",\"vout\":0}]" "{\"myaddress\":0.01}"`
 
-Create a transaction
-> commercium-cli createrawtransaction "[{\"txid\" : \"mytxid\",\"vout\":0}]" "{\"myaddress\":0.01}"
-Sign the transaction, and get back the hex
-> commercium-cli signrawtransaction "myhex"
+Sign the transaction, and get back the hex<br/>
+$ `./commercium-cli signrawtransaction "myhex"`
 
-Send the transaction (signed hex)
-> commercium-cli sendrawtransaction "signedhex"
+Send the transaction (signed hex)<br/>
+$ `./commercium-cli sendrawtransaction "signedhex"`
 
-As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendrawtransaction", "params": ["signedhex"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+As a json rpc call<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendrawtransaction", "params": ["signedhex"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 <hr>
 
 ### signrawtransaction
-```
-signrawtransaction "hexstring" ( [{"txid":"id","vout":n,"scriptPubKey":"hex","redeemScript":"hex"},...] ["privatekey1",...] sighashtype )
 
-Sign inputs for raw transaction (serialized, hex-encoded).
+**Usage:** signrawtransaction "hexstring" ( [{"txid":"id","vout":n,"scriptPubKey":"hex","redeemScript":"hex"},...] ["privatekey1",...] sighashtype )
+
+**Short Description:** Sign inputs for raw transaction (serialized, hex-encoded).
 The second optional argument (may be null) is an array of previous transaction outputs that
 this transaction depends on but may not yet be in the block chain.
 The third optional argument (may be null) is an array of base58-encoded private
 keys that, if given, will be the only keys used to sign the transaction.
 
-
-Arguments:
+**Arguments:**<br/>
 1. "hexstring"     (string, required) The transaction hex string
 2. "prevtxs"       (string, optional) An json array of previous dependent transaction outputs
+```
      [               (json array of json objects, or 'null' if none provided)
        {
          "txid":"id",             (string, required) The transaction id
@@ -3535,21 +3667,27 @@ Arguments:
        }
        ,...
     ]
+```
 3. "privatekeys"     (string, optional) A json array of base58-encoded private keys for signing
+```
     [                  (json array of strings, or 'null' if none provided)
       "privatekey"   (string) private key in base58-encoding
       ,...
     ]
+```
 4. "sighashtype"     (string, optional, default=ALL) The signature hash type. Must be one of
+```
        "ALL"
        "NONE"
        "SINGLE"
        "ALL|ANYONECANPAY"
        "NONE|ANYONECANPAY"
        "SINGLE|ANYONECANPAY"
+```
 5.  "branchid"       (string, optional) The hex representation of the consensus branch id to sign with. This can be used to force signing with consensus rules that are ahead of the node's current height.
 
-Result:
+**Result:**<br/>
+```
 {
   "hex" : "value",           (string) The hex-encoded raw transaction with signature(s)
   "complete" : true|false,   (boolean) If the transaction has a complete set of signatures
@@ -3564,12 +3702,12 @@ Result:
     ,...
   ]
 }
-
-Examples:
-> commercium-cli signrawtransaction "myhex"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "signrawtransaction", "params": ["myhex"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-
 ```
+
+**Examples:**<br/>
+$ `./commercium-cli signrawtransaction "myhex"`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "signrawtransaction", "params": ["myhex"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
@@ -3578,94 +3716,102 @@ Examples:
 <hr>
 
 ### createmultisig
-```
-createmultisig nrequired ["key",...]
 
-Creates a multi-signature address with n signature of m keys required.
+**Usage:** createmultisig nrequired ["key",...]
+
+**Short Description:** Creates a multi-signature address with n signature of m keys required.
 It returns a json object with the address and redeemScript.
 
-Arguments:
+**Arguments:**<br/>
 1. nrequired      (numeric, required) The number of required signatures out of the n keys or addresses.
 2. "keys"       (string, required) A json array of keys which are Commercium addresses or hex-encoded public keys
+```
      [
        "key"    (string) Commercium address or hex-encoded public key
        ,...
      ]
+```
 
-Result:
+**Result:**<br/>
+```
 {
   "address":"multisigaddress",  (string) The value of the new multisig address.
   "redeemScript":"script"       (string) The string value of the hex-encoded redemption script.
 }
-
-Examples:
-
-Create a multisig address from 2 addresses
-> commercium-cli createmultisig 2 "[\"t16sSauSf5pF2UkUwvKGq4qjNRzBZYqgEL5\",\"t171sgjn4YtPu27adkKGrdDwzRTxnRkBfKV\"]"
-
-As a json rpc call
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createmultisig", "params": [2, "[\"t16sSauSf5pF2UkUwvKGq4qjNRzBZYqgEL5\",\"t171sgjn4YtPu27adkKGrdDwzRTxnRkBfKV\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+Create a multisig address from 2 addresses<br/>
+$ `./commercium-cli createmultisig 2 "[\"t16sSauSf5pF2UkUwvKGq4qjNRzBZYqgEL5\",\"t171sgjn4YtPu27adkKGrdDwzRTxnRkBfKV\"]"`
+
+As a json rpc call<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createmultisig", "params": [2, "[\"t16sSauSf5pF2UkUwvKGq4qjNRzBZYqgEL5\",\"t171sgjn4YtPu27adkKGrdDwzRTxnRkBfKV\"]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 <hr>
 
 ### estimatefee
-```
-estimatefee nblocks
 
-Estimates the approximate fee per kilobyte
-needed for a transaction to begin confirmation
-within nblocks blocks.
+**Usage:** estimatefee nblocks
 
-Arguments:
+**Short Description:** Estimates the approximate fee per kilobyte
+needed for a transaction to begin confirmation within nblocks blocks.
+
+**Arguments:**<br/>
 1. nblocks     (numeric)
 
-Result:
+**Result:**<br/>
 n :    (numeric) estimated fee-per-kilobyte
 
--1.0 is returned if not enough transactions and
-blocks have been observed to make an estimate.
+-1.0 is returned if not enough transactions and blocks have been observed to make an estimate.
 
-Example:
-$ ./commercium-cli estimatefee 6
--1
-$ ./commercium-cli estimatefee 10000
+**Examples:**<br/>
+$ `./commercium-cli estimatefee 6`
+```
 -1
 ```
+$ `./commercium-cli estimatefee 10000`
+```
+-1
+```
+
 <hr>
 
 ### estimatepriority
-```
-estimatepriority nblocks
 
-Estimates the approximate priority
+**Usage:** estimatepriority nblocks
+
+**Short Description:** Estimates the approximate priority
 a zero-fee transaction needs to begin confirmation
 within nblocks blocks.
 
-Arguments:
+**Arguments:**<br/>
 1. nblocks     (numeric)
 
-Result:
+**Result:**<br/>
 n :    (numeric) estimated priority
 
 -1.0 is returned if not enough transactions and
 blocks have been observed to make an estimate.
 
-Example:
-$ ./commercium-cli estimatepriority 6
+**Examples:**<br/>
+$ `./commercium-cli estimatepriority 6`
+```
 -1
 ```
+
 <hr>
 
 ### validateaddress
-```
-validateaddress "commerciumaddress"
 
-Return information about the given Commercium address.
+**Usage:** validateaddress "commerciumaddress"
 
-Arguments:
+**Short Description:** Return information about the given Commercium address.
+
+**Arguments:**<br/>
 1. "commerciumaddress"     (string, required) The Commercium address to validate
 
-Result:
+**Result:**<br/>
+```
 {
   "isvalid" : true|false,         (boolean) If the address is valid or not. If not, this is the only property returned.
   "address" : "commerciumaddress",   (string) The Commercium address validated
@@ -3676,10 +3822,11 @@ Result:
   "iscompressed" : true|false,    (boolean) If the address is compressed
   "account" : "account"         (string) DEPRECATED. The account associated with the address, "" is the default account
 }
+```
 
-Examples:
-
-$./commercium-cli validateaddress "CeZ5jYCWN8kZ4nbj5MDrgq633M9dyjYtTm"
+**Examples:**<br/>
+$ `./commercium-cli validateaddress "CeZ5jYCWN8kZ4nbj5MDrgq633M9dyjYtTm"`
+```
 {
   "isvalid": true,
   "address": "CeZ5jYCWN8kZ4nbj5MDrgq633M9dyjYtTm",
@@ -3691,40 +3838,39 @@ $./commercium-cli validateaddress "CeZ5jYCWN8kZ4nbj5MDrgq633M9dyjYtTm"
   "iscompressed": true,
   "account": ""
 }
-
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "validateaddress", "params": ["1PSSGeFHDnKNxiEyFrD1wcEaHr9hrQDDWc"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "validateaddress", "params": ["1PSSGeFHDnKNxiEyFrD1wcEaHr9hrQDDWc"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
 ### verifymessage
-```
-verifymessage "commerciumaddress" "signature" "message"
 
-Verify a signed message
+**Usage:** verifymessage "commerciumaddress" "signature" "message"
 
-Arguments:
+**Short Description:** Verify a signed message
+
+**Arguments:**<br/>
 1. "commerciumaddress"    (string, required) The Commercium address to use for the signature.
 2. "signature"       (string, required) The signature provided by the signer in base 64 encoding (see signmessage).
 3. "message"         (string, required) The message that was signed.
 
-Result:
+**Result:**<br/>
 true|false   (boolean) If the signature is verified or not.
 
-Examples:
+**Examples:**<br/>
+Unlock the wallet for 30 seconds<br/>
+$ `./commercium-cli walletpassphrase "mypassphrase" 30`
 
-Unlock the wallet for 30 seconds
-> commercium-cli walletpassphrase "mypassphrase" 30
+Create the signature<br/>
+$ `./commercium-cli signmessage "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1" "my message"`
 
-Create the signature
-> commercium-cli signmessage "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1" "my message"
+Verify the signature<br/>
+$ `./commercium-cli verifymessage "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1" "signature" "my message"`
 
-Verify the signature
-> commercium-cli verifymessage "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1" "signature" "my message"
+As json rpc<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "verifymessage", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", "signature", "my message"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
-As json rpc
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "verifymessage", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", "signature", "my message"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
 <hr>
 
 ### z_validateaddress
