@@ -232,20 +232,33 @@ zcsamplejoinsplit|Deprecated|Perform a joinsplit and return the JSDescription.
   "received"  (string) The total number of satoshis received (including change)
 }
 ```
+Error Code:
+```
+error code: -5
+error message:
+Invalid address
+```
 
 **Examples:**<br/>
+
+$ `./commercium-cli getaddressbalance '{"addresses": ["CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa"]}'`
 ```
-> commercium-cli getaddressbalance '{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}'
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressbalance", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:2029/
+error code: -5
+error message:
+No information available for address
 ```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressbalance", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:2029/`
+
 
 ### getaddressdeltas
+
+**Usage:** getaddressdeltas
+
+**Short Description:** Returns all changes for an address (requires addressindex to be enabled).
+
+**Arguments:**<br/>
 ```
-getaddressdeltas
-
-Returns all changes for an address (requires addressindex to be enabled).
-
-Arguments:
 {
   "addresses"
     [
@@ -256,8 +269,10 @@ Arguments:
   "end" (number) The end block height
   "chainInfo" (boolean) Include chain info in results, only applies if start and end specified
 }
+```
 
-Result:
+**Result:**<br/>
+```
 [
   {
     "satoshis"  (number) The difference of satoshis
@@ -267,19 +282,26 @@ Result:
     "address"  (string) The base58check encoded address
   }
 ]
-
-Examples:
-> commercium-cli getaddressdeltas '{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}'
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressdeltas", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+$ `./commercium-cli getaddressdeltas '{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}'`
+```
+error code: -5
+error message:
+Invalid address
+
+$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressdeltas", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 ### getaddressmempool
+
+**Usage:** getaddressmempool
+
+**Short Description:** Returns all mempool deltas for an address (requires addressindex to be enabled).
+
+**Arguments:**<br/>
 ```
-getaddressmempool
-
-Returns all mempool deltas for an address (requires addressindex to be enabled).
-
-Arguments:
 {
   "addresses"
     [
@@ -287,8 +309,10 @@ Arguments:
       ,...
     ]
 }
+```
 
-Result:
+**Result:**<br/>
+```
 [
   {
     "address"  (string) The base58check encoded address
@@ -300,19 +324,22 @@ Result:
     "prevout"  (string) The previous transaction output index (if spending)
   }
 ]
+```
 
-Examples:
-> commercium-cli getaddressmempool '{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}'
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressmempool", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+**Examples:**<br/>
+$ `./commercium-cli getaddressmempool '{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}'`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressmempool", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 ```
 
 ### getaddresstxids
+
+**Usage:** getaddresstxids
+
+**Short Description:** Returns the txids for an address(es) (requires addressindex to be enabled).
+
+**Arguments:**<br/>
 ```
-getaddresstxids
-
-Returns the txids for an address(es) (requires addressindex to be enabled).
-
-Arguments:
 {
   "addresses"
     [
@@ -322,25 +349,29 @@ Arguments:
   "start" (number) The start block height
   "end" (number) The end block height
 }
+```
 
-Result:
+**Result:**<br/>
+```
 [
   "transactionid"  (string) The transaction id
   ,...
 ]
-
-Examples:
-> commercium-cli getaddresstxids '{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}'
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddresstxids", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+$ `./commercium-cli getaddresstxids '{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}'`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddresstxids", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getaddressutxos
+
+**Usage:** getaddressutxos
+
+**Short Description:** Returns all unspent outputs for an address (requires addressindex to be enabled).
+
+**Arguments:**<br/>
 ```
-getaddressutxos
-
-Returns all unspent outputs for an address (requires addressindex to be enabled).
-
-Arguments:
 {
   "addresses"
     [
@@ -349,8 +380,10 @@ Arguments:
     ],
   "chainInfo"  (boolean) Include chain info with results
 }
+```
 
-Result
+**Result:**<br/>
+```
 [
   {
     "address"  (string) The address base58check encoded
@@ -361,47 +394,55 @@ Result
     "satoshis"  (number) The number of satoshis of the output
   }
 ]
-
-Examples:
-> commercium-cli getaddressutxos '{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}'
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressutxos", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
 
+**Examples:**<br/>
+$ `./``commercium-cli getaddressutxos '{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}'
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaddressutxos", "params": [{"addresses": ["12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX"]}] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+```
 
 ------------------------------------------------------------------------------------------
 
 ## Blockchain
 
 ### getbestblockhash
-```
-getbestblockhash
 
-Returns the hash of the best (tip) block in the longest block chain.
+**Usage:** getbestblockhash
 
-Result
+**Short Description:** Returns the hash of the best (tip) block in the longest block chain.
+
+**Result:**<br/>
 "hex"      (string) the block hash hex encoded
 
-Examples
-> commercium-cli getbestblockhash
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbestblockhash", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2029/
+**Examples:**<br/>
+$ `./commercium-cli getbestblockhash`
 ```
+00000054594a835f07306cddde1164899600b243c7e02e90c82fa3bdf9600fe0
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbestblockhash", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2029/`
 
 ### getblock
-```
-getblock "hash|height" ( verbosity )
 
-If verbosity is 0, returns a string that is serialized, hex-encoded data for the block.
-If verbosity is 1, returns an Object with information about the block.
-If verbosity is 2, returns an Object with information about the block and information about each transaction.
+**Usage:** getblock "hash|height" ( verbosity )
 
-Arguments:
+**Short Description:** 
+
+**Arguments:**<br/>
 1. "hash|height"          (string, required) The block hash or height
 2. verbosity              (numeric, optional, default=1) 0 for hex encoded data, 1 for a json object, and 2 for json object with transaction data
 
-Result (for verbosity = 0):
+If verbosity is 0, returns a string that is serialized, hex-encoded data for the block.<br/>
+If verbosity is 1, returns an Object with information about the block.<br/>
+If verbosity is 2, returns an Object with information about the block and information about each transaction.<br/>
+
+**Result:**<br/>
+Result (for verbosity = 0):<br/>
 "data"             (string) A string that is serialized, hex-encoded data for the block.
 
-Result (for verbosity = 1):
+Result (for verbosity = 1):<br/>
+```
 {
   "hash" : "hash",       (string) the block hash (same as provided hash)
   "confirmations" : n,   (numeric) The number of confirmations, or -1 if the block is not on the main chain
@@ -421,8 +462,10 @@ Result (for verbosity = 1):
   "previousblockhash" : "hash",  (string) The hash of the previous block
   "nextblockhash" : "hash"       (string) The hash of the next block
 }
+```
 
-Result (for verbosity = 2):
+Result (for verbosity = 2):<br/>
+```
 {
   ...,                     Same output as verbosity = 1.
   "tx" : [               (array of Objects) The transactions in the format of the getrawtransaction RPC. Different from verbosity = 1 "tx" result.
@@ -430,23 +473,176 @@ Result (for verbosity = 2):
   ],
   ,...                     Same output as verbosity = 1.
 }
-
-Examples:
-> commercium-cli getblock "00000000febc373a1da2bd9f887b105ad79ddc26ac26c2b28652d64e5207c5b5"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblock", "params": ["00000000febc373a1da2bd9f887b105ad79ddc26ac26c2b28652d64e5207c5b5"] }' -H 'content-type: text/plain;' http://127.0.0.1:2029/
-> commercium-cli getblock 12800
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblock", "params": [12800] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+Get by hash:<br.>
+$ `./commercium-cli getblock "00000054594a835f07306cddde1164899600b243c7e02e90c82fa3bdf9600fe0"` 0
+```
+04000000a64201704d3bab42ee9daf551db17d35fad09bd3c279f06895ada04ddd000000171b876bd814256d3756dd61b1b2abc7a5ea1b8f5239ff6855bdf7c3f9eefe58fbe7c3ca05cd4e69917c7430f1f6072a3690674dc7cc6990a8889d5ec75db01ee355dd5f8b4b011e8100017ec4132600000000000000000000000000000000000000000000000000fd400500f56b19cfd4dcfed1ab614f11720d7753205b59f806ea6efd0451aacaddfea91da2d92c3e88b716564e0477c3e2bd204951ce2de737196dc481da367505bb15664ca6433b0523dc44c1f57ab7cc2d5a7850edff02bf0b70b4cbed8d6e2ee2537b9d1adcc6ab56da8949c6b4f42dad0fdfae4dd87b20ed23b26f24f96c5c18ef36e12594cc8736703378d0f6bd42ebc93c07e33621d2ddd156caeff503a4e8bc69896d61226f1b1a0370d1c34805206a3802805d2364398cc08118b2f503fef1d016840fb73835222aa1b8bf6959840e6e4c05710dfafcd44b1d24c99186ce618d59785737bdda9a404ee1f2674db7c6784a624065a6dae49018be8e07be038a794b12708b00c8ce224ca3e6b59098945d36b14a61019b5e45ae391622b9b583ea22567df0b10e2ebd2d4b869cfe79c9d4206b6e1e82caa87a732c33c383c1639a3f416ba2c372309c1c695378b06f6f033aeeacba9587f9025a64699174c79d7eaf37bcdb0bae1fc47393baa3f11bb307871be7194ddebb571c0651ee2aba183ad7795ac48fa4b5cb2df800d90cfd2b5d1610f12b2b357f8b242a4bfb1b522bbe5ee5ec279ca13de709f33f1342863b3d584a8677de7cc81767414b908c30d2fdcc8907f94a44e4a737bf7d1562485d8cada25821e2ce25648d6bb91bdf6a1d3e03944cc2656f6edaa6099170573f2874d032545b92f443050f54faaf6b2fa9bb0230a528ce78322c71d9bd69540aadc832ae67cda5dc967ff1d4ec034c64df19ac0af13d5bf817d527c0aee8a758e0246f6ab9bdd6023438dbc0d96fc53f82a013b8dcf33f3209f0db09eb08435ebe56fe7d05fef090a6d263f4b52820763397199c6386efe88d53632005553d309e9957604db5c71140eb6d6a9cd3e1f490a123635ee1cdda743ce6ee19532bb7b650b8e8fbf2c68201d6d1b60f0277868b01a6e36a804537a748d47628b5d7c579bf6c9c94441ce604b0c609d187ed2e26ed774ef425f93e7768360cf48626f04c36ed65f86138ed2d2da480a9da159b25360fd1d8d41f91671133908b1ff10165766c34c9054896c4d5515131ba0f213e536f7dd744811accdc10c156d0eec6c7e8cf2ba4061ccb86e6af8e595d9f1dde03e6621dd3d51459636525ced63dd1b7bb841941d11aff48ea07dfbad6156f9458adb1920d37eb750a334a762395338d4f7444efc15a2d16a1acd87d860e631889ecec25a5d7192626a9648689d57d374ac90ab655724e4a08ae7c27e79b3eca754a333ad2f4e8202483b59a1d79753c9723efe3b23b89328ab87b830b4069db684551dd5bdaf187e6e3262ef94db8b3f31112ce278d9dec8109df311ab424a61dee7611f05d40e256586366f4cb9665969fd7583e29dff45cd7097dd065c85ca6e945a593aa1173f8458b46a99f568f09ddd89511c913939a010193772d79e0b346060ab04bc58735973b7271f208c58bb9cab1ed76906d539d0f424b32ed64b829ca3f027e21fdb7e4a6a6ea67a422d3b932629c42c16fd1f30f4ab03819fd88b768400f974464f185c328783993cda0b1f7b52a66f8ad1612a1ad6da2972ceb49cb55550140ff6f4a5ddee539112e0b4b2ad0a651814268a01e4e6e029f78f8105d13b821992f53343cfbcf52366815a4b8da095eb6a00b2578e741587741a1105123b370fee4faeadb6c781aeba60f02480f01fb5c46398ac088d614edb268f91af6e617e40f4d5deaf5b339d85bd0fee3fddadd433228c5d513298f31912194410e75bd313b5bd705021a67baee17fca293f748421ee16d182a34c234cbef3d2b4fbd3fa0aff1587c7458b5df1e595cf99dafce46f8fc208b6eae37adde652da2cf343172827f1b306dbd07e7bbec9e81b9c2a8b63d47bb4341835cd3d7010400008085202f89010000000000000000000000000000000000000000000000000000000000000000ffffffff1b03ad4b0f04e355dd5f0800000000000000007a706f6f6c2e636100ffffffff030095ba0a000000001976a914ae407c3414ff79f9fc01f8614269af46badac78d88ac000000000000000017a91400000000000000000000000000000000000000008700ef1c0d000000001976a9142d8c8aed2d832e0cf06e6c08dc95080ebc8bec9588ac00000000000000000000000000000000000000
+```
+
+$ `./commercium-cli getblock "00000054594a835f07306cddde1164899600b243c7e02e90c82fa3bdf9600fe0"` 1
+```
+{
+  "hash": "00000054594a835f07306cddde1164899600b243c7e02e90c82fa3bdf9600fe0",
+  "confirmations": 7,
+  "size": 1685,
+  "height": 1002413,
+  "version": 4,
+  "merkleroot": "58feeef9c3f7bd5568ff39528f1beaa5c7abb2b161dd56376d2514d86b871b17",
+  "finalsaplingroot": "1eb05dc75e9d88a89069ccc74d6790362a07f6f130747c91694ecd05cac3e7fb",
+  "tx": [
+    "58feeef9c3f7bd5568ff39528f1beaa5c7abb2b161dd56376d2514d86b871b17"
+  ],
+  "time": 1608340963,
+  "nonce": "000000000000000000000000000000000000000000000000002613c47e010081",
+  "solution": "00f56b19cfd4dcfed1ab614f11720d7753205b59f806ea6efd0451aacaddfea91da2d92c3e88b716564e0477c3e2bd204951ce2de737196dc481da367505bb15664ca6433b0523dc44c1f57ab7cc2d5a7850edff02bf0b70b4cbed8d6e2ee2537b9d1adcc6ab56da8949c6b4f42dad0fdfae4dd87b20ed23b26f24f96c5c18ef36e12594cc8736703378d0f6bd42ebc93c07e33621d2ddd156caeff503a4e8bc69896d61226f1b1a0370d1c34805206a3802805d2364398cc08118b2f503fef1d016840fb73835222aa1b8bf6959840e6e4c05710dfafcd44b1d24c99186ce618d59785737bdda9a404ee1f2674db7c6784a624065a6dae49018be8e07be038a794b12708b00c8ce224ca3e6b59098945d36b14a61019b5e45ae391622b9b583ea22567df0b10e2ebd2d4b869cfe79c9d4206b6e1e82caa87a732c33c383c1639a3f416ba2c372309c1c695378b06f6f033aeeacba9587f9025a64699174c79d7eaf37bcdb0bae1fc47393baa3f11bb307871be7194ddebb571c0651ee2aba183ad7795ac48fa4b5cb2df800d90cfd2b5d1610f12b2b357f8b242a4bfb1b522bbe5ee5ec279ca13de709f33f1342863b3d584a8677de7cc81767414b908c30d2fdcc8907f94a44e4a737bf7d1562485d8cada25821e2ce25648d6bb91bdf6a1d3e03944cc2656f6edaa6099170573f2874d032545b92f443050f54faaf6b2fa9bb0230a528ce78322c71d9bd69540aadc832ae67cda5dc967ff1d4ec034c64df19ac0af13d5bf817d527c0aee8a758e0246f6ab9bdd6023438dbc0d96fc53f82a013b8dcf33f3209f0db09eb08435ebe56fe7d05fef090a6d263f4b52820763397199c6386efe88d53632005553d309e9957604db5c71140eb6d6a9cd3e1f490a123635ee1cdda743ce6ee19532bb7b650b8e8fbf2c68201d6d1b60f0277868b01a6e36a804537a748d47628b5d7c579bf6c9c94441ce604b0c609d187ed2e26ed774ef425f93e7768360cf48626f04c36ed65f86138ed2d2da480a9da159b25360fd1d8d41f91671133908b1ff10165766c34c9054896c4d5515131ba0f213e536f7dd744811accdc10c156d0eec6c7e8cf2ba4061ccb86e6af8e595d9f1dde03e6621dd3d51459636525ced63dd1b7bb841941d11aff48ea07dfbad6156f9458adb1920d37eb750a334a762395338d4f7444efc15a2d16a1acd87d860e631889ecec25a5d7192626a9648689d57d374ac90ab655724e4a08ae7c27e79b3eca754a333ad2f4e8202483b59a1d79753c9723efe3b23b89328ab87b830b4069db684551dd5bdaf187e6e3262ef94db8b3f31112ce278d9dec8109df311ab424a61dee7611f05d40e256586366f4cb9665969fd7583e29dff45cd7097dd065c85ca6e945a593aa1173f8458b46a99f568f09ddd89511c913939a010193772d79e0b346060ab04bc58735973b7271f208c58bb9cab1ed76906d539d0f424b32ed64b829ca3f027e21fdb7e4a6a6ea67a422d3b932629c42c16fd1f30f4ab03819fd88b768400f974464f185c328783993cda0b1f7b52a66f8ad1612a1ad6da2972ceb49cb55550140ff6f4a5ddee539112e0b4b2ad0a651814268a01e4e6e029f78f8105d13b821992f53343cfbcf52366815a4b8da095eb6a00b2578e741587741a1105123b370fee4faeadb6c781aeba60f02480f01fb5c46398ac088d614edb268f91af6e617e40f4d5deaf5b339d85bd0fee3fddadd433228c5d513298f31912194410e75bd313b5bd705021a67baee17fca293f748421ee16d182a34c234cbef3d2b4fbd3fa0aff1587c7458b5df1e595cf99dafce46f8fc208b6eae37adde652da2cf343172827f1b306dbd07e7bbec9e81b9c2a8b63d47bb4341835cd3d7",
+  "bits": "1e014b8b",
+  "difficulty": 1581.354603829161,
+  "chainwork": "000000000000000000000000000000000000000000000000000016f0a8559a54",
+  "anchor": "eee7888ead60ec0028380d48d8c5e58a552d8050b153dd18c83bd063095502aa",
+  "valuePools": [
+    {
+      "id": "sprout",
+      "monitored": true,
+      "chainValue": 4870.90273817,
+      "chainValueZat": 487090273817,
+      "valueDelta": 0.00000000,
+      "valueDeltaZat": 0
+    },
+    {
+      "id": "sapling",
+      "monitored": true,
+      "chainValue": 673953.44242250,
+      "chainValueZat": 67395344242250,
+      "valueDelta": 0.00000000,
+      "valueDeltaZat": 0
+    }
+  ],
+  "previousblockhash": "000000dd4da0ad9568f079c2d39bd0fa357db11d55af9dee42ab3b4d700142a6",
+  "nextblockhash": "0000001ac1b31acf28074d93700a00e50ed6479e17908e57dfd35d1a6d0d17d3"
+}
+```
+$ `./commercium-cli getblock "00000054594a835f07306cddde1164899600b243c7e02e90c82fa3bdf9600fe0"` 1
+```
+{
+  "hash": "00000054594a835f07306cddde1164899600b243c7e02e90c82fa3bdf9600fe0",
+  "confirmations": 10,
+  "size": 1685,
+  "height": 1002413,
+  "version": 4,
+  "merkleroot": "58feeef9c3f7bd5568ff39528f1beaa5c7abb2b161dd56376d2514d86b871b17",
+  "finalsaplingroot": "1eb05dc75e9d88a89069ccc74d6790362a07f6f130747c91694ecd05cac3e7fb",
+  "tx": [
+    {
+      "txid": "58feeef9c3f7bd5568ff39528f1beaa5c7abb2b161dd56376d2514d86b871b17",
+      "size": 197,
+      "version": 4,
+      "locktime": 0,
+      "vin": [
+        {
+          "coinbase": "03ad4b0f04e355dd5f0800000000000000007a706f6f6c2e636100",
+          "sequence": 4294967295
+        }
+      ],
+      "vout": [
+        {
+          "value": 1.80000000,
+          "valueZat": 180000000,
+          "n": 0,
+          "scriptPubKey": {
+            "asm": "OP_DUP OP_HASH160 ae407c3414ff79f9fc01f8614269af46badac78d OP_EQUALVERIFY OP_CHECKSIG",
+            "hex": "76a914ae407c3414ff79f9fc01f8614269af46badac78d88ac",
+            "reqSigs": 1,
+            "type": "pubkeyhash",
+            "addresses": [
+              "CYMFPvmhcLYNvvvNxEMPVNrmqTTATocvKp"
+            ]
+          }
+        },
+        {
+          "value": 0.00000000,
+          "valueZat": 0,
+          "n": 1,
+          "scriptPubKey": {
+            "asm": "OP_HASH160 0000000000000000000000000000000000000000 OP_EQUAL",
+            "hex": "a914000000000000000000000000000000000000000087",
+            "reqSigs": 1,
+            "type": "scripthash",
+            "addresses": [
+              "MXEmDYChDCdgi77RFPzFjPt86j97MwEZsu"
+            ]
+          }
+        },
+        {
+          "value": 2.20000000,
+          "valueZat": 220000000,
+          "n": 2,
+          "scriptPubKey": {
+            "asm": "OP_DUP OP_HASH160 2d8c8aed2d832e0cf06e6c08dc95080ebc8bec95 OP_EQUALVERIFY OP_CHECKSIG",
+            "hex": "76a9142d8c8aed2d832e0cf06e6c08dc95080ebc8bec9588ac",
+            "reqSigs": 1,
+            "type": "pubkeyhash",
+            "addresses": [
+              "CLcjLkUQ7WkEUnNWRW8r3gcsSm8GDLKcZF"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "time": 1608340963,
+  "nonce": "000000000000000000000000000000000000000000000000002613c47e010081",
+  "solution": "00f56b19cfd4dcfed1ab614f11720d7753205b59f806ea6efd0451aacaddfea91da2d92c3e88b716564e0477c3e2bd204951ce2de737196dc481da367505bb15664ca6433b0523dc44c1f57ab7cc2d5a7850edff02bf0b70b4cbed8d6e2ee2537b9d1adcc6ab56da8949c6b4f42dad0fdfae4dd87b20ed23b26f24f96c5c18ef36e12594cc8736703378d0f6bd42ebc93c07e33621d2ddd156caeff503a4e8bc69896d61226f1b1a0370d1c34805206a3802805d2364398cc08118b2f503fef1d016840fb73835222aa1b8bf6959840e6e4c05710dfafcd44b1d24c99186ce618d59785737bdda9a404ee1f2674db7c6784a624065a6dae49018be8e07be038a794b12708b00c8ce224ca3e6b59098945d36b14a61019b5e45ae391622b9b583ea22567df0b10e2ebd2d4b869cfe79c9d4206b6e1e82caa87a732c33c383c1639a3f416ba2c372309c1c695378b06f6f033aeeacba9587f9025a64699174c79d7eaf37bcdb0bae1fc47393baa3f11bb307871be7194ddebb571c0651ee2aba183ad7795ac48fa4b5cb2df800d90cfd2b5d1610f12b2b357f8b242a4bfb1b522bbe5ee5ec279ca13de709f33f1342863b3d584a8677de7cc81767414b908c30d2fdcc8907f94a44e4a737bf7d1562485d8cada25821e2ce25648d6bb91bdf6a1d3e03944cc2656f6edaa6099170573f2874d032545b92f443050f54faaf6b2fa9bb0230a528ce78322c71d9bd69540aadc832ae67cda5dc967ff1d4ec034c64df19ac0af13d5bf817d527c0aee8a758e0246f6ab9bdd6023438dbc0d96fc53f82a013b8dcf33f3209f0db09eb08435ebe56fe7d05fef090a6d263f4b52820763397199c6386efe88d53632005553d309e9957604db5c71140eb6d6a9cd3e1f490a123635ee1cdda743ce6ee19532bb7b650b8e8fbf2c68201d6d1b60f0277868b01a6e36a804537a748d47628b5d7c579bf6c9c94441ce604b0c609d187ed2e26ed774ef425f93e7768360cf48626f04c36ed65f86138ed2d2da480a9da159b25360fd1d8d41f91671133908b1ff10165766c34c9054896c4d5515131ba0f213e536f7dd744811accdc10c156d0eec6c7e8cf2ba4061ccb86e6af8e595d9f1dde03e6621dd3d51459636525ced63dd1b7bb841941d11aff48ea07dfbad6156f9458adb1920d37eb750a334a762395338d4f7444efc15a2d16a1acd87d860e631889ecec25a5d7192626a9648689d57d374ac90ab655724e4a08ae7c27e79b3eca754a333ad2f4e8202483b59a1d79753c9723efe3b23b89328ab87b830b4069db684551dd5bdaf187e6e3262ef94db8b3f31112ce278d9dec8109df311ab424a61dee7611f05d40e256586366f4cb9665969fd7583e29dff45cd7097dd065c85ca6e945a593aa1173f8458b46a99f568f09ddd89511c913939a010193772d79e0b346060ab04bc58735973b7271f208c58bb9cab1ed76906d539d0f424b32ed64b829ca3f027e21fdb7e4a6a6ea67a422d3b932629c42c16fd1f30f4ab03819fd88b768400f974464f185c328783993cda0b1f7b52a66f8ad1612a1ad6da2972ceb49cb55550140ff6f4a5ddee539112e0b4b2ad0a651814268a01e4e6e029f78f8105d13b821992f53343cfbcf52366815a4b8da095eb6a00b2578e741587741a1105123b370fee4faeadb6c781aeba60f02480f01fb5c46398ac088d614edb268f91af6e617e40f4d5deaf5b339d85bd0fee3fddadd433228c5d513298f31912194410e75bd313b5bd705021a67baee17fca293f748421ee16d182a34c234cbef3d2b4fbd3fa0aff1587c7458b5df1e595cf99dafce46f8fc208b6eae37adde652da2cf343172827f1b306dbd07e7bbec9e81b9c2a8b63d47bb4341835cd3d7",
+  "bits": "1e014b8b",
+  "difficulty": 1581.354603829161,
+  "chainwork": "000000000000000000000000000000000000000000000000000016f0a8559a54",
+  "anchor": "eee7888ead60ec0028380d48d8c5e58a552d8050b153dd18c83bd063095502aa",
+  "valuePools": [
+    {
+      "id": "sprout",
+      "monitored": true,
+      "chainValue": 4870.90273817,
+      "chainValueZat": 487090273817,
+      "valueDelta": 0.00000000,
+      "valueDeltaZat": 0
+    },
+    {
+      "id": "sapling",
+      "monitored": true,
+      "chainValue": 673953.44242250,
+      "chainValueZat": 67395344242250,
+      "valueDelta": 0.00000000,
+      "valueDeltaZat": 0
+    }
+  ],
+  "previousblockhash": "000000dd4da0ad9568f079c2d39bd0fa357db11d55af9dee42ab3b4d700142a6",
+  "nextblockhash": "0000001ac1b31acf28074d93700a00e50ed6479e17908e57dfd35d1a6d0d17d3"
+}
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblock", "params": ["00000054594a835f07306cddde1164899600b243c7e02e90c82fa3bdf9600fe0"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
+Get by hash:<br.>
+$ `./commercium-cli getblock 12800`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblock", "params": [12800] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 ### getblockchaininfo
-```
-getblockchaininfo
-Returns an object containing various state info regarding block chain processing.
+
+**Usage:** getblockchaininfo
+
+**Short Description:** Returns an object containing various state info regarding block chain processing.
 
 Note that when the chain tip is at the last block before a network upgrade activation,
 consensus.chaintip != consensus.nextblock.
 
-Result:
+**Arguments:**<br/>
+
+**Result:**<br/>
+```
 {
   "chain": "xxxx",        (string) current network name as defined in BIP70 (main, test, regtest)
   "blocks": xxxxxx,         (numeric) the current number of blocks processed in the server
@@ -482,58 +678,164 @@ Result:
      "nextblock": "xxxxxxxx"   (string) branch ID that the next block will be validated under
   }
 }
-
-Examples:
-> commercium-cli getblockchaininfo
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockchaininfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+
+$ `./commercium-cli getblockchaininfo`
+```
+{
+  "chain": "main",
+  "blocks": 1002423,
+  "headers": 1002423,
+  "bestblockhash": "0000013d3f552123f1dd29b8ad6d132d7b18bfa5fe0205bf33a198000d169f9d",
+  "difficulty": 1512.002883922134,
+  "verificationprogress": 0.9999994180633357,
+  "chainwork": "000000000000000000000000000000000000000000000000000016f0afebf621",
+  "pruned": false,
+  "commitments": 18980,
+  "valuePools": [
+    {
+      "id": "sprout",
+      "monitored": true,
+      "chainValue": 4870.90273817,
+      "chainValueZat": 487090273817
+    },
+    {
+      "id": "sapling",
+      "monitored": true,
+      "chainValue": 673949.04222250,
+      "chainValueZat": 67394904222250
+    }
+  ],
+  "softforks": [
+    {
+      "id": "bip34",
+      "version": 2,
+      "enforce": {
+        "status": true,
+        "found": 4000,
+        "required": 750,
+        "window": 4000
+      },
+      "reject": {
+        "status": true,
+        "found": 4000,
+        "required": 950,
+        "window": 4000
+      }
+    },
+    {
+      "id": "bip66",
+      "version": 3,
+      "enforce": {
+        "status": true,
+        "found": 4000,
+        "required": 750,
+        "window": 4000
+      },
+      "reject": {
+        "status": true,
+        "found": 4000,
+        "required": 950,
+        "window": 4000
+      }
+    },
+    {
+      "id": "bip65",
+      "version": 4,
+      "enforce": {
+        "status": true,
+        "found": 4000,
+        "required": 750,
+        "window": 4000
+      },
+      "reject": {
+        "status": true,
+        "found": 4000,
+        "required": 950,
+        "window": 4000
+      }
+    }
+  ],
+  "upgrades": {
+    "5ba81b19": {
+      "name": "Overwinter",
+      "activationheight": 100,
+      "status": "active",
+      "info": "See https://z.cash/upgrade/overwinter.html for details."
+    },
+    "76b809bb": {
+      "name": "Sapling",
+      "activationheight": 100,
+      "status": "active",
+      "info": "See https://z.cash/upgrade/sapling.html for details."
+    }
+  },
+  "consensus": {
+    "chaintip": "76b809bb",
+    "nextblock": "76b809bb"
+  }
+}
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockchaininfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getblockcount
-```
-getblockcount
 
-Returns the number of blocks in the best valid block chain.
+**Usage:** getblockcount
 
-Result:
+**Short Description:** Returns the number of blocks in the best valid block chain.
+
+**Result:**<br/>
 n    (numeric) The current block count
 
-Examples:
-> commercium-cli getblockcount
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockcount", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+**Examples:**<br/>
+
+$ `./commercium-cli getblockcount`
 ```
+1002429
+```
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockcount", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 ### getblockhash
-```
-getblockhash index
 
-Returns hash of block in best-block-chain at index provided.
+**Usage:** getblockhash index
 
-Arguments:
+**Short Description:** Returns hash of block in best-block-chain at index provided.
+
+**Arguments:**<br/>
 1. index         (numeric, required) The block index
 
-Result:
+**Result:**<br/>
 "hash"         (string) The block hash
 
-Examples:
-> commercium-cli getblockhash 1000
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockhash", "params": [1000] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+**Examples:**<br/>
+$ `./commercium-cli getblockhash 1000`
 ```
+000003b79899bd064bc70917c3ee56aca23f256aaf3f087a2cc6074dee04eb60
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockhash", "params": [1000] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getblockheader
 
-```
-returns either serialized, hex-encoded data or object with the information for blockheader
-
 Usage: getblockheader "hash" ( verbose )
 
-If verbose is false, returns a string that is serialized, hex-encoded data for blockheader 'hash'.
-If verbose is true, returns an Object with information about blockheader <hash>.
+**Short Description:** Returns either serialized, hex-encoded data or object with the information for blockheader
 
-Arguments:
+**Arguments:**<br/>
 1. "hash"          (string, required) The block hash
 2. verbose           (boolean, optional, default=true) true for a json object, false for the hex encoded data
 
+If verbose is false, returns a string that is serialized, hex-encoded data for blockheader 'hash'.<br/>
+If verbose is true, returns an Object with information about blockheader <hash>.
+
+
+**Result:**<br/>
 Result (for verbose = true):
+```
 {
   "hash" : "hash",     (string) the block hash (same as provided)
   "confirmations" : n,   (numeric) The number of confirmations, or -1 if the block is not on the main chain
@@ -548,22 +850,50 @@ Result (for verbose = true):
   "previousblockhash" : "hash",  (string) The hash of the previous block
   "nextblockhash" : "hash"       (string) The hash of the next block
 }
+```
 
 Result (for verbose=false):
 "data"             (string) A string that is serialized, hex-encoded data for block 'hash'.
 
-Examples:
-> commercium-cli getblockheader "00000124818621bb2edf9e4dbf44faf133d7118053af337c72c2db9a5e5eeeca"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockheader", "params": ["00000124818621bb2edf9e4dbf44faf133d7118053af337c72c2db9a5e5eeeca"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+**Examples:**<br/>
+$ `./commercium-cli getblockheader "000003b79899bd064bc70917c3ee56aca23f256aaf3f087a2cc6074dee04eb60" false`
 ```
+0400000010c4787bcaf4dd9a82d6c9b18b3a44edc6f5d79ee64d1c2f696eb805c70f00007d845f77fded71ce81150ccf5480f59369d1ef6c80dfe72831ef455988f0d0a6d2cf1c77296d109aef97ba17386fa13c1baee2c42d4f42c257ca49c4d661bd20c8e1395c0683191e10000000000000008000003c0000000000000300000000000000000000000000fd4005002890eb47ef08d1824988808544ec5630a45aedb90743ccee7a983873258fbb5c9ffa81df4a8ffeaba8186c754015349501ee27449434cf47628d8a7725e12307d9a767908f75fd5da25a999f9f42d0f3db2c3506bfe79cf3209b7d20e126c94ee26899d3efbd459a1928bc9d02cb28f0785f85f356bff09267a4f6309d0a760b620d02b9284ab3c0c8ceedd86b46645e1f1d3ada45491d124fc6dcd086caca72f4b1ec7d332b44016d9e8358298e936c5aa193b231fff644601894f316af1b484ad777f1582df2779453e743962f7da11a0e87c59c2f34cd0ff818c3e02ea4ec91012053fe802dcfb200552adfcb72d654d97ab79fc1829117340a08e2ce2491d7868352d077013469d0ca7dca9ea2004502b7bcddd78694f45b25c157526335db8b71036e2e67a636bc37f06ff6e567020647d6ea6746b3627e4c35533319b8118fcea495df35551e11b046192a7d012a794f958edfed0e2901169c21334da4d83cc5d81d2651da8995de2f295583dc27b3d41586dd96994a0ec2ea6c9eb0695587bfc3094c186c7b05f839ecc422bd2bb8559dd67deea364352bc776425df455bf1202d275af38920d513ab260bf4163a7d0f526a8365e0ca4afd3d6ac7853c1cd71b5ebe23afab89e78eebb04f1f477e90a3ff9dc5d8646f6bf9165978a6e111e1aa42b438ad851a9fa414292dddff5b24653930ef5013baa687d080f0f5fc65267cb96c72669e4f99bfd25e5ef72b6a9c63bd2acb4397c2b7425c1c458d64a04cb5362d3c2e3bd5f63ab723261945fa82e9f752827600260c6a511f769b667735ae99e0e76fcf7c3b4029b8e5ab6092fcf65a901fb2d97f33d0f81fbbef01887f917fd8c3eba9577330880bc5d0eb11ad5c73b04ca25c746f6dafdea9d408598e9fbc6099e7fe422455ada9eaaa293676cd174568ad3290e3bfddaa962008d21147b58ebe13ee714ef6d5c2d9201b939830411606a470b106acb55b7f5fdc3f9c07dbe789a070b0c619a2a05b27e5ffb9b57f96df93c1704085ddf9e0f2aee7c029482a925d7c3e330f3215660cc331f3206d3bd63a99faa6331fcd1a2e2a484f4e407fd46bb15503d4e5d5cc2e3c5a59245bb79d6f558f3739c172a789b58f18efa23f3cbf4c091757d95873b306eca5a8fcc701ce3bf65af905779b5c49a32b0345a0f650104ebc8292475979505e3170c39a67f26a21d89761763ff6025895782567e22fe70b66a14ed4f7007cf081af98ede5b3a41e0dff354677cb769d3b35aa7300981cdc66383f843137181a40fbd68bd57deac432f048719d860cd9ebeb05e51a3b859f2808b9692811d121486886656ecebbf15e6ab0235d5b23b5938a43c1a2362712cfc256be64ee2b13cdd1156ee2319ee881ffb653d19d4ce7ef706b7552d444d263321790aea01908225da262da19c3d018a5d0d82b160006bef5d2a025743a48b2a8f34a5531e55c75da14ebad15b7f1633ef668352b8aefefaa461daeaf5168667f928b11a374746e7ad7733b76832b1f1c3a122ab635b5dd411f93e3136a13a792baaf28fb6652d5e1ae63883591fffdd8831530e27570414d2faf300559fc53db2622117d921ce0c94dba3b222539934b001f9401eb35832072519239e7921fdf5e6be33d8e3e29872fafa88024f4afd4d9955e56a1462f094dbc9612c281b5d4f32f83c42ac198331bd46452e544901e5c6de327d3e054dca4dafa4e41ff6ca88dd4edcdf4efa019a6c780ece10e3a9d4058f9572b64b69ce56a3a1455ee2b0154065647c855923a6143392e39d15faea6bbdfbd74ae1657d156df92f842fb4de832f99d977956d767d1b1d961fc3559938c09bd32d1b514c71f7cb99560140965d1340e6699dd4810422fd7eafda427bbc7204
+```
+
+$ `./commercium-cli getblockheader "000003b79899bd064bc70917c3ee56aca23f256aaf3f087a2cc6074dee04eb60"`
+```
+{
+  "hash": "000003b79899bd064bc70917c3ee56aca23f256aaf3f087a2cc6074dee04eb60",
+  "confirmations": 1001437,
+  "height": 1000,
+  "version": 4,
+  "merkleroot": "a6d0f0885945ef3128e7df806cefd16993f58054cf0c1581ce71edfd775f847d",
+  "finalsaplingroot": "20bd61d6c449ca57c2424f2dc4e2ae1b3ca16f3817ba97ef9a106d29771ccfd2",
+  "time": 1547297224,
+  "nonce": "00000000000000000000000000030000000000003c0000800000000000000010",
+  "solution": "002890eb47ef08d1824988808544ec5630a45aedb90743ccee7a983873258fbb5c9ffa81df4a8ffeaba8186c754015349501ee27449434cf47628d8a7725e12307d9a767908f75fd5da25a999f9f42d0f3db2c3506bfe79cf3209b7d20e126c94ee26899d3efbd459a1928bc9d02cb28f0785f85f356bff09267a4f6309d0a760b620d02b9284ab3c0c8ceedd86b46645e1f1d3ada45491d124fc6dcd086caca72f4b1ec7d332b44016d9e8358298e936c5aa193b231fff644601894f316af1b484ad777f1582df2779453e743962f7da11a0e87c59c2f34cd0ff818c3e02ea4ec91012053fe802dcfb200552adfcb72d654d97ab79fc1829117340a08e2ce2491d7868352d077013469d0ca7dca9ea2004502b7bcddd78694f45b25c157526335db8b71036e2e67a636bc37f06ff6e567020647d6ea6746b3627e4c35533319b8118fcea495df35551e11b046192a7d012a794f958edfed0e2901169c21334da4d83cc5d81d2651da8995de2f295583dc27b3d41586dd96994a0ec2ea6c9eb0695587bfc3094c186c7b05f839ecc422bd2bb8559dd67deea364352bc776425df455bf1202d275af38920d513ab260bf4163a7d0f526a8365e0ca4afd3d6ac7853c1cd71b5ebe23afab89e78eebb04f1f477e90a3ff9dc5d8646f6bf9165978a6e111e1aa42b438ad851a9fa414292dddff5b24653930ef5013baa687d080f0f5fc65267cb96c72669e4f99bfd25e5ef72b6a9c63bd2acb4397c2b7425c1c458d64a04cb5362d3c2e3bd5f63ab723261945fa82e9f752827600260c6a511f769b667735ae99e0e76fcf7c3b4029b8e5ab6092fcf65a901fb2d97f33d0f81fbbef01887f917fd8c3eba9577330880bc5d0eb11ad5c73b04ca25c746f6dafdea9d408598e9fbc6099e7fe422455ada9eaaa293676cd174568ad3290e3bfddaa962008d21147b58ebe13ee714ef6d5c2d9201b939830411606a470b106acb55b7f5fdc3f9c07dbe789a070b0c619a2a05b27e5ffb9b57f96df93c1704085ddf9e0f2aee7c029482a925d7c3e330f3215660cc331f3206d3bd63a99faa6331fcd1a2e2a484f4e407fd46bb15503d4e5d5cc2e3c5a59245bb79d6f558f3739c172a789b58f18efa23f3cbf4c091757d95873b306eca5a8fcc701ce3bf65af905779b5c49a32b0345a0f650104ebc8292475979505e3170c39a67f26a21d89761763ff6025895782567e22fe70b66a14ed4f7007cf081af98ede5b3a41e0dff354677cb769d3b35aa7300981cdc66383f843137181a40fbd68bd57deac432f048719d860cd9ebeb05e51a3b859f2808b9692811d121486886656ecebbf15e6ab0235d5b23b5938a43c1a2362712cfc256be64ee2b13cdd1156ee2319ee881ffb653d19d4ce7ef706b7552d444d263321790aea01908225da262da19c3d018a5d0d82b160006bef5d2a025743a48b2a8f34a5531e55c75da14ebad15b7f1633ef668352b8aefefaa461daeaf5168667f928b11a374746e7ad7733b76832b1f1c3a122ab635b5dd411f93e3136a13a792baaf28fb6652d5e1ae63883591fffdd8831530e27570414d2faf300559fc53db2622117d921ce0c94dba3b222539934b001f9401eb35832072519239e7921fdf5e6be33d8e3e29872fafa88024f4afd4d9955e56a1462f094dbc9612c281b5d4f32f83c42ac198331bd46452e544901e5c6de327d3e054dca4dafa4e41ff6ca88dd4edcdf4efa019a6c780ece10e3a9d4058f9572b64b69ce56a3a1455ee2b0154065647c855923a6143392e39d15faea6bbdfbd74ae1657d156df92f842fb4de832f99d977956d767d1b1d961fc3559938c09bd32d1b514c71f7cb99560140965d1340e6699dd4810422fd7eafda427bbc7204",
+  "bits": "1e198306",
+  "difficulty": 80.27639236289298,
+  "chainwork": "000000000000000000000000000000000000000000000000000000002425bf9c",
+  "previousblockhash": "00000fc705b86e692f1c4de69ed7f5c6ed443a8bb1c9d6829addf4ca7b78c410",
+  "nextblockhash": "00000d70b47e71797839cb2691deac2fd845fae8f0c5ec319a73d7a2c9323027"
+}
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockheader", "params": ["00000124818621bb2edf9e4dbf44faf133d7118053af337c72c2db9a5e5eeeca"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 ------------------------------------------------------------------------------------------
 
 ### getchaintips
 
-```
+**Usage:** getchaintips
+
+**Short Description:** 
 Return information about all known tips in the block tree, including the main chain as well as orphaned branches.
 
-Result:
+**Result:**<br/>
+```
 [
   {
     "height": xxxx,         (numeric) height of the chain tip
@@ -578,6 +908,8 @@ Result:
     "status": "xxxx"        (string) status of the chain (active, valid-fork, valid-headers, headers-only, invalid)
   }
 ]
+```
+
 Possible values for status:
 1.  "invalid"               This branch contains at least one invalid block
 2.  "headers-only"          Not all blocks for this branch are available, but the headers are valid
@@ -585,67 +917,92 @@ Possible values for status:
 4.  "valid-fork"            This branch is not part of the active chain, but is fully validated
 5.  "active"                This is the tip of the active main chain, which is certainly valid
 
-Examples:
-> commercium-cli getchaintips
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getchaintips", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
+**Examples:**<br/>
+The output is long, so pruned the data:<br/>
+$ `./commercium-cli getchaintips`
 ```
+[
+  {
+    "height": 1002439,
+    "hash": "00000028db2d935feae376ba6a9da70c33510c634f89c6fff4753d664dfaf9d4",
+    "branchlen": 0,
+    "status": "active"
+  },
+  {
+    "height": 1002370,
+    "hash": "000000b804855cc147ab9f4e2aaadf36e1bfa62a7be3defa33fa1a3dc75b6044",
+    "branchlen": 1,
+    "status": "valid-fork"
+  },
+  ...
+]
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getchaintips", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getdifficulty
-```
-getdifficulty
 
-Returns the proof-of-work difficulty as a multiple of the minimum difficulty.
+**Usage:** getdifficulty
 
-Result:
+**Short Description:** Returns the proof-of-work difficulty as a multiple of the minimum difficulty.
+
+**Result:**<br/>
 n.nnn       (numeric) the proof-of-work difficulty as a multiple of the minimum difficulty.
 
-Examples:
-$ ./commercium-cli getdifficulty
+**Examples:**<br/>
+
+$ `./commercium-cli getdifficulty`
 2056.499992338926
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getdifficulty", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getdifficulty", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getmempoolinfo
+
+**Usage:** getmempoolinfo
+
+**Short Description:** Returns details on the active state of the TX memory pool.
+
+**Result:**<br/>
 ```
-getmempoolinfo
-
-Returns details on the active state of the TX memory pool.
-
-Result:
 {
   "size": xxxxx                (numeric) Current tx count
   "bytes": xxxxx               (numeric) Sum of all tx sizes
   "usage": xxxxx               (numeric) Total memory usage for the mempool
 }
+```
 
-Examples:
-$ ./commercium-cli getmempoolinfo
+**Examples:**<br/>
+$ `./commercium-cli getmempoolinfo`
+```
 {
   "size": 2,
   "bytes": 3702,
   "usage": 4784
 }
-
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmempoolinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmempoolinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getrawmempool
-```
-getrawmempool ( verbose )
 
-Returns all transaction ids in memory pool as a json array of string transaction ids.
+**Usage:** getrawmempool ( verbose )
 
-Arguments:
+**Short Description:** Returns all transaction ids in memory pool as a json array of string transaction ids.
+
+**Arguments:**<br/>
 1. verbose           (boolean, optional, default=false) true for a json object, false for array of transaction ids
 
+**Result:**<br/>
 Result: (for verbose = false):
+```
 [                     (json array of string)
   "transactionid"     (string) The transaction id
   ,...
 ]
+```
 
 Result: (for verbose = true):
+```
 {                           (json object)
   "transactionid" : {       (json object)
     "size" : n,             (numeric) transaction size in bytes
@@ -659,9 +1016,11 @@ Result: (for verbose = true):
        ... ]
   }, ...
 }
+```
 
-Examples
-$ ./commercium-cli getrawmempool true
+**Examples:**<br/>
+$ `./commercium-cli getrawmempool true`
+```
 {
   "842788b465515e03be660a0cc47ca34f6d59a00acd6c25360a9922ba9b3fcf5a": {
     "size": 1189,
@@ -684,9 +1043,9 @@ $ ./commercium-cli getrawmempool true
     ]
   }
 }
-
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getrawmempool", "params": [true] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getrawmempool", "params": [true] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getspentinfo
 
@@ -720,15 +1079,14 @@ insightexplorer=1<br/>
 ```
 
 **Examples:**<br/>
+$ `./commercium-cli getspentinfo '{"txid": "244ea6209284ae6ae65d3e69e02ee695d2efe614e62b56fa468fe23ec07689ff", "index": 0}'`
 ```
-$ ./commercium-cli getspentinfo '{"txid": "a3071adfabd2b6e5b80628b2dbd34cd96ad8d0e94519cf3a42503c111643cc08", "index": 0}'
-
 error code: -5
 error message:
 Unable to get spent info
-
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getspentinfo", "params": [{"txid": "0437cd7f8525ceed2324359c2d0ba26006d92d856a9c20fa0241106ee5a597c9", "index": 0}] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getspentinfo", "params": [{"txid": "244ea6209284ae6ae65d3e69e02ee695d2efe614e62b56fa468fe23ec07689ff", "index": 0}] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### gettxout
 
@@ -763,10 +1121,9 @@ Unable to get spent info
 ```
 
 **Examples:**<br/>
-
-Get unspent transactions
+Get unspent transactions<br/>
+$ `./commercium-cli listunspent`
 ```
-$ ./commercium-cli listunspent
 [
   ...,
   {
@@ -783,9 +1140,9 @@ $ ./commercium-cli listunspent
 ]
 ```
 
-View the details
+View the details<br/>
+$ `./commercium-cli gettxout "244ea6209284ae6ae65d3e69e02ee695d2efe614e62b56fa468fe23ec07689ff" 1`
 ```
-$ ./commercium-cli gettxout "244ea6209284ae6ae65d3e69e02ee695d2efe614e62b56fa468fe23ec07689ff" 1
 {
   "bestblock": "000000b914221b3aacb90442086df7061fee9548ff96910f27314ca9c156118f",
   "confirmations": 262,
@@ -804,10 +1161,8 @@ $ ./commercium-cli gettxout "244ea6209284ae6ae65d3e69e02ee695d2efe614e62b56fa468
 }
 ```
 
-As a json rpc call
-```
-$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettxout", "params": ["txid", 1] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+As a json rpc call<br/>
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettxout", "params": ["txid", 1] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### gettxoutproof
 
@@ -856,8 +1211,8 @@ Note this call may take some time.
 ```
 
 **Examples:**<br/>
+$ `./commercium-cli gettxoutsetinfo`
 ```
-$ ./commercium-cli gettxoutsetinfo
 {
   "height": 998205,
   "bestblock": "000000e44f553941a5e0fcd961a33a0f069448be915c5f21b5d393fb393a098b",
@@ -869,7 +1224,7 @@ $ ./commercium-cli gettxoutsetinfo
 }
 ```
 
-`$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettxoutsetinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettxoutsetinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### verifychain
 
@@ -885,10 +1240,12 @@ $ ./commercium-cli gettxoutsetinfo
 true|false       (boolean) Verified or not
 
 **Examples:**<br/>
-`$ ./commercium-cli verifychain
-true`
+$ `./commercium-cli verifychain`
+```
+true
+```
 
-`$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "verifychain", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "verifychain", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### verifytxoutproof
 
@@ -906,41 +1263,42 @@ true`
 
 ------------------------------------------------------------------------------------------
 ### checkbudgets
-```
-checkbudgets
 
-Initiates a budget check cycle manually
+**Usage:** checkbudgets
 
-Examples:
-> commercium-cli checkbudgets
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "checkbudgets", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
-------------------------------------------------------------------------------------------
+**Short Description:** Initiates a budget check cycle manually
+
+**Examples:**<br/>
+
+$ `./commercium-cli checkbudgets`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "checkbudgets", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 ### createmasternodekey
-```
-createmasternodekey
 
-Create a new masternode private key
+**Usage:** createmasternodekey
 
-Result:
+**Short Description:** Create a new masternode private key
+
+**Result:**<br/>
 "key"    (string) Masternode private key
 
-Examples:
-> commercium-cli createmasternodekey
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createmasternodekey", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```
+**Examples:**<br/>
+$ `./commercium-cli createmasternodekey`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createmasternodekey", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getbudgetinfo
 
-```
-getbudgetinfo ( "proposal" )
+**Usage:** getbudgetinfo ( "proposal" )
 
-Show current masternode budgets
+**Short Description:** Show current masternode budgets
 
-Arguments:
+**Arguments:**<br/>
 1. "proposal"    (string, optional) Proposal name
 
-Result:
+**Result:**<br/>
+```
 [
   {
     "Name": "xxxx",               (string) Proposal Name
@@ -965,19 +1323,21 @@ Result:
   }
   ,...
 ]
+```
 
-Examples:
-> commercium-cli getbudgetprojection
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbudgetprojection", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```		
+**Examples:**<br/>
+$ `./commercium-cli getbudgetinfo`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbudgetinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getbudgetprojection		
+
+**Usage:** getbudgetprojection
+
+**Short Description:** Show the projection of which proposals will be paid the next cycle
+
+**Result:**<br/>
 ```
-getbudgetprojection
-
-Show the projection of which proposals will be paid the next cycle
-
-Result:
 [
   {
     "Name": "xxxx",               (string) Proposal Name
@@ -1004,22 +1364,24 @@ Result:
   }
   ,...
 ]
-
-Examples:
-> commercium-cli getbudgetprojection
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbudgetprojection", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+$ `./commercium-cli getbudgetprojection`
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbudgetprojection", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 ### getbudgetvotes		
-```
-getbudgetvotes "proposal-name"
 
-Print vote information for a budget proposal
+**Usage:** getbudgetvotes "proposal-name"
 
-Arguments:
+**Short Description:** Print vote information for a budget proposal
+
+**Arguments:**<br/>
 1. "proposal-name":      (string, required) Name of the proposal
 
-Result:
+**Result:**<br/>
+```
 [
   {
     "mnId": "xxxx",        (string) Hash of the masternode's collateral transaction
@@ -1030,19 +1392,27 @@ Result:
   }
   ,...
 ]
-
-Examples:
-> commercium-cli getbudgetvotes "test-proposal"
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbudgetvotes", "params": ["test-proposal"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 ```
+
+**Examples:**<br/>
+$ `./commercium-cli getbudgetvotes "test-proposal"`
+```
+error code: -1
+error message:
+Unknown proposal name
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbudgetvotes", "params": ["test-proposal"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 ### getmasternodecount
+
+**Usage:** getmasternodecount
+
+**Short Description:** Get masternode count values
+
+**Result:**<br/>
 ```
-getmasternodecount
-
-Get masternode count values
-
-Result:
 {
   "total": n,        (numeric) Total masternodes
   "stable": n,       (numeric) Stable count
@@ -1050,9 +1420,11 @@ Result:
   "enabled": n,      (numeric) Enabled masternodes
   "inqueue": n       (numeric) Masternodes in queue
 }
+```
 
-Examples:
-> $ ./commercium-cli getmasternodecount
+**Examples:**<br/>
+$ `./commercium-cli getmasternodecount`
+```
 {
   "total": 57,
   "stable": 57,
@@ -1063,17 +1435,19 @@ Examples:
   "ipv6": 1,
   "onion": 0
 }
+```
 
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodecount", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```		
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodecount", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 ### getmasternodeoutputs		
+
+**Usage:** getmasternodeoutputs
+
+**Short Description:** Print all masternode transaction outputs
+
+**Result:**<br/>
 ```
-getmasternodeoutputs
-
-Print all masternode transaction outputs
-
-Result:
 [
   {
     "txhash": "xxxx",    (string) output transaction hash
@@ -1081,9 +1455,11 @@ Result:
   }
   ,...
 ]
+```
 
-Examples:
-$ ./commercium-cli getmasternodeoutputs
+**Examples:**<br/>
+$ `./commercium-cli getmasternodeoutputs`
+```
 [
   {
     "txhash": "be2506c0aee27728d0cdeae507dba2c8fdc17df364ffec3eb9fa3748b2361e03",
@@ -1094,8 +1470,10 @@ $ ./commercium-cli getmasternodeoutputs
     "outputidx": 0
   }, ....
 ]
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodeoutputs", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
-```		
+```
+
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getmasternodeoutputs", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+
 
 ### getmasternodescores		
 ```
