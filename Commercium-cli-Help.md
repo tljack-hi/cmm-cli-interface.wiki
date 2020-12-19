@@ -265,7 +265,7 @@ To enable it, restart zcashd with the following command line options:<br/>
 -experimentalfeatures and -insightexplorer or:<br/>
 -experimentalfeatures and -lightwalletd<br/>
 
-Alternatively add these two lines to the zcash.conf file:
+Alternatively add these two lines to the commercium.conf file:
 
 experimentalfeatures=1<br/>
 insightexplorer=1<br/>
@@ -314,7 +314,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 ### getaddressmempool
 
-**Usage:** getaddressmempool
+**Usage:** getaddressmempool {"addresses": ["caddr", ...]}
 
 **Short Description:** Returns all mempool deltas for an address (requires addressindex to be enabled).
 
@@ -2234,7 +2234,7 @@ EXPERIMENTAL FEATURE
 WARNING: z_getpaymentdisclosure is disabled.
 To enable it, restart zcashd with the -experimentalfeatures and
 -paymentdisclosure commandline options, or add these two lines
-to the zcash.conf file:
+to the commercium.conf file:
 
 experimentalfeatures=1
 paymentdisclosure=1
@@ -2265,7 +2265,7 @@ EXPERIMENTAL FEATURE
 WARNING: z_validatepaymentdisclosure is disabled.
 To enable it, restart zcashd with the -experimentalfeatures and
 -paymentdisclosure commandline options, or add these two lines
-to the zcash.conf file:
+to the commercium.conf file:
 
 experimentalfeatures=1
 paymentdisclosure=1
@@ -3550,7 +3550,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 ### dumpwallet
 **Usage:** dumpwallet "filename"
 
-**Short Description:** Dumps taddr wallet keys in a human-readable format.  Overwriting an existing file is not permitted.
+**Short Description:** Dumps caddr wallet keys in a human-readable format.  Overwriting an existing file is not permitted.
 
 **Arguments:**<br/>
 1. "filename"    (string, required) The filename, saved in folder set by commerciumd -exportdir option
@@ -3580,7 +3580,7 @@ Note that this will shutdown the server.
 WARNING: encryptwallet is disabled.
 To enable it, restart zcashd with the -experimentalfeatures and
 -developerencryptwallet commandline options, or add these two lines
-to the zcash.conf file:
+to the commercium.conf file:
 
 ```
 experimentalfeatures=1
@@ -4006,7 +4006,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** importwallet "filename"
 
-**Short Description:** Imports taddr keys from a wallet dump file (see dumpwallet).
+**Short Description:** Imports caddr keys from a wallet dump file (see dumpwallet).
 
 **Arguments:**<br/>
 1. "filename"    (string, required) The wallet file
@@ -5113,7 +5113,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_exportwallet "filename"
 
-**Short Description:** Exports all wallet keys, for taddr and zaddr, in a human-readable format.  Overwriting an existing file is not permitted.
+**Short Description:** Exports all wallet keys, for caddr and zaddr, in a human-readable format.  Overwriting an existing file is not permitted.
 
 **Arguments:**<br/>
 1. "filename"    (string, required) The filename, saved in folder set by commerciumd -exportdir option
@@ -5131,7 +5131,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_getbalance "address" ( minconf )
 
-**Short Description:** Returns the balance of a taddr or zaddr belonging to the node's wallet.
+**Short Description:** Returns the balance of a caddr or zaddr belonging to the node's wallet.
 
 CAUTION: If the wallet has only an incoming viewing key for this address, then spends cannot be
 detected, and so the returned balance may be larger than the actual balance.
@@ -5318,7 +5318,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_importwallet "filename"
 
-**Short Description:** Imports taddr and zaddr keys from a wallet export file (see z_exportwallet).
+**Short Description:** Imports caddr and zaddr keys from a wallet export file (see z_exportwallet).
 
 **Arguments:**<br/>
 1. "filename"    (string, required) The wallet file
@@ -5489,7 +5489,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 WARNING: z_mergetoaddress is disabled.<br/>
 To enable it, restart zcashd with the -experimentalfeatures and
 -zmergetoaddress commandline options, or add these two lines
-to the zcash.conf file:
+to the commercium.conf file:
 
 experimentalfeatures=1<br/>
 zmergetoaddress=1<br/>
@@ -5502,17 +5502,17 @@ parameter is set to zero, and Overwinter is not yet active, the -mempooltxinputl
 **Arguments:**<br/>
 1. fromaddresses         (array, required) A JSON array with addresses.
                          The following special strings are accepted inside the array:
-                             - "ANY_TADDR":   Merge UTXOs from any taddrs belonging to the wallet.
+                             - "ANY_TADDR":   Merge UTXOs from any caddrs belonging to the wallet.
                              - "ANY_SPROUT":  Merge notes from any Sprout zaddrs belonging to the wallet.
                              - "ANY_SAPLING": Merge notes from any Sapling zaddrs belonging to the wallet.
                          If a special string is given, any given addresses of that type will be counted as duplicates and cause an error.
 ```
     [
-      "address"          (string) Can be a taddr or a zaddr
+      "address"          (string) Can be a caddr or a zaddr
       ,...
     ]
 ```
-2. "toaddress"           (string, required) The taddr or zaddr to send the funds to.
+2. "toaddress"           (string, required) The caddr or zaddr to send the funds to.
 3. fee                   (numeric, optional, default=0.0001) The fee amount to attach to this transaction.
 4. transparent_limit     (numeric, optional, default=50) Limit on the maximum number of UTXOs to merge.  Set to 0 to use node option -mempooltxinputlimit (before Overwinter), or as many as will fit in the transaction (after Overwinter).
 5. shielded_limit        (numeric, optional, default=20 Sprout or 200 Sapling Notes) Limit on the maximum number of notes to merge.  Set to 0 to merge as many as will fit in the transaction.
@@ -5543,14 +5543,14 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_sendmany "fromaddress" [{"address":... ,"amount":...},...] ( minconf ) ( fee )
 
-**Short Description:** Send multiple times. Amounts are decimal numbers with at most 8 digits of precision. Change generated from a taddr flows to a new taddr address, while change generated from a zaddr returns to itself. When sending coinbase UTXOs to a zaddr, change is not allowed. The entire value of the UTXO(s) must be consumed. Before Sapling activates, the maximum number of zaddr outputs is 54 due to transaction size limits.
+**Short Description:** Send multiple times. Amounts are decimal numbers with at most 8 digits of precision. Change generated from a caddr flows to a new caddr address, while change generated from a zaddr returns to itself. When sending coinbase UTXOs to a zaddr, change is not allowed. The entire value of the UTXO(s) must be consumed. Before Sapling activates, the maximum number of zaddr outputs is 54 due to transaction size limits.
 
 **Arguments:**<br/>
-1. "fromaddress" (string, required) The taddr or zaddr to send the funds from.
+1. "fromaddress" (string, required) The caddr or zaddr to send the funds from.
 2. "amounts" (array, required) An array of json objects representing the amounts to send.
 ```
     [{
-       "address":address (string, required) The address is a taddr or zaddr
+       "address":address (string, required) The address is a caddr or zaddr
        "amount":amount (numeric, required) The numeric amount in CMM is the value
        "memo":memo (string, optional) If the address is a zaddr, raw data represented in hexadecimal string format
       },
@@ -5573,7 +5573,7 @@ $ `./commercium-cli z_sendmany "CeZ5jYCWN8q633M9dykZ4nbj5MDrgjYtTm" '[{"address"
 **Short Description:** Shield transparent coinbase funds by sending to a shielded zaddr. This is an asynchronous operation and utxos selected for shielding will be locked. If there is an error, they are unlocked. The RPC call listlockunspent can be used to return a list of locked utxos. The number of coinbase utxos selected for shielding can be limited by the caller. If the limit parameter is set to zero, and Overwinter is not yet active, the -mempooltxinputlimit option will determine the number of uxtos. Any limit is constrained by the consensus rule defining a maximum transaction size of 100000 bytes before Sapling, and 2000000 bytes once Sapling activates.
 
 **Arguments:**<br/>
-1. "fromaddress"         (string, required) The address is a taddr or "*" for all taddrs belonging to the wallet.
+1. "fromaddress"         (string, required) The address is a caddr or "*" for all caddrs belonging to the wallet.
 2. "toaddress"           (string, required) The address is a zaddr.
 3. fee                   (numeric, optional, default=0.0001) The fee amount to attach to this transaction.
 4. limit                 (numeric, optional, default=50) Limit on the maximum number of utxos to shield.  Set to 0 to use node option -mempooltxinputlimit (before Overwinter), or as many as will fit in the transaction (after Overwinter).
