@@ -252,9 +252,28 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 ### getaddressdeltas
 
-**Usage:** getaddressdeltas
+**Usage:** getaddressdeltas {"addresses": ["taddr", ...], ("start": n), ("end": n), ("chainInfo": true|false)}
 
 **Short Description:** Returns all changes for an address (requires addressindex to be enabled).
+
+Returns information about all changes to the given transparent addresses within the given (inclusive)
+
+block height range, default is the full blockchain.
+
+WARNING: getaddressdeltas is disabled.<br/>
+To enable it, restart zcashd with the following command line options:<br/>
+-experimentalfeatures and -insightexplorer or:<br/>
+-experimentalfeatures and -lightwalletd<br/>
+
+Alternatively add these two lines to the zcash.conf file:
+
+experimentalfeatures=1<br/>
+insightexplorer=1<br/>
+
+or:
+
+experimentalfeatures=1<br/>
+lightwalletd=1<br/>
 
 **Arguments:**<br/>
 ```
