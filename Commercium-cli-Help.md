@@ -3089,8 +3089,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 **Short Description:** Returns information about network traffic, including bytes in, bytes out, and current time.
 
 **Result:**<br/>
-```
-{
+```{
   "totalbytesrecv": n,   (numeric) Total bytes received
   "totalbytessent": n,   (numeric) Total bytes sent
   "timemillis": t        (numeric) Total cpu time
@@ -3099,11 +3098,10 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Examples:**<br/>
 $ `./commercium-cli getnettotals`
-```
-{
-  "totalbytesrecv": 7102341,
-  "totalbytessent": 3600119,
-  "timemillis": 1608090993926
+```{
+  "totalbytesrecv": 9002077,
+  "totalbytessent": 3030719,
+  "timemillis": 1609388011946
 }
 ```
 
