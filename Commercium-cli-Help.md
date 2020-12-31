@@ -3108,6 +3108,17 @@ $ `./commercium-cli getnettotals`
 ```
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnettotals", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+```
+{
+  "result": {
+    "totalbytesrecv": 1477723,
+    "totalbytessent": 776149,
+    "timemillis": 1609391779798
+  },
+  "error": null,
+  "id": "curltest"
+}
+```
 
 <hr>
 
