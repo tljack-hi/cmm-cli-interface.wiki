@@ -215,7 +215,7 @@ zcsamplejoinsplit|Deprecated|Perform a joinsplit and return the JSDescription.
 
 **Usage:** getaddressbalance {"addresses": ["caddr", ...]}
 
-**Short Description:** Returns the balance for an address(es) (requires addressindex to be enabled).
+**Description:** Returns the balance for an address(es) (requires addressindex to be enabled).
 
 **Arguments:**<br/>
 ```
@@ -259,7 +259,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getaddressdeltas {"addresses": ["taddr", ...], ("start": n), ("end": n), ("chainInfo": true|false)}
 
-**Short Description:** Returns all changes for an address (requires addressindex to be enabled).
+**Description:** Returns all changes for an address (requires addressindex to be enabled).
 
 Returns information about all changes to the given transparent addresses within the given (inclusive)
 
@@ -323,7 +323,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getaddressmempool {"addresses": ["caddr", ...]}
 
-**Short Description:** Returns all mempool deltas for an address (requires addressindex to be enabled).
+**Description:** Returns all mempool deltas for an address (requires addressindex to be enabled).
 
 **Arguments:**<br/>
 ```
@@ -362,7 +362,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getaddresstxids {"addresses": ["caddr", ...], ("start": n), ("end": n)}
 
-**Short Description:** Returns the txids for an address(es) (requires addressindex to be enabled).
+**Description:** Returns the txids for an address(es) (requires addressindex to be enabled).
 
 Returns the txids for given transparent addresses within the given (inclusive) block height range, default is the full blockchain.
 
@@ -398,7 +398,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getaddressutxos {"addresses": ["taddr", ...], ("chainInfo": true|false)}
 
-**Short Description:** Returns all unspent outputs for an address (requires addressindex to be enabled).
+**Description:** Returns all unspent outputs for an address (requires addressindex to be enabled).
 
 **Arguments:**<br/>
 ```
@@ -441,7 +441,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getbestblockhash
 
-**Short Description:** Returns the hash of the best (tip) block in the longest block chain.
+**Description:** Returns the hash of the best (tip) block in the longest block chain.
 
 **Result:**<br/>
 "hex"      (string) the block hash hex encoded
@@ -460,7 +460,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getblock "hash|height" ( verbosity )
 
-**Short Description:** 
+**Description:** 
 
 **Arguments:**<br/>
 1. "hash|height"          (string, required) The block hash or height
@@ -668,7 +668,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getblockchaininfo
 
-**Short Description:** Returns an object containing various state info regarding block chain processing.
+**Description:** Returns an object containing various state info regarding block chain processing.
 
 Note that when the chain tip is at the last block before a network upgrade activation,
 consensus.chaintip != consensus.nextblock.
@@ -821,7 +821,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getblockcount
 
-**Short Description:** Returns the number of blocks in the best valid block chain.
+**Description:** Returns the number of blocks in the best valid block chain.
 
 **Result:**<br/>
 n    (numeric) The current block count
@@ -840,7 +840,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getblockhash index
 
-**Short Description:** Returns hash of block in best-block-chain at index provided.
+**Description:** Returns hash of block in best-block-chain at index provided.
 
 **Arguments:**<br/>
 1. index         (numeric, required) The block index
@@ -862,7 +862,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 Usage: getblockheader "hash" ( verbose )
 
-**Short Description:** Returns either serialized, hex-encoded data or object with the information for blockheader
+**Description:** Returns either serialized, hex-encoded data or object with the information for blockheader
 
 **Arguments:**<br/>
 1. "hash"          (string, required) The block hash
@@ -928,7 +928,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getchaintips
 
-**Short Description:** 
+**Description:** 
 Return information about all known tips in the block tree, including the main chain as well as orphaned branches.
 
 **Result:**<br/>
@@ -985,7 +985,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getdifficulty
 
-**Short Description:** Returns the proof-of-work difficulty as a multiple of the minimum difficulty.
+**Description:** Returns the proof-of-work difficulty as a multiple of the minimum difficulty.
 
 **Result:**<br/>
 n.nnn       (numeric) the proof-of-work difficulty as a multiple of the minimum difficulty.
@@ -1005,7 +1005,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getmempoolinfo
 
-**Short Description:** Returns details on the active state of the TX memory pool.
+**Description:** Returns details on the active state of the TX memory pool.
 
 **Result:**<br/>
 ```
@@ -1034,7 +1034,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getrawmempool ( verbose )
 
-**Short Description:** Returns all transaction ids in memory pool as a json array of string transaction ids.
+**Description:** Returns all transaction ids in memory pool as a json array of string transaction ids.
 
 **Arguments:**<br/>
 1. verbose           (boolean, optional, default=false) true for a json object, false for array of transaction ids
@@ -1100,7 +1100,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getspentinfo {"txid": "txidhex", "index": n}
 
-**Short Description:** Returns the txid and index where an output is spent.
+**Description:** Returns the txid and index where an output is spent.
 
 WARNING: getspentinfo is disabled.<br/>
 To enable it, restart commerciumd with the following command line options:<br/>
@@ -1143,7 +1143,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** gettxout "txid" n ( includemempool )
 
-**Short Description:** Returns details about an unspent transaction output.
+**Description:** Returns details about an unspent transaction output.
 
 **Arguments:**<br/>
 1. "txid"       (string, required) The transaction id
@@ -1221,7 +1221,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** gettxoutproof ["txid",...] ( blockhash )
 
-**Short Description:** Returns a hex-encoded proof that "txid" was included in a block.
+**Description:** Returns a hex-encoded proof that "txid" was included in a block.
 
 NOTE: By default this function only works sometimes. This is when there is an
 unspent output in the utxo for this transaction. To make it always work,
@@ -1249,7 +1249,7 @@ Return the raw transaction data.
 
 **Usage:** gettxoutsetinfo
 
-**Short Description:** Returns statistics about the unspent transaction output set.
+**Description:** Returns statistics about the unspent transaction output set.
 Note this call may take some time.
 
 **Result:**<br/>
@@ -1287,7 +1287,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** verifychain ( checklevel numblocks )
 
-**Short Description:** Verifies blockchain database.
+**Description:** Verifies blockchain database.
 
 **Arguments:**<br/>
 1. checklevel   (numeric, optional, 0-4, default=3) How thorough the block verification is.
@@ -1310,7 +1310,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** verifytxoutproof "proof"
 
-**Short Description:** Verifies that a proof points to a transaction in a block, returning the transaction it commits to and throwing an RPC error if the block is not in our best chain
+**Description:** Verifies that a proof points to a transaction in a block, returning the transaction it commits to and throwing an RPC error if the block is not in our best chain
 
 **Arguments:**<br/>
 1. "proof"    (string, required) The hex-encoded proof generated by gettxoutproof
@@ -1326,7 +1326,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** checkbudgets
 
-**Short Description:** Initiates a budget check cycle manually
+**Description:** Initiates a budget check cycle manually
 
 **Examples:**<br/>
 
@@ -1340,7 +1340,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** createmasternodekey
 
-**Short Description:** Create a new masternode private key
+**Description:** Create a new masternode private key
 
 **Result:**<br/>
 "key"    (string) Masternode private key
@@ -1356,7 +1356,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getbudgetinfo ( "proposal" )
 
-**Short Description:** Show current masternode budgets
+**Description:** Show current masternode budgets
 
 **Arguments:**<br/>
 1. "proposal"    (string, optional) Proposal name
@@ -1400,7 +1400,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getbudgetprojection
 
-**Short Description:** Show the projection of which proposals will be paid the next cycle
+**Description:** Show the projection of which proposals will be paid the next cycle
 
 **Result:**<br/>
 ```
@@ -1443,7 +1443,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getbudgetvotes "proposal-name"
 
-**Short Description:** Print vote information for a budget proposal
+**Description:** Print vote information for a budget proposal
 
 **Arguments:**<br/>
 1. "proposal-name":      (string, required) Name of the proposal
@@ -1478,7 +1478,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getmasternodecount
 
-**Short Description:** Get masternode count values
+**Description:** Get masternode count values
 
 **Result:**<br/>
 ```
@@ -1514,7 +1514,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getmasternodeoutputs
 
-**Short Description:** Print all masternode transaction outputs
+**Description:** Print all masternode transaction outputs
 
 **Result:**<br/>
 ```
@@ -1550,7 +1550,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getmasternodescores ( blocks )
 
-**Short Description:** Print list of winning masternode by score
+**Description:** Print list of winning masternode by score
 
 **Arguments:**<br/>
 1. blocks      (numeric, optional) Show the last n blocks (default 10)
@@ -1582,7 +1582,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getmasternodestatus
 
-**Short Description:** Print masternode status
+**Description:** Print masternode status
 
 **Arguments:**<br/>
 
@@ -1622,7 +1622,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getmasternodewinners ( blocks "filter" )
 
-**Short Description:** Print the masternode winners for the last n blocks
+**Description:** Print the masternode winners for the last n blocks
 
 **Arguments:**<br/>
 1. blocks      (numeric, optional) Number of previous blocks to show (default: 10)
@@ -1688,7 +1688,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getnextsuperblock
 
-**Short Description:** Print the next super block height
+**Description:** Print the next super block height
 
 Something is wrong, always prints same negative number.
 
@@ -1709,7 +1709,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getpoolinfo
 
-**Short Description:** Returns anonymous pool-related information
+**Description:** Returns anonymous pool-related information
 
 **Result:**<br/>
 ```
@@ -1740,7 +1740,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** listmasternodeconf ( "filter" )
 
-**Short Description:** Print masternode.conf in JSON format
+**Description:** Print masternode.conf in JSON format
 
 **Arguments:**<br/>
 1. "filter"    (string, optional) Filter search text. Partial match on alias, address, txHash, or status.
@@ -1780,7 +1780,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** listmasternodes ( "filter" )
 
-**Short Description:** Get a ranked list of masternodes
+**Description:** Get a ranked list of masternodes
 
 Note: "listmasternodes" replaces the deprecated "masternode list"
 
@@ -1834,7 +1834,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** masternode "command"...
 
-**Short Description:** Set of commands to execute masternode related actions.
+**Description:** Set of commands to execute masternode related actions.
 
 This command is depreciated, please see individual command documentation for future reference
 
@@ -1864,7 +1864,7 @@ Available commands:
 
 **Usage:** masternodeconnect "address"
 
-**Short Description:** Attempts to connect to specified masternode address
+**Description:** Attempts to connect to specified masternode address
 
 **Arguments:**<br/>
 1. "address"     (string, required) IP or net address to connect to
@@ -1911,7 +1911,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** masternodedebug
 
-**Short Description:** Print masternode status
+**Description:** Print masternode status
 
 **Result:**<br/>
 "status"     (string) Masternode status message
@@ -1930,7 +1930,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** mnbudget "command"... ( "passphrase" )
 
-**Short Description:** Vote or show current budgets. This command is depreciated, please see individual command documentation for future reference
+**Description:** Vote or show current budgets. This command is depreciated, please see individual command documentation for future reference
 
 Available commands:
 ```
@@ -1953,7 +1953,7 @@ Available commands:
 
 **Usage:** mnbudgetrawvote "masternode-tx-hash" masternode-tx-index "proposal-hash" yes|no time "vote-sig"
 
-**Short Description:** Compile and relay a proposal vote with provided external signature instead of signing vote internally
+**Description:** Compile and relay a proposal vote with provided external signature instead of signing vote internally
 
 **Arguments:**<br/>
 1. "masternode-tx-hash"  (string, required) Transaction hash for the masternode
@@ -1977,7 +1977,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** mnbudgetvote "local|many|alias" "votehash" "yes|no" ( "alias" )
 
-**Short Description:** Vote on a budget proposal
+**Description:** Vote on a budget proposal
 
 **Arguments:**<br/>
 1. "mode"      (string, required) The voting mode. 'local' for voting directly from a masternode, 'many' for voting with a MN controller and casting the same vote for each MN, 'alias' for voting with a MN controller and casting a vote for a single MN
@@ -2023,7 +2023,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** mnfinalbudget "command"... ( "passphrase" )
 
-**Short Description:** Vote or show current budgets
+**Description:** Vote or show current budgets
 
 Available commands:
 ```
@@ -2038,7 +2038,7 @@ Available commands:
 
 **Usage:** mnsync "status|reset"
 
-**Short Description:** Returns the sync status or resets sync.
+**Description:** Returns the sync status or resets sync.
 
 **Arguments:**<br/>
 1. "mode"    (string, required) either 'status' or 'reset'
@@ -2107,7 +2107,7 @@ O	Obfuscation is not supported any more. User Zerocoin
 
 **Usage:** preparebudget "proposal-name" "url" payment-count block-start "commercium-address" monthy-payment
 
-**Short Description:** Prepare proposal for network by signing and creating tx
+**Description:** Prepare proposal for network by signing and creating tx
 
 **Arguments:**<br/>
 1. "proposal-name":  (string, required) Desired proposal name (20 character limit)
@@ -2161,7 +2161,7 @@ $ `./commercium-cli spork show`
 
 **Usage:** startalias "aliasname"
 
-**Short Description:** Attempts to start an alias
+**Description:** Attempts to start an alias
 
 **Arguments:**<br/>
 1. "aliasname"     (string, required) alias name
@@ -2177,7 +2177,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** startmasternode "local|all|many|missing|disabled|alias" lockwallet ( "alias" )
 
-**Short Description:** Attempts to start one or more masternode(s)
+**Description:** Attempts to start one or more masternode(s)
 
 **Arguments:**<br/>
 1. set         (string, required) Specify which set of masternode(s) to start.
@@ -2214,7 +2214,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** submitbudget "proposal-name" "url" payment-count block-start "commercium-address" monthy-payment "fee-tx"
 
-**Short Description:** Submit proposal to the network
+**Description:** Submit proposal to the network
 
 **Arguments:**<br/>
 1. "proposal-name":  (string, required) Desired proposal name (20 character limit)
@@ -2243,7 +2243,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getalldata "datatype transactiontype "
 
-**Short Description:** Returns all data about the account.
+**Description:** Returns all data about the account.
 
 **Arguments:**<br/>
 1. "datatype"     (integer, required)<br/>
@@ -2350,7 +2350,7 @@ $ ./commercium-cli getalldata 0
 
 **Usage:** getinfo
 
-**Short Description:** Returns an object containing various state information.                                                                                                              
+**Description:** Returns an object containing various state information.                                                                                                              
 
 **Result:**<br/>
 ```
@@ -2404,7 +2404,7 @@ $ ./commercium-cli getinfo
 
 **Usage:** help ( "command" )
 
-**Short Description:** List all commands, or get help for a specified command.
+**Description:** List all commands, or get help for a specified command.
 
 **Arguments:**<br/>
 1. "command"     (string, optional) The command to get help on
@@ -2433,7 +2433,7 @@ Result:
 
 **Usage:** stop
 
-**Short Description:** Stop Commercium server.
+**Description:** Stop Commercium server.
 
 Stops the commerciumd daemon.
 
@@ -2447,7 +2447,7 @@ Stops the commerciumd daemon.
 
 **Usage:** z_getpaymentdisclosure "txid" "js_index" "output_index" ("message")
 
-**Short Description:** Generate a payment disclosure for a given joinsplit output.
+**Description:** Generate a payment disclosure for a given joinsplit output.
 
 EXPERIMENTAL FEATURE
 
@@ -2479,7 +2479,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_validatepaymentdisclosure "paymentdisclosure"
 
-**Short Description:** Validates a payment disclosure.
+**Description:** Validates a payment disclosure.
 
 EXPERIMENTAL FEATURE
 
@@ -2509,7 +2509,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** generate numblocks
 
-**Short Description:** Mine blocks immediately (before the RPC call returns)
+**Description:** Mine blocks immediately (before the RPC call returns)
 
 Note: this function can only be used on the regtest network
 
@@ -2529,7 +2529,7 @@ $ `./commercium-cli generate 11`
 
 **Usage:** getgenerate
 
-**Short Description:** Return if the server is set to generate coins or not. The default is false.
+**Description:** Return if the server is set to generate coins or not. The default is false.
 It is set with the command line argument -gen (or commercium.conf setting gen). 
 It can also be set with the setgenerate call.
 
@@ -2547,7 +2547,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** setgenerate generate ( genproclimit )
 
-**Short Description:** Set 'generate' true or false to turn generation on or off.
+**Description:** Set 'generate' true or false to turn generation on or off.
 Generation is limited to 'genproclimit' processors, -1 is unlimited.
 See the getgenerate call for the current setting.
 
@@ -2578,7 +2578,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getblocksubsidy height
 
-**Short Description:** Returns block subsidy reward, taking into account the mining slow start and the founders reward, of block at index provided.
+**Description:** Returns block subsidy reward, taking into account the mining slow start and the founders reward, of block at index provided.
 
 **Arguments:**<br/>
 1. height         (numeric, optional) The block height.  If not provided, defaults to the current height of the chain.
@@ -2602,7 +2602,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getblocktemplate ( "jsonrequestobject" )
 
-**Short Description:** If the request parameters include a 'mode' key, that is used to explicitly select between the default 'template' request or a 'proposal'.
+**Description:** If the request parameters include a 'mode' key, that is used to explicitly select between the default 'template' request or a 'proposal'.
 It returns data needed to construct a block to work on.
 See https://en.bitcoin.it/wiki/BIP_0022 for full specification.
 
@@ -2714,7 +2714,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getlocalsolps
 
-**Short Description:** Returns the average local solutions per second since this node was started.
+**Description:** Returns the average local solutions per second since this node was started.
 This is the same information shown on the metrics screen (if enabled).
 
 **Result:**<br/>
@@ -2734,7 +2734,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getmininginfo
 
-**Short Description:** Returns a json object containing mining-related information.
+**Description:** Returns a json object containing mining-related information.
 
 **Result:**<br/>
 ```
@@ -2783,7 +2783,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getnetworkhashps ( blocks height )
 
-**Short Description:** DEPRECATED - left for backwards-compatibility. Use getnetworksolps instead.
+**Description:** DEPRECATED - left for backwards-compatibility. Use getnetworksolps instead.
 
 Returns the estimated network solutions per second based on the last n blocks.
 Pass in [blocks] to override # of blocks, -1 specifies over difficulty averaging window.
@@ -2810,7 +2810,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getnetworksolps ( blocks height )
 
-**Short Description:** Returns the estimated network solutions per second based on the last n blocks.
+**Description:** Returns the estimated network solutions per second based on the last n blocks.
 Pass in [blocks] to override # of blocks, -1 specifies over difficulty averaging window.
 Pass in [height] to estimate the network speed at the time when a certain block was found.
 
@@ -2842,7 +2842,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** prioritisetransaction <txid> <priority delta> <fee delta>
 
-**Short Description:** Accepts the transaction into mined blocks at a higher (or lower) priority
+**Description:** Accepts the transaction into mined blocks at a higher (or lower) priority
 
 **Arguments:**<br/>
 1. "txid"       (string, required) The transaction id.
@@ -2867,7 +2867,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** submitblock "hexdata" ( "jsonparametersobject" )
 
-**Short Description:** Attempts to submit new block to network.
+**Description:** Attempts to submit new block to network.
 
 The 'jsonparametersobject' parameter is currently ignored.
 See https://en.bitcoin.it/wiki/BIP_0022 for full specification.
@@ -2902,7 +2902,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** addnode "node" "add|remove|onetry"
 
-**Short Description:** Attempts add or remove a node from the addnode list.
+**Description:** Attempts add or remove a node from the addnode list.
 Or try a connection to a node once.
 
 **Arguments:**<br/>
@@ -2920,7 +2920,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** clearbanned
 
-**Short Description:** Clear all banned IPs.
+**Description:** Clear all banned IPs.
 
 **Examples:**<br/>
 $ `./commercium-cli clearbanned`
@@ -2933,7 +2933,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** disconnectnode "node"
 
-**Short Description:** Immediately disconnects from the specified node.
+**Description:** Immediately disconnects from the specified node.
 
 **Arguments:**<br/>
 1. "node"     (string, required) The node (see getpeerinfo for nodes)
@@ -2949,7 +2949,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getaddednodeinfo dns ( "node" )
 
-**Short Description:** Returns information about the given added node, or all added nodes
+**Description:** Returns information about the given added node, or all added nodes
 (note that onetry addnodes are not listed here)
 If dns is false, only a list of added nodes will be provided,
 otherwise connected information will also be available.
@@ -3038,7 +3038,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getconnectioncount
 
-**Short Description:** Returns the number of connections to other nodes.
+**Description:** Returns the number of connections to other nodes.
 
 **Result:**<br/>
 Result:
@@ -3058,7 +3058,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getdeprecationinfo
 
-**Short Description:** Returns an object containing current version and deprecation block height. Applicable only on mainnet.
+**Description:** Returns an object containing current version and deprecation block height. Applicable only on mainnet.
 
 **Result:**<br/>
 ```
@@ -3086,10 +3086,11 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getnettotals
 
-**Short Description:** Returns information about network traffic, including bytes in, bytes out, and current time.
+**Description:** Returns information about network traffic, including bytes in, bytes out, and current time.
 
 **Result:**<br/>
-```{
+```
+{
   "totalbytesrecv": n,   (numeric) Total bytes received
   "totalbytessent": n,   (numeric) Total bytes sent
   "timemillis": t        (numeric) Total cpu time
@@ -3098,7 +3099,8 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Examples:**<br/>
 $ `./commercium-cli getnettotals`
-```{
+```
+{
   "totalbytesrecv": 9002077,
   "totalbytessent": 3030719,
   "timemillis": 1609388011946
@@ -3113,7 +3115,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getnetworkinfo
 
-**Short Description:** Returns an object containing various state info regarding P2P networking.
+**Description:** Returns an object containing various state info regarding P2P networking.
 
 **Result:**<br/>
 ```
@@ -3194,7 +3196,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getpeerinfo
 
-**Short Description:** Returns data about each connected network node as a json array of objects.
+**Description:** Returns data about each connected network node as a json array of objects.
 
 **Result:**<br/>
 ```
@@ -3269,7 +3271,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** listbanned
 
-**Short Description:** List all banned IPs/Subnets.
+**Description:** List all banned IPs/Subnets.
 
 **Examples:**<br/>
 $ `./commercium-cli listbanned`
@@ -3285,7 +3287,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** ping
 
-**Short Description:** Requests that a ping be sent to all other nodes, to measure ping time.
+**Description:** Requests that a ping be sent to all other nodes, to measure ping time.
 Results provided in getpeerinfo, pingtime and pingwait fields are decimal seconds.
 Ping command is handled in queue with all other commands, so it measures processing backlog, not just network ping.
 
@@ -3300,7 +3302,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** setban "ip(/netmask)" "add|remove" (bantime) (absolute)
 
-**Short Description:** Attempts add or remove a IP/Subnet from the banned list.
+**Description:** Attempts add or remove a IP/Subnet from the banned list.
 
 **Arguments:**<br/>
 1. "ip(/netmask)" (string, required) The IP/Subnet (see getpeerinfo for nodes ip) with a optional netmask (default is /32 = single ip)
@@ -3325,7 +3327,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** createrawtransaction [{"txid":"id","vout":n},...] {"address":amount,...} ( locktime ) ( expiryheight )
 
-**Short Description:** Create a transaction spending the given inputs and sending to the given addresses.
+**Description:** Create a transaction spending the given inputs and sending to the given addresses.
 
 Returns hex-encoded raw transaction.
 Note that the transaction's inputs are not signed, and
@@ -3363,7 +3365,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** decoderawtransaction "hexstring"
 
-**Short Description:** Return a JSON object representing the serialized, hex-encoded transaction.
+**Description:** Return a JSON object representing the serialized, hex-encoded transaction.
 
 **Arguments:**<br/>
 1. "hex"      (string, required) The transaction hex string
@@ -3447,7 +3449,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** decodescript "hex"
 
-**Short Description:** Decode a hex-encoded script.
+**Description:** Decode a hex-encoded script.
 
 **Arguments:**<br/>
 1. "hex"     (string) the hex encoded script
@@ -3478,7 +3480,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** fundrawtransaction "hexstring"
 
-**Short Description:** Add inputs to a transaction until it has enough in value to meet its out value.
+**Description:** Add inputs to a transaction until it has enough in value to meet its out value.
 This will not modify existing inputs, and will add one change output to the outputs.
 Note that inputs which were signed may need to be resigned after completion since in/outputs have been added.
 The inputs added will not be signed, use signrawtransaction for that.
@@ -3515,7 +3517,7 @@ $ `./commercium-cli sendrawtransaction "signedtransactionhex"`
 
 **Usage:** getrawtransaction "txid" ( verbose )
 
-**Short Description:** NOTE: By default this function only works sometimes. This is when the tx is in the mempool or there is an unspent output in the utxo for this transaction. To make it always work,
+**Description:** NOTE: By default this function only works sometimes. This is when the tx is in the mempool or there is an unspent output in the utxo for this transaction. To make it always work,
 you need to maintain a transaction index, using the -txindex command line option.
 
 Return the raw transaction data.
@@ -3615,7 +3617,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** sendrawtransaction "hexstring" ( allowhighfees )
 
-**Short Description:** Submits raw transaction (serialized, hex-encoded) to local node and network.
+**Description:** Submits raw transaction (serialized, hex-encoded) to local node and network.
 
 Also see createrawtransaction and signrawtransaction calls.
 
@@ -3645,7 +3647,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** signrawtransaction "hexstring" ( [{"txid":"id","vout":n,"scriptPubKey":"hex","redeemScript":"hex"},...] ["privatekey1",...] sighashtype )
 
-**Short Description:** Sign inputs for raw transaction (serialized, hex-encoded).
+**Description:** Sign inputs for raw transaction (serialized, hex-encoded).
 The second optional argument (may be null) is an array of previous transaction outputs that
 this transaction depends on but may not yet be in the block chain.
 The third optional argument (may be null) is an array of base58-encoded private
@@ -3717,7 +3719,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** createmultisig nrequired ["key",...]
 
-**Short Description:** Creates a multi-signature address with n signature of m keys required.
+**Description:** Creates a multi-signature address with n signature of m keys required.
 It returns a json object with the address and redeemScript.
 
 **Arguments:**<br/>
@@ -3751,7 +3753,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** estimatefee nblocks
 
-**Short Description:** Estimates the approximate fee per kilobyte
+**Description:** Estimates the approximate fee per kilobyte
 needed for a transaction to begin confirmation within nblocks blocks.
 
 **Arguments:**<br/>
@@ -3778,7 +3780,7 @@ $ `./commercium-cli estimatefee 10000`
 
 **Usage:** estimatepriority nblocks
 
-**Short Description:** Estimates the approximate priority
+**Description:** Estimates the approximate priority
 a zero-fee transaction needs to begin confirmation
 within nblocks blocks.
 
@@ -3803,7 +3805,7 @@ $ `./commercium-cli estimatepriority 6`
 
 **Usage:** validateaddress "commerciumaddress"
 
-**Short Description:** Return information about the given Commercium address.
+**Description:** Return information about the given Commercium address.
 
 **Arguments:**<br/>
 1. "commerciumaddress"     (string, required) The Commercium address to validate
@@ -3846,7 +3848,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** verifymessage "commerciumaddress" "signature" "message"
 
-**Short Description:** Verify a signed message
+**Description:** Verify a signed message
 
 **Arguments:**<br/>
 1. "commerciumaddress"    (string, required) The Commercium address to use for the signature.
@@ -3875,7 +3877,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_validateaddress "zaddr"
 
-**Short Description:** Return information about the given z address.
+**Description:** Return information about the given z address.
 
 **Arguments:**<br/>
 1. "zaddr"     (string, required) The z address to validate
@@ -3919,7 +3921,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** addmultisigaddress nrequired ["key",...] ( "account" )
 
-**Short Description:** Add a nrequired-to-sign multisignature address to the wallet.
+**Description:** Add a nrequired-to-sign multisignature address to the wallet.
 Each key is a Commercium address or hex-encoded public key.
 If 'account' is specified (DEPRECATED), assign address to that account.
 
@@ -3951,7 +3953,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** backupwallet "destination"
 
-**Short Description:** Safely copies wallet.dat to destination filename
+**Description:** Safely copies wallet.dat to destination filename
 
 **Arguments:**<br/>
 1. "destination"   (string, required) The destination filename, saved in the directory set by -exportdir option.
@@ -3971,7 +3973,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** dumpprivkey "t-addr"
 
-**Short Description:** Reveals the private key corresponding to 't-addr'.
+**Description:** Reveals the private key corresponding to 't-addr'.
 Then the importprivkey can be used with this output
 
 **Arguments:**<br/>
@@ -3993,7 +3995,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 ### dumpwallet
 **Usage:** dumpwallet "filename"
 
-**Short Description:** Dumps caddr wallet keys in a human-readable format.  Overwriting an existing file is not permitted.
+**Description:** Dumps caddr wallet keys in a human-readable format.  Overwriting an existing file is not permitted.
 
 **Arguments:**<br/>
 1. "filename"    (string, required) The filename, saved in folder set by commerciumd -exportdir option
@@ -4013,7 +4015,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** encryptwallet "passphrase"
 
-**Short Description:** Encrypts the wallet with 'passphrase'. 
+**Description:** Encrypts the wallet with 'passphrase'. 
 
 This is for first time encryption.
 After this, any calls that interact with private keys such as sending or signing
@@ -4057,7 +4059,7 @@ As a json rpc call<br/>
 
 **Usage:** getaccount "commerciumaddress"
 
-**Short Description:** DEPRECATED. Returns the account associated with the given address.
+**Description:** DEPRECATED. Returns the account associated with the given address.
 
 **Arguments:**<br/>
 1. "commerciumaddress"  (string, required) The Commercium address for account lookup.
@@ -4082,7 +4084,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getaccountaddress "commerciumaddress"
 
-**Short Description:** DEPRECATED. Returns the account associated with the given address.
+**Description:** DEPRECATED. Returns the account associated with the given address.
 
 **Arguments:**<br/>
 1. "commerciumaddress"  (string, required) The Commercium address for account lookup.
@@ -4110,7 +4112,7 @@ Accounts are unsupported
 
 **Usage:** getaddressesbyaccount "account"
 
-**Short Description:** DEPRECATED. Returns the list of addresses for the given account.
+**Description:** DEPRECATED. Returns the list of addresses for the given account.
 
 NOTE: This is actually useful, with an empty string as an argument it will return all caddrs associated with the account
 
@@ -4151,7 +4153,7 @@ Accounts are unsupported
 
 **Usage:** getbalance ( "account" minconf includeWatchonly )
 
-**Short Description:** Returns the server's total available balance.
+**Description:** Returns the server's total available balance.
 
 **Arguments:**<br/>
 1. "account"        (string, optional) DEPRECATED. If provided, it MUST be set to the empty string "" or to the string "*", either of which will give the total available balance. Passing any other string will result in an error.
@@ -4179,7 +4181,7 @@ As a json rpc call<br/>
 
 **Usage:** getnewaddress
 
-**Short Description:** Returns a new Commercium address for receiving payments.
+**Description:** Returns a new Commercium address for receiving payments.
 
 **Result:**<br/>
     "commerciumaddress" (string) The new Commercium address
@@ -4197,7 +4199,7 @@ Cd6qksya5Aeg5pksuUV26NwroUcQD6BzQh
 
 **Usage:** getrawchangeaddress
 
-**Short Description:** Returns a new Commercium address, for receiving change.
+**Description:** Returns a new Commercium address, for receiving change.
 This is for use with raw transactions, NOT normal use.
 
 **Result:**<br/>
@@ -4214,7 +4216,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getreceivedbyaccount "account" ( minconf )
 
-**Short Description:** DEPRECATED. Returns the total amount received by addresses with <account> in transactions with at least [minconf] confirmations.
+**Description:** DEPRECATED. Returns the total amount received by addresses with <account> in transactions with at least [minconf] confirmations.
 
 **Arguments:**<br/>
 1. "account"      (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
@@ -4246,7 +4248,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getreceivedbyaddress "commerciumaddress" ( minconf )
 
-**Short Description:** Returns the total amount received by the given Commercium address in transactions with at least minconf confirmations.
+**Description:** Returns the total amount received by the given Commercium address in transactions with at least minconf confirmations.
 
 **Arguments:**<br/>
 1. "commerciumaddress"  (string, required) The Commercium address for transactions.
@@ -4283,7 +4285,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** gettransaction "txid" ( includeWatchonly )
 
-**Short Description:** Get detailed information about in-wallet transaction
+**Description:** Get detailed information about in-wallet transaction
 
 **Arguments:**<br/>
 1. "txid" (string, required) The transaction id
@@ -4365,7 +4367,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getunconfirmedbalance
 
-**Short Description:** Returns the server's total unconfirmed balance
+**Description:** Returns the server's total unconfirmed balance
 
 **Examples:**<br/>
 
@@ -4380,7 +4382,7 @@ $ `./commercium-cli getunconfirmedbalance`<br/>
 
 **Usage:** getwalletinfo
 
-**Short Description:** Returns an object containing various wallet state info.
+**Description:** Returns an object containing various wallet state info.
 
 **Result:**<br/>
 ```
@@ -4423,7 +4425,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** importaddress "address" ( "label" rescan )
 
-**Short Description:** Adds an address or script (in hex) that can be watched as if it were in your wallet but cannot be used to spend.
+**Description:** Adds an address or script (in hex) that can be watched as if it were in your wallet but cannot be used to spend.
 
 **Arguments:**<br/>
 1. "address"          (string, required) The address
@@ -4448,7 +4450,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** importprivkey "commerciumprivkey" ( "label" rescan )
 
-**Short Description:** Adds a private key (as returned by dumpprivkey) to your wallet.
+**Description:** Adds a private key (as returned by dumpprivkey) to your wallet.
 
 **Arguments:**<br/>
 1. "commerciumprivkey"   (string, required) The private key (see dumpprivkey)
@@ -4477,7 +4479,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** importwallet "filename"
 
-**Short Description:** Imports caddr keys from a wallet dump file (see dumpwallet).
+**Description:** Imports caddr keys from a wallet dump file (see dumpwallet).
 
 **Arguments:**<br/>
 1. "filename"    (string, required) The wallet file
@@ -4499,7 +4501,7 @@ Import using the json rpc call<br/>
 
 **Usage:** keypoolrefill ( newsize )
 
-**Short Description:** Fills the keypool.
+**Description:** Fills the keypool.
 
 **Arguments:**<br/>
 1. newsize     (numeric, optional, default=100) The new keypool size
@@ -4516,7 +4518,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** listaccounts ( minconf includeWatchonly)
 
-**Short Description:** DEPRECATED. Returns Object that has account names as keys, account balances as values.
+**Description:** DEPRECATED. Returns Object that has account names as keys, account balances as values.
 
 **Arguments:**<br/>
 1. minconf          (numeric, optional, default=1) Only include transactions with at least this many confirmations
@@ -4554,7 +4556,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** listaddressgroupings
 
-**Short Description:** Lists groups of addresses which have had their common ownership
+**Description:** Lists groups of addresses which have had their common ownership
 made public by common use as inputs or as the resulting change in past transactions
 
 **Result:**<br/>
@@ -4601,7 +4603,7 @@ $ `./commercium-cli listaddressgroupings`
 
 **Usage:** listlockunspent
 
-**Short Description:** Returns list of temporarily unspendable outputs.
+**Description:** Returns list of temporarily unspendable outputs.
 See the lockunspent call to lock and unlock transactions for spending.
 
 **Result:**<br/>
@@ -4676,7 +4678,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** listreceivedbyaccount ( minconf includeempty includeWatchonly)
 
-**Short Description:** DEPRECATED. List balances by account.
+**Description:** DEPRECATED. List balances by account.
 
 **Arguments:**<br/>
 1. minconf      (numeric, optional, default=1) The minimum number of confirmations before payments are included.
@@ -4732,7 +4734,7 @@ $ `./curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "
 
 **Usage:** listreceivedbyaddress ( minconf includeempty includeWatchonly)
 
-**Short Description:** List balances by receiving address.
+**Description:** List balances by receiving address.
 
 **Arguments:**<br/>
 1. minconf       (numeric, optional, default=1) The minimum number of confirmations before payments are included.
@@ -4810,7 +4812,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** listsinceblock ( "blockhash" target-confirmations includeWatchonly)
 
-**Short Description:** Get all transactions in blocks since block [blockhash], or all transactions if omitted
+**Description:** Get all transactions in blocks since block [blockhash], or all transactions if omitted
 
 **Arguments:**<br/>
 1. "blockhash"            (string, optional) The block hash to list transactions since
@@ -4959,7 +4961,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** listtransactions ( "account" count from includeWatchonly)
 
-**Short Description:** Returns up to 'count' most recent transactions skipping the first 'from' transactions for account 'account'.
+**Description:** Returns up to 'count' most recent transactions skipping the first 'from' transactions for account 'account'.
 
 **Arguments:**<br/>
 1. "account"    (string, optional) DEPRECATED. The account name. Should be "*".
@@ -5091,7 +5093,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** listunspent ( minconf maxconf  ["address",...] )
 
-**Short Description:** Returns array of unspent transaction outputs
+**Description:** Returns array of unspent transaction outputs
 with between minconf and maxconf (inclusive) confirmations.
 Optionally filter to only include txouts paid to specified addresses.
 Results are an array of Objects, each of which has:
@@ -5195,7 +5197,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** lockunspent unlock [{"txid":"txid","vout":n},...]
 
-**Short Description:** Updates list of temporarily unspendable outputs.
+**Description:** Updates list of temporarily unspendable outputs.
 Temporarily lock (unlock=false) or unlock (unlock=true) specified transaction outputs.
 A locked transaction output will not be chosen by automatic coin selection, when spending Commercium.
 Locks are stored in memory only. Nodes start with zero locked outputs, and the locked output list
@@ -5240,7 +5242,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** move "fromaccount" "toaccount" amount ( minconf "comment" )
 
-**Short Description:** DEPRECATED. Move a specified amount from one account in your wallet to another.
+**Description:** DEPRECATED. Move a specified amount from one account in your wallet to another.
 
 Accounts are not supported so this command will always return an error.
 
@@ -5281,7 +5283,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** sendfrom "fromaccount" "tocommerciumaddress" amount ( minconf "comment" "comment-to" )
 
-**Short Description:** DEPRECATED (use sendtoaddress). Sent an amount from an account to a Commercium address. The amount is a real and is rounded to the nearest 0.00000001.
+**Description:** DEPRECATED (use sendtoaddress). Sent an amount from an account to a Commercium address. The amount is a real and is rounded to the nearest 0.00000001.
 
 **Arguments:**<br/>
 1. "fromaccount"       (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
@@ -5361,7 +5363,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** sendmany "fromaccount" {"address":amount,...} ( minconf "comment" ["address",...] )
 
-**Short Description:** Send multiple times. Amounts are decimal numbers with at most 8 digits of precision.
+**Description:** Send multiple times. Amounts are decimal numbers with at most 8 digits of precision.
 
 **Arguments:**<br/>
 1. "fromaccount"         (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
@@ -5471,7 +5473,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** sendtoaddress "commerciumaddress" amount ( "comment" "comment-to" subtractfeefromamount )
 
-**Short Description:** Send an amount to a given address. The amount is a real and is rounded to the nearest 0.00000001
+**Description:** Send an amount to a given address. The amount is a real and is rounded to the nearest 0.00000001
 
 
 **Arguments:**<br/>
@@ -5502,7 +5504,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** setaccount "commerciumaddress" "account"
 
-**Short Description:** DEPRECATED. Sets the account associated with the given address.
+**Description:** DEPRECATED. Sets the account associated with the given address.
 
 **Arguments:**<br/>
 1. "commerciumaddress"  (string, required) The Commercium address to be associated with an account.
@@ -5530,7 +5532,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** settxfee amount
 
-**Short Description:** Set the transaction fee per kB.
+**Description:** Set the transaction fee per kB.
 
 **Arguments:**<br/>
 1. amount         (numeric, required) The transaction fee in CMM/kB rounded to the nearest 0.00000001
@@ -5549,7 +5551,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** signmessage "commerciumaddress" "message"
 
-**Short Description:** Sign a message with the private key of an address
+**Description:** Sign a message with the private key of an address
 
 **Arguments:**<br/>
 1. "commerciumaddress"  (string, required) The Commercium address to use for the private key.
@@ -5577,7 +5579,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_exportkey "zaddr"
 
-**Short Description:** Reveals the zkey corresponding to 'zaddr'.
+**Description:** Reveals the zkey corresponding to 'zaddr'.
 Then the z_importkey can be used with this output
 
 **Arguments:**<br/>
@@ -5599,7 +5601,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_exportviewingkey "zaddr"
 
-**Short Description:** Reveals the viewing key corresponding to 'zaddr'.
+**Description:** Reveals the viewing key corresponding to 'zaddr'.
 Then the z_importviewingkey can be used with this output
 
 **Arguments:**<br/>
@@ -5619,7 +5621,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_exportwallet "filename"
 
-**Short Description:** Exports all wallet keys, for caddr and zaddr, in a human-readable format.  Overwriting an existing file is not permitted.
+**Description:** Exports all wallet keys, for caddr and zaddr, in a human-readable format.  Overwriting an existing file is not permitted.
 
 **Arguments:**<br/>
 1. "filename"    (string, required) The filename, saved in folder set by commerciumd -exportdir option
@@ -5639,7 +5641,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_getbalance "address" ( minconf )
 
-**Short Description:** Returns the balance of a caddr or zaddr belonging to the node's wallet.
+**Description:** Returns the balance of a caddr or zaddr belonging to the node's wallet.
 
 CAUTION: If the wallet has only an incoming viewing key for this address, then spends cannot be
 detected, and so the returned balance may be larger than the actual balance.
@@ -5672,7 +5674,7 @@ $ `./commercium-cli z_getbalance "myaddress" 5`
 
 **Usage:** z_getnewaddress ( type )
 
-**Short Description:** Returns a new shielded address for receiving payments.
+**Description:** Returns a new shielded address for receiving payments.
 
 With no arguments, returns a Sapling address.
 
@@ -5699,7 +5701,7 @@ zs1njt28p0kt26fl3qhnkwgtmz3v9ay08dlpqhzd5qhp3lqwznjmwe6kq2qled36szv4scw24q0uzu
 
 **Usage:** z_getoperationresult (["operationid", ... ])
 
-**Short Description:** Retrieve the result and status of an operation which has finished, and then remove the operation from memory.
+**Description:** Retrieve the result and status of an operation which has finished, and then remove the operation from memory.
 
 HINT: Use the command `./commercium-cli z_listoperationids` to get a list of "operationid".
 
@@ -5723,7 +5725,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_getoperationstatus (["operationid", ... ])
 
-**Short Description:** Get operation status and any associated result or error data. The operation will remain in memory.
+**Description:** Get operation status and any associated result or error data. The operation will remain in memory.
 
 **Arguments:**<br/>1. "operationid" (array, optional) A list of operation ids we are interested in. If not provided, examine all operations known to the node.
 
@@ -5739,7 +5741,7 @@ $ `./commercium-cli z_getoperationstatus '["opid-e21030af-048b-48b7-8408-6ee5417
 
 **Usage:** z_gettotalbalance ( minconf includeWatchonly )
 
-**Short Description:** Return the total value of funds stored in the node's wallet.
+**Description:** Return the total value of funds stored in the node's wallet.
 
 CAUTION: If the wallet contains any addresses for which it only has incoming viewing keys,
 the returned private balance may be larger than the actual balance, because spends cannot
@@ -5774,7 +5776,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_importkey "zkey" ( rescan startHeight )
 
-**Short Description:** Adds a zkey (as returned by z_exportkey) to your wallet.
+**Description:** Adds a zkey (as returned by z_exportkey) to your wallet.
 
 **Arguments:**<br/>
 1. "zkey"             (string, required) The zkey (see z_exportkey)
@@ -5807,7 +5809,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_importviewingkey "vkey" ( rescan startHeight )
 
-**Short Description:** Adds a viewing key (as returned by z_exportviewingkey) to your wallet.
+**Description:** Adds a viewing key (as returned by z_exportviewingkey) to your wallet.
 
 **Arguments:**<br/>
 1. "vkey"             (string, required) The viewing key (see z_exportviewingkey)
@@ -5840,7 +5842,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_importwallet "filename"
 
-**Short Description:** Imports caddr and zaddr keys from a wallet export file (see z_exportwallet).
+**Description:** Imports caddr and zaddr keys from a wallet export file (see z_exportwallet).
 
 **Arguments:**<br/>
 1. "filename"    (string, required) The wallet file
@@ -5862,7 +5864,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_listaddresses ( includeWatchonly )
 
-**Short Description:** Returns the list of Sprout and Sapling shielded addresses belonging to the wallet.
+**Description:** Returns the list of Sprout and Sapling shielded addresses belonging to the wallet.
 
 **Arguments:**<br/>
 1. includeWatchonly (bool, optional, default=false) Also include watchonly addresses (see 'z_importviewingkey')
@@ -5884,7 +5886,7 @@ $ `./commercium-cli z_listaddresses`
 
 **Usage:** z_listoperationids
 
-**Short Description:** Returns the list of operation ids currently known to the wallet.
+**Description:** Returns the list of operation ids currently known to the wallet.
 
 **Arguments:**<br/>
 1. "status"         (string, optional) Filter result by the operation's state e.g. "success".
@@ -5911,7 +5913,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_listreceivedbyaddress "address" ( minconf )
 
-**Short Description:** Return a list of amounts received by a zaddr belonging to the node's wallet.
+**Description:** Return a list of amounts received by a zaddr belonging to the node's wallet.
 
 **Arguments:**<br/>
 1. "address"        (string) The private address.
@@ -5959,7 +5961,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_listunspent ( minconf maxconf includeWatchonly ["zaddr",...] )
 
-**Short Description:** Returns array of unspent shielded notes with between minconf and maxconf (inclusive) confirmations.
+**Description:** Returns array of unspent shielded notes with between minconf and maxconf (inclusive) confirmations.
 
 Optionally filter to only include notes sent to specified addresses.
 When minconf is 0, unspent notes with zero confirmations are returned, even though they are not immediately spendable.
@@ -6014,7 +6016,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_mergetoaddress ["fromaddress", ... ] "toaddress" ( fee ) ( transparent_limit ) ( shielded_limit ) ( memo )
 
-**Short Description:** Merge multiple UTXOs and notes into a single UTXO or note.  Coinbase UTXOs are ignored; use `z_shieldcoinbase` to combine those into a single note.
+**Description:** Merge multiple UTXOs and notes into a single UTXO or note.  Coinbase UTXOs are ignored; use `z_shieldcoinbase` to combine those into a single note.
 
 WARNING: z_mergetoaddress is disabled.<br/>
 To enable it, restart zcashd with the -experimentalfeatures and
@@ -6073,7 +6075,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** z_sendmany "fromaddress" [{"address":... ,"amount":...},...] ( minconf ) ( fee )
 
-**Short Description:** Send multiple times. Amounts are decimal numbers with at most 8 digits of precision. Change generated from a caddr flows to a new caddr address, while change generated from a zaddr returns to itself. When sending coinbase UTXOs to a zaddr, change is not allowed. The entire value of the UTXO(s) must be consumed. Before Sapling activates, the maximum number of zaddr outputs is 54 due to transaction size limits.
+**Description:** Send multiple times. Amounts are decimal numbers with at most 8 digits of precision. Change generated from a caddr flows to a new caddr address, while change generated from a zaddr returns to itself. When sending coinbase UTXOs to a zaddr, change is not allowed. The entire value of the UTXO(s) must be consumed. Before Sapling activates, the maximum number of zaddr outputs is 54 due to transaction size limits.
 
 **Arguments:**<br/>
 1. "fromaddress" (string, required) The caddr or zaddr to send the funds from.
@@ -6102,7 +6104,7 @@ $ `./commercium-cli z_sendmany "CeZ5jYCWN8q633M9dykZ4nbj5MDrgjYtTm" '[{"address"
 
 **Usage:** z_shieldcoinbase "fromaddress" "tozaddress" ( fee ) ( limit )
 
-**Short Description:** Shield transparent coinbase funds by sending to a shielded zaddr. This is an asynchronous operation and utxos selected for shielding will be locked. If there is an error, they are unlocked. The RPC call listlockunspent can be used to return a list of locked utxos. The number of coinbase utxos selected for shielding can be limited by the caller. If the limit parameter is set to zero, and Overwinter is not yet active, the -mempooltxinputlimit option will determine the number of uxtos. Any limit is constrained by the consensus rule defining a maximum transaction size of 100000 bytes before Sapling, and 2000000 bytes once Sapling activates.
+**Description:** Shield transparent coinbase funds by sending to a shielded zaddr. This is an asynchronous operation and utxos selected for shielding will be locked. If there is an error, they are unlocked. The RPC call listlockunspent can be used to return a list of locked utxos. The number of coinbase utxos selected for shielding can be limited by the caller. If the limit parameter is set to zero, and Overwinter is not yet active, the -mempooltxinputlimit option will determine the number of uxtos. Any limit is constrained by the consensus rule defining a maximum transaction size of 100000 bytes before Sapling, and 2000000 bytes once Sapling activates.
 
 **Arguments:**<br/>
 1. "fromaddress"         (string, required) The address is a caddr or "*" for all caddrs belonging to the wallet.
@@ -6139,7 +6141,7 @@ $ `./commercium-cli z_shieldcoinbase "*" "zcE1ZcsGbFnhLwLerHkqQmQtizK6wyGeJRAViD
 
 **Usage:** zcbenchmark benchmarktype samplecount
 
-**Short Description:** Runs a benchmark of the selected type samplecount times,
+**Description:** Runs a benchmark of the selected type samplecount times,
 returning the running times of each sample.
 
 **Arguments:**<br/>
@@ -6166,7 +6168,7 @@ Output: [
   inputs: a JSON object mapping {note: zcsecretkey, ...}<br/>
   outputs: a JSON object mapping {zcaddr: value, ...}<br/>
 
-**Short Description:** Runs a benchmark of the selected type sample count times,
+**Description:** Runs a benchmark of the selected type sample count times,
 returning the running times of each sample.
 
 DEPRECATED. Splices a joinsplit into rawtx. Inputs are unilaterally confidential.
@@ -6194,7 +6196,7 @@ Output: {
 
 **Usage:** zcrawkeygen
 
-**Short Description:** DEPRECATED. Generate a zcaddr which can send and receive confidential values.
+**Description:** DEPRECATED. Generate a zcaddr which can send and receive confidential values.
 
 **Result:**<br/>
 ```
@@ -6222,7 +6224,7 @@ $ `./commercium-cli zcrawkeygen`<br/>
 
 **Usage:** zcrawreceive zcsecretkey encryptednote
 
-**Short Description:** DEPRECATED. Decrypts encryptednote and checks if the coin commitments are in the blockchain as indicated by the "exists" result.
+**Description:** DEPRECATED. Decrypts encryptednote and checks if the coin commitments are in the blockchain as indicated by the "exists" result.
 
 **Arguments:**<br/>
 
@@ -6242,7 +6244,7 @@ Output: {
 
 **Usage:** zcsamplejoinsplit
 
-**Short Description:** Perform a joinsplit and return the JSDescription.
+**Description:** Perform a joinsplit and return the JSDescription.
 
 **Arguments:**<br/>
 
