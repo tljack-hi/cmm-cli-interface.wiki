@@ -2906,7 +2906,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 Or try a connection to a node once.
 
 **Arguments:**<br/>
-1. "node"     (string, required) The node (see getpeerinfo for nodes)
+1. "node"     (string, required) The node (see [getpeerinfo](#getpeerinfo) for nodes)
 2. "command"  (string, required) 'add' to add a node to the list, 'remove' to remove a node from the list, 'onetry' to try a connection to the node once
 
 **Examples:**<br/>
@@ -2936,7 +2936,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 **Description:** Immediately disconnects from the specified node.
 
 **Arguments:**<br/>
-1. "node"     (string, required) The node (see getpeerinfo for nodes)
+1. "node"     (string, required) The node (see [getpeerinfo](#getpeerinfo) for nodes)
 
 **Examples:**<br/>
 $ `./commercium-cli disconnectnode "192.168.0.6:2019"`
@@ -3299,7 +3299,8 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 **Usage:** ping
 
 **Description:** Requests that a ping be sent to all other nodes, to measure ping time.
-Results provided in getpeerinfo, pingtime and pingwait fields are decimal seconds.
+
+Results provided in [getpeerinfo](#getpeerinfo), pingtime and pingwait fields are decimal seconds.
 Ping command is handled in queue with all other commands, so it measures processing backlog, not just network ping.
 
 **Examples:**<br/>
@@ -3316,7 +3317,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 **Description:** Attempts add or remove a IP/Subnet from the banned list.
 
 **Arguments:**<br/>
-1. "ip(/netmask)" (string, required) The IP/Subnet (see getpeerinfo for nodes ip) with a optional netmask (default is /32 = single ip)
+1. "ip(/netmask)" (string, required) The IP/Subnet (see [getpeerinfo](#getpeerinfo) for nodes ip) with a optional netmask (default is /32 = single ip)
 2. "command"      (string, required) 'add' to add a IP/Subnet to the list, 'remove' to remove a IP/Subnet from the list
 3. "bantime"      (numeric, optional) time in seconds how long (or until when if [absolute] is set) the ip is banned (0 or empty means using the default time of 24h which can also be overwritten by the -bantime startup argument)
 4. "absolute"     (boolean, optional) If set, the bantime must be a absolute timestamp in seconds since epoch (Jan 1 1970 GMT)
