@@ -3086,7 +3086,17 @@ $ `./commercium-cli getdeprecationinfo`
 }
 ```
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getdeprecationinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
-
+```
+{
+  "result": {
+    "version": 3000450,
+    "subversion": "/MagicBean:3.0.4/",
+    "deprecationheight": 1524160
+  },
+  "error": null,
+  "id": "curltest"
+}
+```
 
 <hr>
 
