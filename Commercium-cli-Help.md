@@ -3413,7 +3413,7 @@ Banned IPs may be found with [listbanned](#listbanned). All banned IPs may be cl
 4. "absolute"     (boolean, optional) If set, the bantime must be a absolute timestamp in seconds since epoch (Jan 1 1970 GMT)
 
 **Examples:**<br/>
-$ `./commercium-cli setban "192.168.0.6" "add" 86400`
+$ `./commercium-cli setban "192.168.0.6" "add" 86400` <br/>
 $ `./commercium-cli listbanned`
 ```
 [
@@ -3423,7 +3423,7 @@ $ `./commercium-cli listbanned`
   }
 ]
 ```
-$ `./commercium-cli setban "192.168.0.0/24" "add"`
+$ `./commercium-cli setban "192.168.0.0/24" "add"` <br/>
 $ `./commercium-cli listbanned`
 ```
 [
