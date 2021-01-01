@@ -2949,9 +2949,9 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** getaddednodeinfo dns ( "node" )
 
-**Description:** Returns information about the given added node, or all added nodes (note that onetry addnodes are not listed here) If dns is false, only a list of added nodes will be provided, otherwise connected information will also be available.
+**Description:** Returns information about the given added node, or all added nodes (note that onetry addnodes are not listed here). If dns is false, only a list of added nodes will be provided, otherwise connected information will also be available.
 
-Nodes are added or removed via addnode or by setting "addnode=seed01.commercium.net" (for example) in commercium.conf
+Nodes are added or removed via [addnode](#addnode) or by setting "addnode=seed01.commercium.net" (for example) in commercium.conf
 
 **Arguments:**<br/>
 1. dns        (boolean, required) If false, only a list of added nodes will be provided, otherwise connected information will also be available.
