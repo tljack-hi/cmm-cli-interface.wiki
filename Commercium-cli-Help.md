@@ -3214,8 +3214,8 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 [
   {
     "id": n,                   (numeric) Peer index
-    "addr":"host:port",      (string) The ip address and port of the peer
-    "addrlocal":"ip:port",   (string) local address
+    "addr":"host:port",        (string) The ip address and port of the peer
+    "addrlocal":"ip:port",     (string) local address
     "services":"xxxxxxxxxxxxxxxx",   (string) The services offered
     "lastsend": ttt,           (numeric) The time in seconds since epoch (Jan 1 1970 GMT) of the last send
     "lastrecv": ttt,           (numeric) The time in seconds since epoch (Jan 1 1970 GMT) of the last receive
@@ -3233,9 +3233,11 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
     "synced_headers": n,       (numeric) The last header we have in common with this peer
     "synced_blocks": n,        (numeric) The last block we have in common with this peer
     "inflight": [
-       n,                        (numeric) The heights of blocks we're currently asking from this peer
+       n,                      (numeric) The heights of blocks we're currently asking from this peer
        ...
     ]
+    "whitelisted":             (boolean) true or false\n"
+
   }
   ,...
 ]
@@ -3275,7 +3277,36 @@ $ `./commercium-cli getpeerinfo`
 ```
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getpeerinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
-
+```
+{
+  "result": [
+    {
+      "id": 1,
+      "addr": "207.154.252.220:2019",
+      "addrlocal": "209.181.138.85:45390",
+      "services": "0000000000000005",
+      "lastsend": 1609469365,
+      "lastrecv": 1609469379,
+      "bytessent": 53551,
+      "bytesrecv": 65100,
+      "conntime": 1609466423,
+      "timeoffset": 0,
+      "pingtime": 0.187371,
+      "version": 170009,
+      "subver": "/MagicBean:2.0.3/",
+      "inbound": false,
+      "startingheight": 1020536,
+      "banscore": 0,
+      "synced_headers": 1020538,
+      "synced_blocks": 1020538,
+      "inflight": [],
+      "whitelisted": false
+    }
+  ],
+  "error": null,
+  "id": "curltest"
+}
+```
 <hr>
 
 ### listbanned
