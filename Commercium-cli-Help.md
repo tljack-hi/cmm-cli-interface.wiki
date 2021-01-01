@@ -3150,30 +3150,30 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 ```
 {
   "version": xxxxx,                      (numeric) the server version
-  "subversion": "/MagicBean:x.y.z[-v]/",     (string) the server subversion string
+  "subversion": "/MagicBean:x.y.z[-v]/", (string) the server subversion string
   "protocolversion": xxxxx,              (numeric) the protocol version
-  "localservices": "xxxxxxxxxxxxxxxx", (string) the services we offer to the network
+  "localservices": "xxxxxxxxxxxxxxxx",   (string) the services we offer to the network
   "timeoffset": xxxxx,                   (numeric) the time offset
   "connections": xxxxx,                  (numeric) the number of connections
   "networks": [                          (array) information per network
   {
-    "name": "xxx",                     (string) network (ipv4, ipv6 or onion)
+    "name": "xxx",                       (string) network (ipv4, ipv6 or onion)
     "limited": true|false,               (boolean) is the network limited using -onlynet?
     "reachable": true|false,             (boolean) is the network reachable?
-    "proxy": "host:port"               (string) the proxy that is used for this network, or empty if none
+    "proxy": "host:port"                 (string) the proxy that is used for this network, or empty if none
   }
   ,...
   ],
   "relayfee": x.xxxxxxxx,                (numeric) minimum relay fee for non-free transactions in CMM/kB
   "localaddresses": [                    (array) list of local addresses
   {
-    "address": "xxxx",                 (string) network address
+    "address": "xxxx",                   (string) network address
     "port": xxx,                         (numeric) network port
     "score": xxx                         (numeric) relative score
   }
   ,...
   ]
-  "warnings": "..."                    (string) any network warnings (such as alert messages)
+  "warnings": "..."                      (string) any network warnings (such as alert messages)
 }
 ```
 
@@ -3181,12 +3181,12 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 $ `./commercium-cli getnetworkinfo`
 ```
 {
-  "version": 2000350,
-  "subversion": "/MagicBean:2.0.3/",
-  "protocolversion": 170009,
+  "version": 3000450,
+  "subversion": "/MagicBean:3.0.4/",
+  "protocolversion": 170008,
   "localservices": "0000000000000005",
   "timeoffset": 0,
-  "connections": 30,
+  "connections": 28,
   "networks": [
     {
       "name": "ipv4",
@@ -3213,12 +3213,51 @@ $ `./commercium-cli getnetworkinfo`
   "relayfee": 0.00000100,
   "localaddresses": [
   ],
-  "warnings": ""
+  "warnings": "WARNING: check your network connection, 7 blocks received in the last 4 hours (240 expected)"
 }
 ```
 
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnetworkinfo", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
-
+```
+{
+  "result": {
+    "version": 3000450,
+    "subversion": "/MagicBean:3.0.4/",
+    "protocolversion": 170008,
+    "localservices": "0000000000000005",
+    "timeoffset": 0,
+    "connections": 28,
+    "networks": [
+      {
+        "name": "ipv4",
+        "limited": false,
+        "reachable": true,
+        "proxy": "",
+        "proxy_randomize_credentials": false
+      },
+      {
+        "name": "ipv6",
+        "limited": false,
+        "reachable": true,
+        "proxy": "",
+        "proxy_randomize_credentials": false
+      },
+      {
+        "name": "onion",
+        "limited": true,
+        "reachable": false,
+        "proxy": "",
+        "proxy_randomize_credentials": false
+      }
+    ],
+    "relayfee": 1e-06,
+    "localaddresses": [],
+    "warnings": "WARNING: check your network connection, 7 blocks received in the last 4 hours (240 expected)"
+  },
+  "error": null,
+  "id": "curltest"
+}
+``
 <hr>
 
 ### getpeerinfo
@@ -3365,6 +3404,8 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Description:** Attempts add or remove a IP/Subnet from the banned list.
 
+Banned IPs may be found with [listbanned](#listbanned). All banned IPs may be cleared with [clearbanned](#clearbanned).
+
 **Arguments:**<br/>
 1. "ip(/netmask)" (string, required) The IP/Subnet (see [getpeerinfo](#getpeerinfo) for nodes ip) with a optional netmask (default is /32 = single ip)
 2. "command"      (string, required) 'add' to add a IP/Subnet to the list, 'remove' to remove a IP/Subnet from the list
@@ -3373,11 +3414,57 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Examples:**<br/>
 $ `./commercium-cli setban "192.168.0.6" "add" 86400`
-
+$ `./commercium-cli listbanned`
+```
+[
+  {
+    "address": "192.168.0.6/255.255.255.255",
+    "banned_until": 1609569606
+  }
+]
+```
 $ `./commercium-cli setban "192.168.0.0/24" "add"`
-
+$ `./commercium-cli listbanned`
+```
+[
+  {
+    "address": "192.168.0.0/255.255.255.0",
+    "banned_until": 1609571759
+  }
+]
+```
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setban", "params": ["192.168.0.6", "add" 86400] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
-
+```
+{
+  "result": null,
+  "error": null,
+  "id": "curltest"
+}
+```
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listbanned", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+```
+{
+  "result": [
+    {
+      "address": "192.168.0.6/255.255.255.255",
+      "banned_until": 1609570332
+    }
+  ],
+  "error": null,
+  "id": "curltest"
+}
+```
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setban", "params": ["192.168.0.6", "add" 86400] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+```
+{
+  "result": null,
+  "error": {
+    "code": -23,
+    "message": "Error: IP/Subnet already banned"
+  },
+  "id": "curltest"
+}
+```
 <hr>
 
 ## Rawtransactions
