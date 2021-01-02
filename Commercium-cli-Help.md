@@ -3373,6 +3373,8 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 **Description:** List all banned IPs/Subnets.
 
 **Examples:**<br/>
+For examples, see [setban](#setban).
+
 $ `./commercium-cli listbanned`
 ```
 [
