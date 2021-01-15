@@ -4232,30 +4232,37 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 ### getaccountaddress
 
-**Usage:** getaccountaddress "commerciumaddress"
+**Usage:** getaccountaddress "account"
 
-**Description:** DEPRECATED. Returns the account associated with the given address.
+**Description:** DEPRECATED. Returns the current Commercium address for receiving payments to this account.
 
 **Arguments:**<br/>
-1. "commerciumaddress"  (string, required) The Commercium address for account lookup.
+1. "account"       (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
 
 **Result:**<br/>
-```
-error code: -11
-error message:
-Accounts are unsupported
-```
+"commerciumaddress"   (string) The account Commercium address
 
 **Examples:**<br/>
 
-$ `./commercium-cli getaccount "t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"`
+`> commercium-cli getaccountaddress "myaccount"`
 ```
 error code: -11
 error message:
 Accounts are unsupported
 ```
-`$ curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaccount", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+`> commercium-cli getaccountaddress ""`
+```
+C3MLbcatx81Ug3AuSzR6h16wHuqJeg3pLp
+```
 
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaccountaddress", "params": [""] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+```
+{
+  "result": "C3MLbcatx81Ug3AuSzR6h16wHuqJeg3pLp",
+  "error": null,
+  "id": "curltest"
+}
+```
 <hr>
 
 ### getaddressesbyaccount
@@ -4319,11 +4326,11 @@ $ `./commercium-cli getbalance`<br/>
 `11460.50512376`
 
 The total amount in the wallet at least 5 blocks confirmed<br/>
-$ `./commercium-cli getbalance "*" 6`<br/>
+$ `./commercium-cli getbalance "*" 5`<br/>
 `11460.50512376`
 
 As a json rpc call<br/>
-`curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbalance", "params": ["*", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+`curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbalance", "params": ["*", 5] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
@@ -4337,16 +4344,14 @@ As a json rpc call<br/>
     "commerciumaddress" (string) The new Commercium address
 
 **Examples:**<br/>
-
+`> commercium-cli getnewaddress`
 ```
-> commercium-cli getnewaddress
-
 CoUcsya5AeQhd6qkg5pksuUQD6BzV26Nwr
 ```
 
-```
-> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnewaddress", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/
 
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnewaddress", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+```
 {
   "result": "CMTuhoHUkLp9pSizQVtpBW3RFaV9a85AfS",
   "error": null,
