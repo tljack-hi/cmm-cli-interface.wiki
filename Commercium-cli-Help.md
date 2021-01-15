@@ -5686,26 +5686,17 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Usage:** setaccount "commerciumaddress" ""
 
-**Description:** DEPRECATED. Sets the account associated with the given address.
+**Description:** DEPRECATED. Sets the account associated with the given address.<br/>
 NOTE: Can only set the Commercium address to the default account which is not useful.
 
 **Arguments:**<br/>
 1. "commerciumaddress"  (string, required) The Commercium address to be associated with an account.
-2. ""            (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
+2. ""                   (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
 
 **Examples:**<br/>
-Using a valid Commercium address:<br/>
+When using a valid Commercium address:<br\>
 `> commercium-cli setaccount "CLpzRMSUgwpuqJeg3b16ca6h31HLtx83Au" ""`
 
-Trying to set the account to anything other than ""<br/>
-`> commercium-cli setaccount "CLpzRMSUgwpuqJeg3b16ca6h31HLtx83Au" "tabby"`
-```
-error code: -11
-error message:
-Accounts are unsupported
-```
-
-Using a valid Commercium Address:<br/>
 `> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setaccount", "params": ["CLpzRMSUgwpuqJeg3b16ca6h31HLtx83Au", ""] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 ```
 {
