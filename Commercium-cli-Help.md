@@ -5024,7 +5024,7 @@ $ `./commercium-cli listunspent`
 
 Lock an unspent transaction<br/>
 
-$ `./commercium-cli lockunspent false "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"`
+`> commercium-cli lockunspent false \"[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]\"`
 ```
 true
 ```
@@ -5048,7 +5048,7 @@ $ `./commercium-cli listlockunspent`
 
 Unlock the transaction again<br/>
 
-$ `./commercium-cli lockunspent true "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"`
+$ `./commercium-cli lockunspent true \"[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]\"`
 ```
 true
 ```
