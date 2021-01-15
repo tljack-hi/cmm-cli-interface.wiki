@@ -4208,24 +4208,20 @@ If exportdir is not set then you will receive the error:<br/>
 There are two ways to fix this:
 >1) Restart commerciumd as "commerciumd -exportdir=/home/myusername/mydirectory"
 >2) Edit commercium.conf to set exportdir to the directory you want to hold the wallet backups:
->exportdir=/home/myusername/mydirectory
+>exportdir=/home/myusername/mydirectory<br/>
 >And then restart commerciumd
 
 **Arguments:**<br/>
-`
-1. "destination"   (string, required) The destination filename, saved in the directory set by -exportdir option.
-`
+> 1. "destination"   (string, required) The destination filename, saved in the directory set by -exportdir option.
 
 **Result:**<br/>
-`
-"path"             (string) The full path of the destination file
-`
+> "path"             (string) The full path of the destination file
 
 **Examples:**<br/>
 
-$ `./commercium-cli backupwallet "backupdata"`
+`> /commercium-cli backupwallet "backupdata"`
 
-$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "backupwallet", "params": ["backupdata"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "backupwallet", "params": ["backupdata"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
