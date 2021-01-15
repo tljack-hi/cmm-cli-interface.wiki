@@ -4212,10 +4212,14 @@ There are two ways to fix this:<br/>
 >Save and then restart commerciumd
 
 **Arguments:**<br/>
-`1. "destination"   (string, required) The destination filename, saved in the directory set by -exportdir option.`
+```
+1. "destination"   (string, required) The destination filename, saved in the directory set by -exportdir option.
+```
 
 **Result:**<br/>
-`"path"             (string) The full path of the destination file`
+```
+"path"             (string) The full path of the destination file
+```
 
 **Examples:**<br/>
 
@@ -4602,48 +4606,48 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Arguments:**<br/>
 ```
-1. "txid" (string, required) The transaction id
-2. "includeWatchonly" (bool, optional,#!/usr/bin/env python3 default=false) Whether to include watchonly addresses in balance calculation and details[]
+1. "txid"                    (string, required) The transaction id
+2. "includeWatchonly"        (bool, optional,default=false) Whether to include watchonly addresses in balance calculation and details[]
 ```
 
 **Result:**<br/>
 ```
 {
-  "amount" : x.xxx,        (numeric) The transaction amount in CMM
-  "confirmations" : n,     (numeric) The number of confirmations
-  "blockhash" : "hash",    (string) The block hash
-  "blockindex" : xx,       (numeric) The block index
-  "blocktime" : ttt,       (numeric) The time in seconds since epoch (1 Jan 1970 GMT)
-  "txid" : "transactionid",(string) The transaction id.
-  "time" : ttt,            (numeric) The transaction time in seconds since epoch (1 Jan 1970 GMT)
-  "timereceived" : ttt,    (numeric) The time received in seconds since epoch (1 Jan 1970 GMT)
+  "amount" : x.xxx,          (numeric) The transaction amount in CMM
+  "confirmations" : n,       (numeric) The number of confirmations
+  "blockhash" : "hash",      (string) The block hash
+  "blockindex" : xx,         (numeric) The block index
+  "blocktime" : ttt,         (numeric) The time in seconds since epoch (1 Jan 1970 GMT)
+  "txid" : "transactionid",  (string) The transaction id.
+  "time" : ttt,              (numeric) The transaction time in seconds since epoch (1 Jan 1970 GMT)
+  "timereceived" : ttt,      (numeric) The time received in seconds since epoch (1 Jan 1970 GMT)
   "details" : [
     {
-      "account" : "accountname",  (string) DEPRECATED. The account name involved in the transaction, can be "" for the default account.
-      "address" : "commerciumaddress",(string) The Commercium address involved in the transaction     
-      "category" : "send|receive",    (string) The category, either 'send' or 'receive'                  
-      "amount" : x.xxx                (numeric) The amount in CMM
-      "vout" : n,                     (numeric) the vout value
+      "account" : "accountname",        (string) DEPRECATED. The account name involved in the transaction, can be "" for the default account.
+      "address" : "commerciumaddress",  (string) The Commercium address involved in the transaction     
+      "category" : "send|receive",      (string) The category, either 'send' or 'receive'                  
+      "amount" : x.xxx                  (numeric) The amount in CMM
+      "vout" : n,                       (numeric) the vout value
     }
     ,...
   ],
   "vjoinsplit" : [
     {
-      "anchor" : "treestateref",      (string) Merkle root of note commitment tree
-      "nullifiers" : [ string, ... ]  (string) Nullifiers of input notes
-      "commitments" : [ string, ... ] (string) Note commitments for note outputs
-      "macs" : [ string, ... ]        (string) Message authentication tags
-      "vpub_old" : x.xxx              (numeric) The amount removed from the transparent value pool
-      "vpub_new" : x.xxx,             (numeric) The amount added to the transparent value pool
+      "anchor" : "treestateref",        (string) Merkle root of note commitment tree
+      "nullifiers" : [ string, ... ]    (string) Nullifiers of input notes
+      "commitments" : [ string, ... ]   (string) Note commitments for note outputs
+      "macs" : [ string, ... ]          (string) Message authentication tags
+      "vpub_old" : x.xxx                (numeric) The amount removed from the transparent value pool
+      "vpub_new" : x.xxx,               (numeric) The amount added to the transparent value pool
     }
     ,...
   ],
-  "hex" : "data"                      (string) Raw data for transaction
+  "hex" : "data"                        (string) Raw data for transaction
 }
 ```
 
 **Examples:**<br/>
-$ `./commercium-cli gettransaction 244ea6209284ae6ae65d3e69e02ee695d2efe614e62b56fa468fe23ec07689ff`
+`> commercium-cli gettransaction 244ea6209284ae6ae65d3e69e02ee695d2efe614e62b56fa468fe23ec07689ff`
 ```
 {
   "amount": 1.80000000,
@@ -4674,7 +4678,7 @@ $ `./commercium-cli gettransaction 244ea6209284ae6ae65d3e69e02ee695d2efe614e62b5
 }
 ```
 
-$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettransaction", "params": ["1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettransaction", "params": ["244ea6209284ae6ae65d3e69e02ee695d2efe614e62b56fa468fe23ec07689ff"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
