@@ -4232,27 +4232,34 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 ### getaccountaddress
 
-**Usage:** getaccountaddress "account"
+**Usage:** getaccountaddress ""
 
 **Description:** DEPRECATED. Returns the current Commercium address for receiving payments to this account.
 
 **Arguments:**<br/>
-1. "account"       (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
+1. "account"       (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error. Not passing the empty string will result in an error.
 
 **Result:**<br/>
 "commerciumaddress"   (string) The account Commercium address
 
 **Examples:**<br/>
 
+`> commercium-cli getaccountaddress`
+```
+error code: -1
+error message:
+[displays this help message]
+```
+`> commercium-cli getaccountaddress ""`
+```
+C3MLbcatx81Ug3AuSzR6h16wHuqJeg3pLp
+```
+
 `> commercium-cli getaccountaddress "myaccount"`
 ```
 error code: -11
 error message:
 Accounts are unsupported
-```
-`> commercium-cli getaccountaddress ""`
-```
-C3MLbcatx81Ug3AuSzR6h16wHuqJeg3pLp
 ```
 
 `> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaccountaddress", "params": [""] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
