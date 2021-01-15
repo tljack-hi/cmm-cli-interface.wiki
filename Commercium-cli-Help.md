@@ -4265,7 +4265,7 @@ Accounts are unsupported
 `> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getaccountaddress", "params": [""] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 ```
 {
-  "result": "C3MLbcatx81Ug3AuSzR6h16wHuqJeg3pLp",
+  "result": "C3MLbcatx81Ug3AuSzR6h16wHuqJeg3pLp",se
   "error": null,
   "id": "curltest"
 }
@@ -5687,6 +5687,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 **Usage:** setaccount "commerciumaddress" ""
 
 **Description:** DEPRECATED. Sets the account associated with the given address.
+NOTE: Can only set the Commercium address to the default account which is not useful.
 
 **Arguments:**<br/>
 1. "commerciumaddress"  (string, required) The Commercium address to be associated with an account.
@@ -5710,19 +5711,6 @@ Using a valid Commercium Address:<br/>
 {
   "result": null,
   "error": null,
-  "id": "curltest"
-}
-```
-
-Using an invalid Commercium Address:<br/>
-`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setaccount", "params": ["xyzzy", ""] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
-```
-{
-  "result": null,
-  "error": {
-    "code": -5,
-    "message": "Invalid Commercium address"
-  },
   "id": "curltest"
 }
 ```
