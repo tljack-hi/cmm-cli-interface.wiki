@@ -4554,25 +4554,25 @@ amount   (numeric) The total amount in CMM received at this address.
 
 **Examples:**<br/>
 The amount from transactions with at least 1 confirmation<br/>
-$ `./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9"`
+$ `./commercium-cli getreceivedbyaddress "CiZw9wUhZYnipXZL3QnZfX98boFozvACM4"`
 ```
 1996.84062814
 ```
 
 The amount including unconfirmed transactions, zero confirmations<br/>
-$ `./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9" 0`
+$ `./commercium-cli getreceivedbyaddress "CiZw9wUhZYnipXZL3QnZfX98boFozvACM4" 0`
 ```
 1996.84062814
 ```
 
 The amount with at least 6 confirmations, very safe<br/>
-$ `./commercium-cli getreceivedbyaddress "CYnZboFonZL3Q9wUhZipXX8fizvACM4Zw9" 6`
+$ `./commercium-cli getreceivedbyaddress "CiZw9wUhZYnipXZL3QnZfX98boFozvACM4" 6`
 ```
 1996.84062814
 ```
 
 As a json rpc call<br/>
-$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaddress", "params": ["t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaddress", "params": ["CiZw9wUhZYnipXZL3QnZfX98boFozvACM4", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
