@@ -4379,10 +4379,19 @@ This is for use with raw transactions, NOT normal use.
 "address"    (string) The address
 
 **Examples:**<br/>
-$ `./commercium-cli getrawchangeaddress`
+`> commercium-cli getrawchangeaddress`
+```
+CYcjZRVHq4cCYVUz9PtYb93xyRo2QdN4Aj
+```
 
-$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getrawchangeaddress", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
-
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getrawchangeaddress", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+```
+{
+  "result": "CYcjZRVHq4cCYVUz9PtYb93xyRo2QdN4Aj",
+  "error": null,
+  "id": "curltest"
+}
+```
 <hr>
 
 ### getreceivedbyaccount
