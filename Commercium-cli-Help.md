@@ -4422,13 +4422,13 @@ Accounts are unsupported
 
 ### getbalance
 
-**Usage:** getbalance ( "account" minconf includeWatchonly )
+**Usage:** getbalance ( "" minconf includeWatchonly )
 
 **Description:** Returns the server's total available balance.
 
 **Arguments:**<br/>
 ```
-1. "account"        (string, optional) DEPRECATED. If provided, it MUST be set to the empty string "" or to the string "*", either of which will give the total available balance. Passing any other string will result in an error.
+1. ""               (string, optional) DEPRECATED. If provided, it MUST be set to the empty string "" or to the string "*", either of which will give the total available balance. Passing any other string will result in an error.
 2. minconf          (numeric, optional, default=1) Only include transactions confirmed at least this many times.
 3. includeWatchonly (bool, optional, default=false) Also include balance in watchonly addresses (see 'importaddress')
 ```
@@ -4438,15 +4438,19 @@ amount              (numeric) The total amount in CMM received for this account.
 
 **Examples:**<br/>
 The total amount in the wallet<br/>
-$ `./commercium-cli getbalance`<br/>
-`11460.50512376`
+`> commercium-cli getbalance`<br/>
+```
+11460.50512376
+```
 
 The total amount in the wallet at least 5 blocks confirmed<br/>
-$ `./commercium-cli getbalance "*" 5`<br/>
-`11460.50512376`
+`> commercium-cli getbalance "*" 5`<br/>
+```
+11460.50512376
+```
 
 As a json rpc call<br/>
-`curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbalance", "params": ["*", 5] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getbalance", "params": ["*", 5] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
@@ -5718,14 +5722,14 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Arguments:**<br/>
 ```
-1. "fromaccount"         (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
-2. "amounts"             (string, required) A json object with addresses and amounts
+1. "fromaccount"           (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
+2. "amounts"               (string, required) A json object with addresses and amounts
     {
-      "address":amount   (numeric) The commercium address is the key, the numeric amount in CMM is the value
+      "address":amount     (numeric) The commercium address is the key, the numeric amount in CMM is the value
       ,...
     }
 3. minconf                 (numeric, optional, default=1) Only use the balance confirmed at least this many times.
-4. "comment"             (string, optional) A comment
+4. "comment"               (string, optional) A comment
 5. subtractfeefromamount   (string, optional) A json array with addresses.
                            The fee will be equally deducted from the amount of each selected address.
                            Those recipients will receive less Commercium than you enter in their corresponding amount field.
@@ -5737,12 +5741,11 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 ```
 
 **Result:**<br/>
-"transactionid"          (string) The transaction id for the send. Only 1 transaction is created regardless of
-                                    the number of addresses.
+"transactionid"            (string) The transaction id for the send. Only 1 transaction is created regardless of the number of addresses.
 
 **Examples:**<br/>
 Send two amounts to two different addresses:<br/>
-$ `./commercium-cli sendmany "" "{\"CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa\":0.01,\"CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ\":0.02}"`
+$ `./commercium-cli sendmany "" "{\"Cc2F8jNv5AKkJaGBfUv4f6hYZaJ96YXvGD\":0.01,\"CP4vgFvpdfXL27t3jn7AJRHRTUkT6pGAhj\":0.02}"`
 ```
 8a6f53645f6a8177b5ee492e8ddfcc36b00c1c03d1dcb46162d74815cb0e18e4
 ```
@@ -5814,7 +5817,7 @@ Send two amounts to two different addresses, subtract fee from amount:<br/>
 $ `./commercium-cli sendmany "" "{\"CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa\":0.01,\"CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ\":0.02}" 1 "" "[\"CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa\",\"CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ\"]"`
 
 As a json rpc call<br/>
-$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendmany", "params": ["", "{\"t14oHp2v54vfmdgQ3v3SNuQga8JKHTNi2a1\":0.01,\"t1353tsE8YMTA4EuV7dgUXGjNFf9KpVvKHz\":0.02}", 6, "testing"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendmany", "params": ["", "{\"CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa\":0.01,\"CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ\":0.02}", 6, "testing"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
