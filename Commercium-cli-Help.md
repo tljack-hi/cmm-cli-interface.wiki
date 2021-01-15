@@ -4338,12 +4338,12 @@ As a json rpc call<br/>
 
 **Examples:**<br/>
 
-> `commercium-cli getnewaddress`<br/>
+`> commercium-cli getnewaddress`<br/>
 ```
 CoUcsya5AeQhd6qkg5pksuUQD6BzV26Nwr
 ```
 
-> `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnewaddress", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getnewaddress", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 ```
 {
   "result": "CMTuhoHUkLp9pSizQVtpBW3RFaV9a85AfS",
