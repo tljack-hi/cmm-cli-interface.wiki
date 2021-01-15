@@ -5066,16 +5066,16 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Arguments:**<br/>
 ```
-1. minconf      (numeric, optional, default=1) The minimum number of confirmations before payments are included.
-2. includeempty (boolean, optional, default=false) Whether to include accounts that haven't received any payments.
-3. includeWatchonly (bool, optional, default=false) Whether to include watchonly addresses (see 'importaddress').
+1. minconf          (numeric, optional, default=1) The minimum number of confirmations before payments are included.
+2. includeempty     (boolean, optional, default=false) Whether to include accounts that haven't received any payments.
+3. includeWatchonly (boolean, optional, default=false) Whether to include watchonly addresses (see 'importaddress').
 ```
 
 **Result:**<br/>
 ```
 [
   {
-    "involvesWatchonly" : true, (bool) Only returned if imported addresses were involved in transaction
+    "involvesWatchonly" : true, (boolean) Only returned if imported addresses were involved in transaction
     "account" : "accountname",  (string) The account name of the receiving account
     "amount" : x.xxx,           (numeric) The total amount received by addresses with this account
     "confirmations" : n         (numeric) The number of confirmations of the most recent transaction included
@@ -5085,7 +5085,7 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 ```
 
 **Examples:**<br/>
-$ `./commercium-cli listreceivedbyaccount`
+`> commercium-cli listreceivedbyaccount`
 ```
 [
   {
@@ -5096,7 +5096,7 @@ $ `./commercium-cli listreceivedbyaccount`
 ]
 ```
 
-$ `./commercium-cli listreceivedbyaccount 6 true`
+`> commercium-cli listreceivedbyaccount 6 true`
 ```
 [
   {
@@ -5112,8 +5112,25 @@ $ `./commercium-cli listreceivedbyaccount 6 true`
 ]
 ```
 
-$ `./curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listreceivedbyaccount", "params": [6, true, true] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
-
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listreceivedbyaccount", "params": [6, true, true] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+```
+{
+  "result": [
+    {
+      "account": "",
+      "amount": 7371946.28170195,
+      "confirmations": 895
+    },
+    {
+      "account": "yes",
+      "amount": 0,
+      "confirmations": 0
+    }
+  ],
+  "error": null,
+  "id": "curltest"
+}
+```
 <hr>
 
 ### listreceivedbyaddress
@@ -5355,9 +5372,9 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Arguments:**<br/>
 ```
-1. "account"    (string, optional) DEPRECATED. The account name. Should be "*".
-2. count          (numeric, optional, default=10) The number of transactions to return
-3. from           (numeric, optional, default=0) The number of transactions to skip
+1. "account"        (string, optional) DEPRECATED. The account name. Should be "*" or "".
+2. count            (numeric, optional, default=10) The number of transactions to return
+3. from             (numeric, optional, default=0) The number of transactions to skip
 4. includeWatchonly (bool, optional, default=false) Include transactions to watchonly addresses (see 'importaddress')
 ```
 
@@ -5399,8 +5416,8 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 ```
 
 **Examples:**<br/>
-List the most recent 10 transactions in the systems<br/>
-$ `./commercium-cli listtransactions`
+List the most recent 10 transactions in the system<br/>
+`> commercium-cli listtransactions`
 ```
 [
   {
@@ -5429,7 +5446,7 @@ $ `./commercium-cli listtransactions`
 ```
 
 List transactions 100 to 101<br/>
-$ `./commercium-cli listtransactions "*" 2 100`
+`> commercium-cli listtransactions "*" 2 100`
 ```
 [
   {
@@ -5476,9 +5493,36 @@ $ `./commercium-cli listtransactions "*" 2 100`
   }
 ]
 ```
-As a json rpc call<br/>
-$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listtransactions", "params": ["*", 20, 100] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
-
+List transactions 100 to 120 as a json rpc call<br/>
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listtransactions", "params": ["*", 20, 100] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+```
+{
+  "result": [
+    {
+      "account": "",
+      "address": "CQPQH4xfpX24WPE77pzrrCL1EZJtndNTj5",
+      "category": "generate",
+      "amount": 1.8,
+      "vout": 0,
+      "confirmations": 269,
+      "generated": true,
+      "blockhash": "000000ebfde54328a2326b6c942d239622fdd382e9cb217f70470be3bed82778",
+      "blockindex": 0,
+      "blocktime": 1610735842,
+      "expiryheight": 0,
+      "txid": "df2c01164b96cc30d308b1fb0649f62aaf74f7fc7370345046cb5e7006a4c73e",
+      "walletconflicts": [],
+      "time": 1610735842,
+      "timereceived": 1610735866,
+      "vjoinsplit": [],
+      "size": 197
+    },
+    ...
+  ],
+  "error": null,
+  "id": "curltest"
+}
+```
 <hr>
 
 ### listunspent
