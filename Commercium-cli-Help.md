@@ -4679,7 +4679,37 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 ```
 
 `> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "gettransaction", "params": ["244ea6209284ae6ae65d3e69e02ee695d2efe614e62b56fa468fe23ec07689ff"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
-
+```
+{
+  "result": {
+    "amount": 1.8,
+    "confirmations": 32050,
+    "generated": true,
+    "blockhash": "0000010c1e740d86910d4fb495bec51c88d19a04d88e9134d95e46649b1726f9",
+    "blockindex": 0,
+    "blocktime": 1608308955,
+    "expiryheight": 0,
+    "txid": "244ea6209284ae6ae65d3e69e02ee695d2efe614e62b56fa468fe23ec07689ff",
+    "walletconflicts": [],
+    "time": 1608308955,
+    "timereceived": 1608308994,
+    "vjoinsplit": [],
+    "details": [
+      {
+        "account": "",
+        "address": "CH3GP1YZzWja38oMhPA2RRDa2fGxT1U49F",
+        "category": "generate",
+        "amount": 1.8,
+        "vout": 1,
+        "size": 252
+      }
+    ],
+    "hex": "0400008085202f89010000000000000000000000000000000000000000000000000000000000000000ffffffff2e039a490f00434d4d20526170746f7220506f6f6c20687474703a2f2f636d6d2e726170746f72706f6f6c2e6f7267ffffffff0400e6df0c000000001976a91478115c572a4a3968453b183c14c6d8f1a32eb34688ac0095ba0a000000001976a914064feec236a6897e6519a1a04aa3700a033d11ef88ac80841e00000000001976a9143adb00cb0a125701daa95eeb29996543d124b15e88ac80841e00000000001976a9146c3b0f68770acbd6fdd8cf155151821b04a6512c88ac00000000000000000000000000000000000000"
+  },
+  "error": null,
+  "id": "curltest"
+}
+```
 <hr>
 
 ### getunconfirmedbalance
