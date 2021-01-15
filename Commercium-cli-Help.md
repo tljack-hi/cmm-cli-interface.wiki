@@ -4505,13 +4505,13 @@ CYcjZRVHq4cCYVUz9PtYb93xyRo2QdN4Aj
 
 ### getreceivedbyaccount
 
-**Usage:** getreceivedbyaccount "account" ( minconf )
+**Usage:** getreceivedbyaccount "" ( minconf )
 
 **Description:** DEPRECATED. Returns the total amount received by addresses with <account> in transactions with at least [minconf] confirmations.
 
 **Arguments:**<br/>
 ```
-1. "account"      (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
+1. ""             (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
 2. minconf        (numeric, optional, default=1) Only include transactions confirmed at least this many times.
 ```
 
@@ -4532,6 +4532,7 @@ error code: -11
 error message:
 Accounts are unsupported
 ```
+
 As a json rpc call<br>
 $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaccount", "params": ["tabby", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
