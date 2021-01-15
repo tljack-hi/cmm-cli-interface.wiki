@@ -4202,6 +4202,15 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Description:** Safely copies wallet.dat to destination filename
 
+If exportdir is not set then you will receive the error:<br/>
+<&nbsp><&nbsp>Cannot backup wallet until the -exportdir option has been set
+
+There are two ways to fix this:
+<&nbsp><&nbsp>1) Restart commerciumd as "commerciumd -exportdir=/home/myusername/mydirectory"
+<&nbsp><&nbsp>2) Edit commercium.conf to set exportdir to the directory you want to hold the wallet backups:
+<&nbsp><&nbsp><&nbsp><&nbsp>exportdir=/home/myusername/mydirectory
+<&nbsp><&nbsp>And then restart commerciumd
+
 **Arguments:**<br/>
 ```
 1. "destination"   (string, required) The destination filename, saved in the directory set by -exportdir option.
@@ -5745,12 +5754,12 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 
 **Examples:**<br/>
 Send two amounts to two different addresses:<br/>
-$ `./commercium-cli sendmany "" "{\"Cc2F8jNv5AKkJaGBfUv4f6hYZaJ96YXvGD\":0.01,\"CP4vgFvpdfXL27t3jn7AJRHRTUkT6pGAhj\":0.02}"`
+`> commercium-cli sendmany "" "{\"Cc2F8jNv5AKkJaGBfUv4f6hYZaJ96YXvGD\":0.01,\"CP4vgFvpdfXL27t3jn7AJRHRTUkT6pGAhj\":0.02}"`
 ```
 8a6f53645f6a8177b5ee492e8ddfcc36b00c1c03d1dcb46162d74815cb0e18e4
 ```
 Let's see what happened:<br/>
-$ `./commercium-cli gettransaction 8a6f53645f6a8177b5ee492e8ddfcc36b00c1c03d1dcb46162d74815cb0e18e4`
+`> commercium-cli gettransaction 8a6f53645f6a8177b5ee492e8ddfcc36b00c1c03d1dcb46162d74815cb0e18e4`
 ```
 {
   "amount": 0.00000000,
@@ -5811,13 +5820,13 @@ It actually did something. Interesting.
 ```
 
 Send two amounts to two different addresses setting the confirmation and comment:<br/>
-$ `./commercium-cli sendmany "" "{\"CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa\":0.01,\"CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ\":0.02}" 6 "testing"`
+`> commercium-cli sendmany "" "{\"CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa\":0.01,\"CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ\":0.02}" 6 "testing"`
 
 Send two amounts to two different addresses, subtract fee from amount:<br/>
-$ `./commercium-cli sendmany "" "{\"CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa\":0.01,\"CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ\":0.02}" 1 "" "[\"CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa\",\"CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ\"]"`
+`> commercium-cli sendmany "" "{\"CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa\":0.01,\"CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ\":0.02}" 1 "" "[\"CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa\",\"CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ\"]"`
 
 As a json rpc call<br/>
-$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendmany", "params": ["", "{\"CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa\":0.01,\"CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ\":0.02}", 6, "testing"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "sendmany", "params": ["", "{\"CYKkJac2F8jNvJ96GBfUvXvGD5A4f6hYZa\":0.01,\"CRHTUkT6pGAhjP4vg2RFvpdfXL7t3jn7AJ\":0.02}", 6, "testing"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
