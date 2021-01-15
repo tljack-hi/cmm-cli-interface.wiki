@@ -4338,8 +4338,9 @@ As a json rpc call<br/>
 
 **Examples:**<br/>
 
-`> commercium-cli getnewaddress`<br/>
 ```
+> commercium-cli getnewaddress`<br/>
+
 CoUcsya5AeQhd6qkg5pksuUQD6BzV26Nwr
 ```
 
