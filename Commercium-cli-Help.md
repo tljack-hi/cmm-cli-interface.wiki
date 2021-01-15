@@ -4203,21 +4203,23 @@ $ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "me
 **Description:** Safely copies wallet.dat to destination filename
 
 If exportdir is not set then you will receive the error:<br/>
-<&nbsp><&nbsp>Cannot backup wallet until the -exportdir option has been set
+>Cannot backup wallet until the -exportdir option has been set
 
 There are two ways to fix this:
-<&nbsp><&nbsp>1) Restart commerciumd as "commerciumd -exportdir=/home/myusername/mydirectory"
-<&nbsp><&nbsp>2) Edit commercium.conf to set exportdir to the directory you want to hold the wallet backups:
-<&nbsp><&nbsp><&nbsp><&nbsp>exportdir=/home/myusername/mydirectory
-<&nbsp><&nbsp>And then restart commerciumd
+>1) Restart commerciumd as "commerciumd -exportdir=/home/myusername/mydirectory"
+>2) Edit commercium.conf to set exportdir to the directory you want to hold the wallet backups:
+>exportdir=/home/myusername/mydirectory
+>And then restart commerciumd
 
 **Arguments:**<br/>
-```
+`
 1. "destination"   (string, required) The destination filename, saved in the directory set by -exportdir option.
-```
+`
 
 **Result:**<br/>
+`
 "path"             (string) The full path of the destination file
+`
 
 **Examples:**<br/>
 
