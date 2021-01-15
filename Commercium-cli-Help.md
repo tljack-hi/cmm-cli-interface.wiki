@@ -4519,14 +4519,14 @@ CYcjZRVHq4cCYVUz9PtYb93xyRo2QdN4Aj
 amount            (numeric) The total amount in CMM received for this account.
 
 **Examples:**<br/>
-Amount received by the default account with at least 1 confirmation<br/>
 
-$ `./commercium-cli getreceivedbyaccount ""`
+Amount received by the default account with at least 1 confirmation<br/>
+`> commercium-cli getreceivedbyaccount ""`
 ```
 73322.34693031
 ```
 
-$ `./commercium-cli getreceivedbyaccount "tabby" 0`
+`> commercium-cli getreceivedbyaccount "tabby" 0`
 ```
 error code: -11
 error message:
@@ -4534,8 +4534,14 @@ Accounts are unsupported
 ```
 
 As a json rpc call<br>
-$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaccount", "params": ["tabby", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
-
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getreceivedbyaccount", "params": ["", 6] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+```
+{
+  "result": 7370819.48190195,
+  "error": null,
+  "id": "curltest"
+}
+```
 <hr>
 
 ### getreceivedbyaddress
