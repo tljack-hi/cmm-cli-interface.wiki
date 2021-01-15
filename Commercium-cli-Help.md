@@ -5694,7 +5694,7 @@ NOTE: Can only set the Commercium address to the default account which is not us
 2. ""                   (string, required) MUST be set to the empty string "" to represent the default account. Passing any other string will result in an error.
 
 **Examples:**<br/>
-When using a valid Commercium address:<br\>
+When using a valid Commercium address:<br/>
 `> commercium-cli setaccount "CLpzRMSUgwpuqJeg3b16ca6h31HLtx83Au" ""`
 
 `> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "setaccount", "params": ["CLpzRMSUgwpuqJeg3b16ca6h31HLtx83Au", ""] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
