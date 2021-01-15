@@ -4882,25 +4882,50 @@ made public by common use as inputs or as the resulting change in past transacti
 ```
 
 **Examples:**<br/>
-$ `./commercium-cli listaddressgroupings`
+`> commercium-cli listaddressgroupings`
 ```
 [
   [
     [
-      "CGWDz63Ua1PdPypfFE7ofmMvDXHKLwbNRA",
-      0.00000000,
+      "CpfKLDz3UWvDXHAFE7ofmM1PdPyNRwbGa",
+      24.50438736,
       ""
     ]
   ],
   [
     [
-      "CGXeK94Bu8Ju9sjyfU3VncGBgh1hwyCKeS",
+      "CxuyfUhw8Ju9yCKeSCsj3VncGh1GXBge",
       0.00000000,
       ""
     ]
   ],
  ...
 ]
+```
+
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listaddressgroupings", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+```
+{
+  "result": [
+    [
+      [
+        "CpfKLDz3UWvDXHAFE7ofmM1PdPyNRwbGa",
+        24.50438736,
+        ""
+      ]
+    ],
+    [
+      [
+        "CxuyfUhw8Ju9yCKeSCsj3VncGh1GXBge",
+        0,
+        ""
+      ]
+    ],
+    ...
+  ],
+  "error": null,
+  "id": "curltest"
+}
 
 ```
 
