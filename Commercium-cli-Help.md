@@ -4289,7 +4289,7 @@ If the wallet is already encrypted, use the walletpassphrasechange call.
 Note that this will shutdown the server.
 
 WARNING: encryptwallet is disabled.
-To enable it, restart zcashd with the -experimentalfeatures and
+To enable it, restart commerciumd with the -experimentalfeatures and
 -developerencryptwallet commandline options, or add these two lines
 to the commercium.conf file:
 
@@ -5644,12 +5644,12 @@ Temporarily lock (unlock=false) or unlock (unlock=true) specified transaction ou
 A locked transaction output will not be chosen by automatic coin selection, when spending Commercium.
 Locks are stored in memory only. Nodes start with zero locked outputs, and the locked output list
 is always cleared (by virtue of process exit) when a node stops or fails.
-Also see the listunspent call
+Also see the [listunspent](#listunspent) call
 
 **Arguments:**<br/>
 ```
 1. unlock            (boolean, required) Whether to unlock (true) or lock (false) the specified transactions
-2. "transactions"  (string, required) A json array of objects. Each object the txid (string) vout (numeric)
+2. "transactions"    (string, required) A json array of objects. Each object the txid (string) vout (numeric)
      [           (json array of json objects)
        {
          "txid":"id",    (string) The transaction id
@@ -5664,19 +5664,19 @@ true|false    (boolean) Whether the command was successful or not
 
 **Examples:**<br/>
 List the unspent transactions<br/>
-$ `./commercium-cli listunspent`
+`> commercium-cli listunspent`
 
 Lock an unspent transaction<br/>
-$ `./commercium-cli lockunspent false "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"`
+`> commercium-cli lockunspent false "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"`
 
 List the locked transactions<br/>
-$ `./commercium-cli listlockunspent`
+`> commercium-cli listlockunspent`
 
 Unlock the transaction again<br/>
-$ `.\commercium-cli lockunspent true "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"`
+`> commercium-cli lockunspent true "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"`
 
 As a json rpc call<br/>
-$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "lockunspent", "params": [false, "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "lockunspent", "params": [false, "[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]"] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
