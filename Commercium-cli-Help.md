@@ -5002,7 +5002,7 @@ See the [lockunspent](#lockunspent) call to lock and unlock transactions for spe
 ```
 
 **Examples:**<br/>
-List the unspent transactions<br/>
+List unspent transactions<br/>
 
 `> commercium-cli listunspent`
 ```
@@ -5035,27 +5035,33 @@ $ `./commercium-cli listlockunspent`
 ```
 [
   {
-    "txid": "be2506c0aee27728d0cdeae507dba2c8fdc17df364ffec3eb9fa3748b2361e03",
+    "txid": "cd0dc7a93cf366affe5e8e274b37744c9f7c8ef56beb01cebbbd02f77747a700",
     "vout": 0
   },
-  {
-    "txid": "a3071adfabd2b6e5b80628b2dbd34cd96ad8d0e94519cf3a42503c111643cc08",
-    "vout": 0
-  },
-  ...
-}
+[
 ```
 
 Unlock the transaction again<br/>
 
-`> commercium-cli lockunspent true \"[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]\"`
+`> commercium-cli lockunspent true \"[{\"txid\":\"cd0dc7a93cf366affe5e8e274b37744c9f7c8ef56beb01cebbbd02f77747a700\",\"vout\":1}]\"`
 ```
 true
 ```
 
 As a json rpc call<br/>
 `> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listlockunspent", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
-
+```
+{
+  "result": [
+    {
+      "txid": "cd0dc7a93cf366affe5e8e274b37744c9f7c8ef56beb01cebbbd02f77747a700",
+      "vout": 0
+    }
+  ],
+  "error": null,
+  "id": "curltest"
+}
+```
 <hr>
 
 ### listreceivedbyaccount
