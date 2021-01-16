@@ -4988,7 +4988,7 @@ made public by common use as inputs or as the resulting change in past transacti
 **Usage:** listlockunspent
 
 **Description:** Returns list of temporarily unspendable outputs.
-See the lockunspent call to lock and unlock transactions for spending.
+See the [lockunspent](#lockunspent) call to lock and unlock transactions for spending.
 
 **Result:**<br/>
 ```
@@ -5004,7 +5004,7 @@ See the lockunspent call to lock and unlock transactions for spending.
 **Examples:**<br/>
 List the unspent transactions<br/>
 
-$ `./commercium-cli listunspent`
+`> commercium-cli listunspent`
 ```
 [
   {
@@ -5024,7 +5024,7 @@ $ `./commercium-cli listunspent`
 
 Lock an unspent transaction<br/>
 
-`> commercium-cli lockunspent false \"[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]\"`
+`> commercium-cli lockunspent false \"[{\"txid\":\"cd0dc7a93cf366affe5e8e274b37744c9f7c8ef56beb01cebbbd02f77747a700\",\"vout\":1}]\"`
 ```
 true
 ```
@@ -5048,13 +5048,13 @@ $ `./commercium-cli listlockunspent`
 
 Unlock the transaction again<br/>
 
-$ `./commercium-cli lockunspent true \"[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]\"`
+`> commercium-cli lockunspent true \"[{\"txid\":\"a08e6907dbbd3d809776dbfc5d82e371b764ed838b5655e72f463568df1aadf0\",\"vout\":1}]\"`
 ```
 true
 ```
 
 As a json rpc call<br/>
-$ `curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listlockunspent", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listlockunspent", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:2020/`
 
 <hr>
 
